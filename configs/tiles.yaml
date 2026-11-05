@@ -1,0 +1,34 @@
+# Tile-size sweep (plan §8.5): tiles of 128, 256, 576, 1024, 2048 on a 2048 x 2048 matrix.
+#
+# Each tile is its own optical block (outputs summed electronically). The pixel budget is matched across tile
+# sizes at fppw = K P^2 / tile^2 = 1 with K = 4, i.e. P = tile / 2 (64, 128, 288, 512, 1024), so the total
+# phase-pixel count is the same (4 x 2048^2 / 4) and only the block size changes. Partial edge tiles
+# (2048 = 3 x 576 + 320) are handled by owc.tiling.
+# Every tile size trains at batch 32 (P=1024, n = 4096: 1.54 s/step, 12.9 GB measured) and ends with 100
+# refinement steps on an oversample-4 grid (owc/compile.py "Grid refinement"); the refinement batch shrinks with
+# the tile (n = 8192 at P = 1024) to stay under ~10 GB. No gradient checkpointing (no memory saving in owc).
+# Matrices: Llama-3.2-1B layer 8 q_proj (real; models.extract reads the ungated unsloth/Llama-3.2-1B mirror
+# when meta-llama is not accessible; L8 weights are cached, its activations are captured on first use, a few
+# minutes with the fp32 model on the GPU) and a synthetic heavy-tailed 2048 x 2048 matrix (always
+# available).
+#
+# Runtime (measured costs, `--dry-run`): ~2.5 h per matrix (tile 128: 256 tiles, tile 2048: one), ~4.9 h in
+# total; peak GPU memory ~13 GB (tile 2048 training).
+name: tiles
+description: tile size 128-2048 at a matched pixel budget (fppw 1, K 4), Llama-3.2-1B q_proj + synthetic
+base:
+  arch: A
+  optics: {K: 4, levels: 16, pitch_wl: 4.0, oversample: 2, pad_factor: 2, d_rel: 1.0}
+  compile: {steps: 1000, batch: 32, eval_every: 250, checkpoint_every: 250, prune: false, refine_oversample: 4,
+            refine_steps: 100}
+zip:
+  tile: [128, 256, 576, 1024, 2048]
+  optics.P: [64, 128, 288, 512, 1024]
+  compile.refine_batch: [32, 32, 32, 16, 4]
+runs:
+  - name: llama1b_L8_q
+    matrix: {source: llama32_1b, name: q_proj, layer: 8, n_act_train: 8192, n_act_eval: 2048}
+    compile.objective: activation
+  - name: heavytail_2048
+    matrix: {source: synthetic, kind: heavytail, m: 2048, n: 2048, alpha: 1.0, seed: 0}
+    compile.objective: matrix

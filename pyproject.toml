@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "optical-weights"
+version = "0.1.0"
+description = "Stage 1 optical weight compiler: pretrained LLM weight matrices as stacks of passive phase plates (simulation)."
+requires-python = ">=3.11"
+dependencies = [
+  "torch>=2.6",
+  "numpy",
+  "scipy",
+  "pyyaml",
+  "pandas",
+  "pyarrow",
+  "matplotlib",
+  "tqdm",
+  "transformers>=4.46",
+  "datasets",
+  "safetensors",
+  "huggingface_hub",
+  "gdstk",
+]
+
+[project.optional-dependencies]
+rigorous = ["torcwa"]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["owc*", "models*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+  "slow: long-running test (deselect with -m 'not slow')",
+  "gpu: needs the ROCm/CUDA device",
+  "network: downloads from Hugging Face",
+]

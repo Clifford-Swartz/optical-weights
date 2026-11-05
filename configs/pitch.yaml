@@ -1,0 +1,26 @@
+# Pixel pitch sweep, scalar part (plan §8.3): pitch 4, 2, 1, 1/2 wavelengths at 940 nm.
+#
+# Same design point as the G1 sweep (SmolLM2-135M L15 q_proj, activation objective, A, K=4, P=576, L=16).
+# Gaps stay at d_rel = 1 in units of d_unit = P pitch^2 / lambda, so the paraxial Fresnel number is the same
+# at every pitch and what changes is the non-paraxial (wide-angle) part of the band-limited angular spectrum:
+# at pitch lambda/2 with oversample 2 the field sample is lambda/4 and part of the plate's angular spectrum is
+# evanescent (zeroed). Output: the smallest pitch whose scalar-compiled plates still meet INT4 error. Pitches
+# <= lambda additionally need the rigorous RCWA spot check (owc/rigorous, separate) before the number counts.
+#
+# Grid: each compile ends with 200 refinement steps on an oversample-4 grid (field sample pitch / 4; at
+# lambda/2 pitch that is lambda/8), so the scalar model resolves the pixel-edge diffraction it is meant to test
+# (owc/compile.py "Grid refinement"). See also reports/rigorous_pitch.md: the RCWA check found that 16-level
+# fused-silica relief fails G1 at every plan pitch from 4 lambda down (crossover near 8 lambda), so this sweep
+# measures the scalar-model limit only.
+#
+# Runtime (measured costs, `--dry-run`): 4 runs x ~19 min ~1.3 h, peak GPU memory ~9 GB.
+name: pitch
+description: scalar-model pitch sweep 4, 2, 1, 0.5 lambda on the G1 design point
+base:
+  matrix: {source: smollm2, name: q_proj, layer: 15, n_act_train: 8192, n_act_eval: 2048}
+  arch: A
+  optics: {K: 4, P: 576, levels: 16, oversample: 2, pad_factor: 2, d_rel: 1.0}
+  compile: {objective: activation, steps: 2000, batch: 32, eval_every: 250, checkpoint_every: 250, prune: false,
+            refine_oversample: 4, refine_steps: 200, refine_batch: 16}
+sweep:
+  optics.pitch_wl: [4.0, 2.0, 1.0, 0.5]

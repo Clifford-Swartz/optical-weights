@@ -1,0 +1,44 @@
+# Smoke test: every pipeline stage end to end on tiny problems. Target < 5 min in total.
+#
+#   scripts/wsl python -m owc.runner configs/smoke.yaml
+#
+# 32x32 synthetic Gaussian matrix, 64x64-pixel plates (n = 64*2*2 = 256 samples per side, ~0.01 ms per FFT),
+# 60 training steps per run: compile time is dominated by Python/kernel-launch overhead (seconds per run).
+# Covers: architectures A, B (SVD split), C (low-rank + residual), D (4f Fourier), a tiled compile
+# (4 tiles of 16x16), a 4-draw noise Monte Carlo (static fab errors + shot noise + ADC), GDS/PNG export,
+# plots, metrics and gate flags. Matrix objective (synthetic matrices have no captured activations).
+# FFT-model estimate (python -m owc.runner configs/smoke.yaml --dry-run): ~10 s of GPU work in total;
+# expect ~1-3 min wall time including imports, plotting and GDS writing.
+name: smoke
+description: end-to-end pipeline check (archs A-D, tiling, noise MC, GDS export)
+base:
+  matrix: {source: synthetic, kind: gaussian, m: 32, n: 32, seed: 0}
+  optics: {P: 64, K: 2, oversample: 2, pad_factor: 2, levels: 16, pitch_wl: 4.0, d_rel: 1.0}
+  compile:
+    objective: matrix
+    steps: 60
+    batch: 8
+    warmup_steps: 5
+    eval_every: 30
+    eval_samples: 256
+    checkpoint_every: 30
+    prune: false
+    seed: 0
+runs:
+  - name: A_noise_gds
+    arch: A
+    export_gds: true
+    mc_draws: 4
+    noise: {etch_sigma: 0.05, shift_px: 0.25, photons: 1000.0, adc_bits: 8}
+  - name: B_svd
+    arch: B
+    arch_params: {K1: 1, K2: 1}
+  - name: C_lowrank
+    arch: C
+    arch_params: {rank: 8, residual_bits: 4, inner_arch: A}
+  - name: D_fourier
+    arch: D
+  - name: A_tiled
+    arch: A
+    tile: 16
+    optics: {P: 32}

@@ -1,0 +1,36 @@
+# Architecture comparison (plan §4, week 5): A multi-plate, B SVD split, C low-rank + residual, D 4f Fourier,
+# at matched pixel budgets on SmolLM2-135M L15 q_proj (activation objective, L=16, 2000 steps).
+#
+# Budgets: 4 plates of P x P phase pixels for every architecture, P = 576 (fppw 4) and P = 288 (fppw 1).
+#   A: K=4 free plates.
+#   B: W = U S V^T, V^T and U each a K=2 diffractive unitary (K1 = K2 = 2), S an amplitude mask between them.
+#   C: rank-r subspace optical (inner arch A, K=4), residual W - W_r quantised to INT4 and applied digitally;
+#      r = 64 and 128 (the residual's INT4 error is part of C's error).
+#   D: 4f system with K=4 Fourier-plane phase masks (baseline, expected to lose on dense matrices).
+# The report counts phase pixels from the compiled systems, so "matched" is checked, not assumed.
+#
+# Grid: the A, B and C compiles end with 200 refinement steps on an oversample-4 grid (owc/compile.py "Grid
+# refinement"; arch C refines its inner optics), so they are compared on converged grids. Arch D is the
+# exception: its lenses are DFTs of the field grid (focal length n dx^2 / lambda = d_unit at oversample 2,
+# pad 2), so another oversample would be another device; it stays on its compile grid, no transfer check
+# (owc.transfer.grid_dependent). The A run at P = 576 is the shared G1 design point.
+#
+# Runtime (measured costs, `--dry-run`): per step at P=576, A 0.28 s, B 0.34 s (+ its block pre-fit, ~steps/2
+# steps), D 0.23 s; refinement 1.98 s per step (batch 16): ~20-30 min per P=576 run, ~5 min per P=288 run,
+# ~2 h for the 10 runs; peak GPU memory ~9 GB.
+name: archs
+description: architectures A/B/C/D at matched pixel budgets (4 x 576^2 and 4 x 288^2) on q_proj L15
+base:
+  matrix: {source: smollm2, name: q_proj, layer: 15, n_act_train: 8192, n_act_eval: 2048}
+  optics: {K: 4, levels: 16, pitch_wl: 4.0, oversample: 2, pad_factor: 2, d_rel: 1.0}
+  compile: {objective: activation, steps: 2000, batch: 32, eval_every: 250, checkpoint_every: 250,
+            prune: false, refine_oversample: 4, refine_steps: 200, refine_batch: 16}
+zip:
+  optics.P: [576, 288]
+  compile.refine_batch: [16, 32]
+runs:
+  - {name: A, arch: A}
+  - {name: B_svd, arch: B, arch_params: {K1: 2, K2: 2}}
+  - {name: C_r64, arch: C, arch_params: {rank: 64, residual_bits: 4, inner_arch: A}}
+  - {name: C_r128, arch: C, arch_params: {rank: 128, residual_bits: 4, inner_arch: A}}
+  - {name: D_fourier, arch: D, compile.refine_oversample: 0}

@@ -1,0 +1,32 @@
+# Bench-mode emulation for G4 (plan §7 bench mode, DESIGN §6): does the Stage 2 bench (phase SLM + DMD input +
+# camera readout) reproduce the glass-mode error within 2x?
+#
+# Geometry follows the bench: SLM pitch 8 um at 940 nm -> pitch_wl = 8e-6 / 940e-9 = 8.5106; plates are
+# regions of one 1920 x 1080 SLM, so the full q_proj design uses K=2 regions of 576 x 576 (two fit side by
+# side), and a 256 x 256 block of q_proj uses K=4 regions of 256 x 256. Plates are compiled with L=16 levels
+# (a design that could also be etched) and replayed through the SLM's 8-bit LUT with its errors (LUT, fringing
+# crosstalk, flicker, 93 % fill), the DMD macro-pixel input and the 12-bit camera (owc.bench, BenchConfig).
+# Each run reports bench error vs glass error of the same compiled plates (G4: bench <= 2x glass).
+# Variants share compiles: 3 runs on the full q_proj design, 2 on the block design.
+#
+# Grid: compiled on the oversample-2 grid without refinement: G4 compares the bench replay with the glass error
+# of the SAME plates on the same grid, a self-consistent ratio. The runner's transfer check still reports the
+# plates' error on an oversample-4 grid (err_fine) for reference.
+#
+# Runtime (measured costs, `--dry-run`): K=2 P=576 at pitch 8.51 lambda 0.15 s/step; ~10 min per compile, ~5 min
+# per bench evaluation (8 devices x ~2900 field computations), ~15 min in total; peak GPU memory ~4 GB.
+name: bench_mode
+description: G4 bench emulation (SLM 8 um, DMD, camera) on q_proj L15, full matrix K=2 and 256 block K=4
+base:
+  matrix: {source: smollm2, name: q_proj, layer: 15, n_act_train: 8192, n_act_eval: 2048}
+  arch: A
+  optics: {K: 2, P: 576, levels: 16, pitch_wl: 8.5106383, oversample: 2, pad_factor: 2, d_rel: 1.0}
+  compile: {objective: activation, steps: 2000, batch: 32, eval_every: 250, checkpoint_every: 250,
+            prune: false}
+  bench: {}
+runs:
+  - {name: q576_K2}
+  - {name: q576_K2_4step, bench.phase_steps: 4}
+  - {name: q576_K2_1e4ph, bench.photons: 10000.0}
+  - {name: blk256_K4, matrix.block: [0, 0, 256, 256], optics.K: 4, optics.P: 256}
+  - {name: blk256_K4_dmd8, matrix.block: [0, 0, 256, 256], optics.K: 4, optics.P: 256, bench.dmd_group: 8}

@@ -1,0 +1,29 @@
+# G3 plumbing check (not gate evidence): all seven linears of SmolLM2-135M layer 15 compiled with tiny optics,
+# then swapped into the model by owc.g3. Accuracy is deliberately poor (64 x 64 plates, 20 steps); only the
+# pipeline matters: runner artefacts -> owc.g3.part_from_run -> OpticalLinear -> perplexity.
+#
+#   scripts/wsl python -m owc.runner configs/g3_smoke.yaml
+#   scripts/wsl python -m owc.g3 --layer 15 --sweep g3_smoke --smoke [--noise glass_nominal]
+#
+# Covers the three ways a projection reaches OpticalLinear: untiled arch A (q, k, v, o, up), a tiled compile
+# (gate_proj as two 768 x 576 tiles: per-tile matrices and gains from C_tiles.npz) and architecture C
+# (down_proj: rank 32 optical + INT4 digital residual, separated via system.pt). No transfer check
+# (check_oversample 0) and short activation sets keep it to ~1 min of compute; the --smoke result is written to
+# runs/_g3/ and ignored by the morning report.
+name: g3_smoke
+description: G3 plumbing check, all 7 linears of SmolLM2 L15 with tiny optics (not gate evidence)
+base:
+  matrix: {source: smollm2, layer: 15, n_act_train: 2048, n_act_eval: 512}
+  arch: A
+  optics: {P: 64, K: 2, oversample: 2, pad_factor: 2, levels: 16, pitch_wl: 4.0, d_rel: 1.0}
+  compile: {objective: activation, steps: 20, batch: 8, warmup_steps: 2, eval_every: 20, eval_samples: 256,
+            checkpoint_every: 20, prune: false, seed: 0}
+  check_oversample: 0
+runs:
+  - {name: q_proj, matrix.name: q_proj}
+  - {name: k_proj, matrix.name: k_proj}
+  - {name: v_proj, matrix.name: v_proj}
+  - {name: o_proj, matrix.name: o_proj}
+  - {name: gate_proj_tiled, matrix.name: gate_proj, tile: 768}
+  - {name: up_proj, matrix.name: up_proj}
+  - {name: down_proj_C, matrix.name: down_proj, arch: C, arch_params: {rank: 32, residual_bits: 4, inner_arch: A}}

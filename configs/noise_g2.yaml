@@ -1,0 +1,117 @@
+# Noise tolerance and G2 (plan §7, DESIGN §6): Monte Carlo (32 device draws per run) on the G1 design point.
+#
+# Design: SmolLM2-135M L15 q_proj, activation objective, arch A, K=4, P=576, L=16, 2000 steps. Before queueing,
+# set `base` to the best G1-passing config if it differs (the morning report proposes that snippet). All 58
+# runs share ONE compile (noise is evaluation-only unless compile.noise_train is on); each run re-draws devices.
+# One-at-a-time severity sweeps over the §7 ranges (every other source ideal):
+#   etch_sigma 0.01-0.2 rad | level_offset 0.05-0.3 rad | shift_px 0.1-1 px | rotation 0.25-2 mrad |
+#   gap 0.25-2 % | wavelength drift 0.05-0.5 nm | edge rounding 5-30 % of pitch | encoder amplitude 0.5-5 %,
+#   phase 0.01-0.1 rad, DAC 8/6/4 bit | photons 1e4/1e3/1e2 | read noise 0.5-2 (sqrt-photon units, at 1e3
+#   photons; shot-noise std is 0.5) | ADC 8/6/4 bit | reference phase offset and jitter 0.02-0.2 rad,
+# plus the combined realistic corner (notes "G2-corner": the report's G2 evidence). Corner rationale (multi-level
+# etched fused silica, 4-lambda pitch = 3.76 um): ~2 % step-depth calibration error on the MSB step (~0.05 rad),
+# 5 nm random depth error (~0.015 rad, rounded up to 0.05), active alignment to 1 um (0.25 px), 0.5 mrad,
+# spacer gaps to 0.5 %, a locked DFB laser (+-0.1 nm), 0.4 um edge rounding (10 % of pitch), 8-bit encoder with
+# 1 % / 0.02 rad static errors, 1e3 photons per detection, read noise equal to shot noise, 8-bit ADC, 0.05 rad
+# static and 0.02 rad dynamic reference-phase error; the detector gain is re-fitted per device
+# (recalibrate: scale, the NoiseConfig default).
+#
+# Grid: the shared G1 design is refined on an oversample-4 grid (owc/compile.py "Grid refinement") and every
+# device draw is evaluated there (an oversample-2 model would understate the noise-free error ~2x and so
+# overstate the tolerances).
+#
+# Runtime (measured costs, `--dry-run`): compile ~19 min (shared with the G1 sweeps when they ran first); each
+# static-noise run needs 33 effective-matrix extractions at n = 4608 (~36 s each, ~20 min per run); dynamic-only
+# runs extract once (owc.noise.monte_carlo applies DAC/shot/read/ADC noise to the extracted matrix, ~1 min).
+# ~14 h in total: two nights through the queue (it resumes); peak GPU memory ~9 GB.
+name: noise_g2
+description: one-at-a-time noise severity sweeps + realistic corner (G2), 32 Monte Carlo draws each
+base:
+  matrix: {source: smollm2, name: q_proj, layer: 15, n_act_train: 8192, n_act_eval: 2048}
+  arch: A
+  optics: {K: 4, P: 576, levels: 16, pitch_wl: 4.0, oversample: 2, pad_factor: 2, d_rel: 1.0}
+  compile: {objective: activation, steps: 2000, batch: 32, eval_every: 250, checkpoint_every: 250, prune: false,
+            refine_oversample: 4, refine_steps: 200, refine_batch: 16}
+  noise: null
+  mc_draws: 32
+runs:
+  # ---- fabrication and assembly (static, per device) ----
+  - {noise.etch_sigma: 0.01}
+  - {noise.etch_sigma: 0.02}
+  - {noise.etch_sigma: 0.05}
+  - {noise.etch_sigma: 0.1}
+  - {noise.etch_sigma: 0.2}
+  - {noise.level_offset: 0.05}
+  - {noise.level_offset: 0.1}
+  - {noise.level_offset: 0.2}
+  - {noise.level_offset: 0.3}
+  - {noise.shift_px: 0.1}
+  - {noise.shift_px: 0.25}
+  - {noise.shift_px: 0.5}
+  - {noise.shift_px: 1.0}
+  - {noise.rotation_mrad: 0.25}
+  - {noise.rotation_mrad: 0.5}
+  - {noise.rotation_mrad: 1.0}
+  - {noise.rotation_mrad: 2.0}
+  - {noise.gap_rel: 0.0025}
+  - {noise.gap_rel: 0.005}
+  - {noise.gap_rel: 0.01}
+  - {noise.gap_rel: 0.02}
+  - {noise.wavelength_drift: 5.0e-11}
+  - {noise.wavelength_drift: 1.0e-10}
+  - {noise.wavelength_drift: 2.5e-10}
+  - {noise.wavelength_drift: 5.0e-10}
+  - {noise.edge_rounding: 0.05}
+  - {noise.edge_rounding: 0.1}
+  - {noise.edge_rounding: 0.2}
+  - {noise.edge_rounding: 0.3}
+  # ---- input encoder ----
+  - {noise.enc_amp_sigma: 0.005}
+  - {noise.enc_amp_sigma: 0.01}
+  - {noise.enc_amp_sigma: 0.02}
+  - {noise.enc_amp_sigma: 0.05}
+  - {noise.enc_phase_sigma: 0.01}
+  - {noise.enc_phase_sigma: 0.02}
+  - {noise.enc_phase_sigma: 0.05}
+  - {noise.enc_phase_sigma: 0.1}
+  - {noise.enc_bits: 8}
+  - {noise.enc_bits: 6}
+  - {noise.enc_bits: 4}
+  # ---- detector (dynamic) ----
+  - {noise.photons: 10000.0}
+  - {noise.photons: 1000.0}
+  - {noise.photons: 100.0}
+  - {noise.photons: 1000.0, noise.read_noise: 0.5}
+  - {noise.photons: 1000.0, noise.read_noise: 1.0}
+  - {noise.photons: 1000.0, noise.read_noise: 2.0}
+  - {noise.adc_bits: 8}
+  - {noise.adc_bits: 6}
+  - {noise.adc_bits: 4}
+  # ---- reference beam ----
+  - {noise.ref_phase_sigma: 0.02}
+  - {noise.ref_phase_sigma: 0.05}
+  - {noise.ref_phase_sigma: 0.1}
+  - {noise.ref_phase_sigma: 0.2}
+  - {noise.ref_phase_jitter: 0.02}
+  - {noise.ref_phase_jitter: 0.05}
+  - {noise.ref_phase_jitter: 0.1}
+  - {noise.ref_phase_jitter: 0.2}
+  # ---- combined realistic corner (G2 evidence) ----
+  - name: realistic_corner
+    notes: G2-corner
+    noise:
+      etch_sigma: 0.05
+      level_offset: 0.05
+      shift_px: 0.25
+      rotation_mrad: 0.5
+      gap_rel: 0.005
+      wavelength_drift: 1.0e-10
+      edge_rounding: 0.1
+      enc_bits: 8
+      enc_amp_sigma: 0.01
+      enc_phase_sigma: 0.02
+      ref_phase_sigma: 0.05
+      photons: 1000.0
+      read_noise: 0.5
+      adc_bits: 8
+      ref_phase_jitter: 0.02

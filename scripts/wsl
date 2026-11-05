@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Git Bash entry point: run a command inside WSL with the owc venv, from the repo root.
+#   scripts/wsl python -m pytest -q
+#   scripts/wsl python -m owc.runner configs/capacity_synth.yaml
+# Exit code and stdout/stderr are passed through.
+export MSYS_NO_PATHCONV=1
+exec wsl.exe -d Ubuntu-24.04 -u root -e bash "/mnt/c/Users/Black Mamba/Desktop/Projects/Light/optical-weights/scripts/in_wsl.sh" "$@"

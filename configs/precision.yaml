@@ -1,0 +1,39 @@
+# Precision sweep (plan §8.2): phase levels, detector ADC bits, photons per detection.
+#
+# Design point: SmolLM2-135M L15 q_proj, activation objective, arch A, K=4, P=576 (fppw 4), 2000 steps.
+# 1) Phase levels L in {4, 8, 16, 32}: each compiled with quantisation-aware training annealed to L levels
+#    (4 compiles, noise-free).
+# 2) Detector: ADC bits {4, 6, 8} x photons per detection {1e2, 1e3, 1e4} on the L=16 design (9 Monte Carlo
+#    runs, 32 draws). They differ from the L16 run only in evaluation settings, so all 10 share ONE compile
+#    (runs/_cache/compiled); only the Monte Carlo is recomputed. The ADC full scale is adc_clip x RMS(y).
+# The tally needs: the smallest L reaching INT4 error (phase levels needed) and the photon threshold
+# (MC median <= 1.5x INT4) that sets the laser power line together with eta.
+#
+# Grid: every compile ends with 200 refinement steps on an oversample-4 grid (owc/compile.py "Grid
+# refinement"); the Monte Carlo runs evaluate the refined L=16 plates.
+#
+# Runtime (measured costs, `--dry-run`): 4 compiles x ~19 min; the 9 detector runs are dynamic-only noise, so
+# owc.noise.monte_carlo extracts the effective matrix once and applies DAC/shot/read/ADC noise to it (~1 min
+# each). ~1.4 h in total, peak GPU memory ~9 GB (refinement).
+name: precision
+description: phase levels L 4-32 (compiled each) and detector ADC bits x photons (Monte Carlo on L=16)
+base:
+  matrix: {source: smollm2, name: q_proj, layer: 15, n_act_train: 8192, n_act_eval: 2048}
+  arch: A
+  optics: {K: 4, P: 576, levels: 16, pitch_wl: 4.0, oversample: 2, pad_factor: 2, d_rel: 1.0}
+  compile: {objective: activation, steps: 2000, batch: 32, eval_every: 250, checkpoint_every: 250, prune: false,
+            refine_oversample: 4, refine_steps: 200, refine_batch: 16}
+runs:
+  - {name: L4, optics.levels: 4}
+  - {name: L8, optics.levels: 8}
+  - {name: L16, optics.levels: 16}
+  - {name: L32, optics.levels: 32}
+  - {name: adc4_ph1e2, mc_draws: 32, noise: {adc_bits: 4, photons: 100.0}}
+  - {name: adc4_ph1e3, mc_draws: 32, noise: {adc_bits: 4, photons: 1000.0}}
+  - {name: adc4_ph1e4, mc_draws: 32, noise: {adc_bits: 4, photons: 10000.0}}
+  - {name: adc6_ph1e2, mc_draws: 32, noise: {adc_bits: 6, photons: 100.0}}
+  - {name: adc6_ph1e3, mc_draws: 32, noise: {adc_bits: 6, photons: 1000.0}}
+  - {name: adc6_ph1e4, mc_draws: 32, noise: {adc_bits: 6, photons: 10000.0}}
+  - {name: adc8_ph1e2, mc_draws: 32, noise: {adc_bits: 8, photons: 100.0}}
+  - {name: adc8_ph1e3, mc_draws: 32, noise: {adc_bits: 8, photons: 1000.0}}
+  - {name: adc8_ph1e4, mc_draws: 32, noise: {adc_bits: 8, photons: 10000.0}}

@@ -1,0 +1,484 @@
+<title>Light Through the Plates</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: an optical bench read left to right (input plane -> plates -> detector), with the instrument
+   readouts beneath it, then the full-size G1 result and the failure modes as a lab notebook. */
+:root {
+  --bg: #eef1f4;         /* cool lab-paper grey */
+  --panel: #ffffff;
+  --ink: #142033;        /* navy ink */
+  --muted: #5b6678;
+  --rule: #d3d9e1;
+  --accent: #b3124f;     /* 940 nm shown as deep IR magenta */
+  --accent-soft: #f6dbe5;
+  --ok: #1d7a4f;
+  --bad: #b3401a;
+  --ref: #3a5a8c;        /* reference lines: INT4 etc. */
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f141c; --panel: #161d28; --ink: #e4e9f1; --muted: #93a0b4; --rule: #2a3445;
+    --accent: #ff4d8d; --accent-soft: #3a1626; --ok: #4cc38a; --bad: #ff8a5c; --ref: #8fb0e8; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f141c; --panel: #161d28; --ink: #e4e9f1; --muted: #93a0b4; --rule: #2a3445;
+  --accent: #ff4d8d; --accent-soft: #3a1626; --ok: #4cc38a; --bad: #ff8a5c; --ref: #8fb0e8; color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 64px; display: grid; gap: 28px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(30px, 4.4vw, 46px); font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 24px; font-weight: 700; }
+h3 { font-size: 16px; font-weight: 700; }
+p { margin: 0; max-width: 68ch; }
+.lede { color: var(--muted); font-size: 16px; }
+.mono, .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.eyebrow { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+header { display: grid; gap: 10px; }
+.panel { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 18px; display: grid; gap: 14px; min-width: 0; }
+
+/* bench */
+.bench { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; align-items: start; }
+.plane { display: grid; gap: 6px; min-width: 0; }
+.plane canvas { width: 100%; aspect-ratio: 1; display: block; border-radius: 6px; background: #000; image-rendering: pixelated; }
+.plane .cap { display: flex; justify-content: space-between; gap: 6px; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
+.plane .cap b { color: var(--ink); font-weight: 600; }
+.gapnote { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+@media (max-width: 760px) { .bench { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 460px) { .bench { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.row { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
+.seg button { background: transparent; color: var(--ink); border: 0; padding: 6px 11px; font: 500 13px var(--body); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--panel); }
+button.act { background: var(--accent); color: #fff; border: 0; border-radius: 8px; padding: 8px 14px; font: 600 13px var(--body); cursor: pointer; }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+label { font-size: 13px; }
+
+.lab { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 18px; }
+@media (max-width: 900px) { .lab { grid-template-columns: minmax(0, 1fr); } }
+.knobs { display: grid; gap: 12px; }
+.knob { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; align-items: center; }
+.knob input[type=range] { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); }
+.knob .val { font-family: var(--mono); font-size: 12.5px; color: var(--accent); }
+.knob .hint { grid-column: 1 / -1; font-size: 12px; color: var(--muted); }
+
+.score { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.score div { border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; display: grid; gap: 2px; }
+.score .big { font-family: var(--mono); font-size: 22px; font-weight: 500; }
+.score .lbl { font-size: 12px; color: var(--muted); }
+.verdict { font-weight: 600; }
+.verdict.good { color: var(--ok); } .verdict.badv { color: var(--bad); }
+svg text { fill: var(--muted); font-family: var(--mono); font-size: 10.5px; }
+svg .ink { fill: var(--ink); }
+.chart { width: 100%; overflow-x: auto; }
+
+.g1 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
+@media (max-width: 900px) { .g1 { grid-template-columns: minmax(0, 1fr); } }
+.plates4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.plates4 figure { margin: 0; display: grid; gap: 4px; }
+.plates4 img { width: 100%; border-radius: 4px; image-rendering: pixelated; display: block; }
+.plates4 figcaption { font-size: 11.5px; color: var(--muted); font-family: var(--mono); }
+table { border-collapse: collapse; font-size: 13.5px; width: 100%; }
+td, th { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-weight: 600; color: var(--muted); font-size: 12px; }
+td.num { text-align: right; }
+.risks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 12px; }
+.risk { border-left: 3px solid var(--accent); padding: 4px 0 4px 14px; display: grid; gap: 4px; }
+.risk.sev-1 { border-left-color: var(--bad); }
+.risk.sev-3 { border-left-color: var(--rule); }
+.risk p { font-size: 14px; }
+.foot { font-size: 12.5px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+<header>
+  <span class="eyebrow">Stage 1 simulation · optical weight compiler</span>
+  <h1>Light through the plates</h1>
+  <p class="lede">A 16 × 16 block of a real SmolLM2 weight matrix, compiled into three etched glass phase plates. Your browser is running the same wave optics as the Python simulator: 940&nbsp;nm light enters through 16 input spots, diffracts through the plates, and lands on 16 detectors that read it out against a reference beam. Break the device with the sliders and watch the matrix fall apart.</p>
+</header>
+
+<section class="panel" aria-labelledby="bench-h">
+  <div class="row" style="justify-content:space-between">
+    <h2 id="bench-h">The bench</h2>
+    <div class="row">
+      <div class="seg" role="group" aria-label="Field view">
+        <button id="v-int" aria-pressed="true">Brightness</button>
+        <button id="v-ph" aria-pressed="false">Phase</button>
+        <button id="v-plate" aria-pressed="false">Plate etch</button>
+      </div>
+    </div>
+  </div>
+  <div class="bench" id="bench"></div>
+  <p class="foot" id="geom"></p>
+</section>
+
+<section class="lab">
+  <div class="panel">
+    <div class="row" style="justify-content:space-between">
+      <h2>Input and output</h2>
+      <div class="row">
+        <label for="sample">Token</label>
+        <input id="sample" type="range" min="0" max="63" value="0" style="width:140px;accent-color:var(--accent)">
+        <span class="mono" id="sample-v">#1</span>
+      </div>
+    </div>
+    <p class="foot">Each token is one held-out activation vector (what the real model feeds this matrix on WikiText-2 validation text). Bars: the exact answer W·x (outline) and what the detectors read (filled). Click an input spot on the first panel to send light through one input only.</p>
+    <div class="chart" id="bars"></div>
+    <div class="score">
+      <div><span class="lbl">Optics error, 64 tokens</span><span class="big" id="s-opt">–</span></div>
+      <div><span class="lbl">INT4 error, same tokens</span><span class="big" id="s-int4">–</span></div>
+      <div><span class="lbl">Verdict</span><span class="big verdict" id="s-verdict">–</span></div>
+    </div>
+    <p class="foot">Error is ‖s·y − W·x‖ / ‖W·x‖ over 64 held-out tokens. INT4 is round-to-nearest 4-bit quantisation of the same 16 × 16 block, the bar this project must beat (gate G1).</p>
+  </div>
+
+  <div class="panel">
+    <div class="row" style="justify-content:space-between">
+      <h2>Fabrication and readout errors</h2>
+      <button class="act" id="reroll">Fabricate another device</button>
+    </div>
+    <div class="knobs">
+      <div class="knob"><label for="k-etch">Etch depth error, per pixel</label><span class="val" id="k-etch-v"></span>
+        <input id="k-etch" type="range" min="0" max="0.3" step="0.01" value="0"><span class="hint">Plan range 0.01–0.2 rad. Random phase error in every pixel of every plate.</span></div>
+      <div class="knob"><label for="k-shift">Plate misalignment</label><span class="val" id="k-shift-v"></span>
+        <input id="k-shift" type="range" min="0" max="1" step="0.25" value="0"><span class="hint">Plan range 0–1 pixel. Each plate slides sideways by up to this much (quarter-pixel steps).</span></div>
+      <div class="knob"><label for="k-gap">Gap error</label><span class="val" id="k-gap-v"></span>
+        <input id="k-gap" type="range" min="0" max="4" step="0.1" value="0"><span class="hint">Plan range 0–2 %. Each of the 4 air gaps (0.48 mm here) is off by up to this fraction.</span></div>
+      <div class="knob"><label for="k-wl">Laser wavelength drift</label><span class="val" id="k-wl-v"></span>
+        <input id="k-wl" type="range" min="0" max="10" step="0.25" value="0"><span class="hint">Plan range 0–0.5 nm. Shifts the etched phase and the diffraction angles.</span></div>
+      <div class="knob"><label for="k-ref">Reference beam phase error</label><span class="val" id="k-ref-v"></span>
+        <input id="k-ref" type="range" min="0" max="0.6" step="0.01" value="0"><span class="hint">Plan range 0–0.2 rad. The detectors measure light relative to this beam.</span></div>
+      <div class="knob"><label for="k-ph">Photons per detection</label><span class="val" id="k-ph-v"></span>
+        <input id="k-ph" type="range" min="0" max="5" step="1" value="0"><span class="hint">Shot noise. Off, then 30, 100, 1 000, 10 000, 100 000 photons.</span></div>
+      <label class="row" style="gap:8px"><input type="checkbox" id="k-recal" checked> Recalibrate the detector gain after fabrication</label>
+    </div>
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="g1-h">
+  <span class="eyebrow">Full size · gate G1</span>
+  <h2 id="g1-h">The real result: one 576 × 576 matrix</h2>
+  <p>The same compiler on the full SmolLM2 layer-15 <span class="mono">q_proj</span>: 4 plates of 576 × 576 pixels, 16 etch depths, 4 phase values per weight. It beats INT4 on the inputs the model actually produces. It does not match the matrix in every direction: the activation-weighted fit spends its accuracy where the real inputs live.</p>
+  <div class="g1">
+    <div style="display:grid;gap:10px;min-width:0">
+      <div class="plates4" id="g1plates"></div>
+      <table id="g1table"></table>
+    </div>
+    <div style="display:grid;gap:8px;min-width:0">
+      <h3>Training curve</h3>
+      <div class="chart" id="g1curve"></div>
+      <p class="foot">Error on held-out tokens while the plates are trained. The jump at the grid switch is the coarse simulation grid being found out: plates look better on 2 samples per pixel than they are. The final number comes from a converged 4-sample grid.</p>
+    </div>
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="pitch-h">
+  <span class="eyebrow">Rigorous optics · how small can a pixel be?</span>
+  <h2 id="pitch-h">Compiling through the real glass gets pixels down to 2 wavelengths</h2>
+  <p>The simulator normally treats each plate as an infinitely thin phase mask. Real 16-level glass relief is about 2 wavelengths deep, so narrow pixels behave like little waveguides. Plates designed with the thin model and then made in real glass (magenta) only meet the INT4 bar down to about 8 wavelengths. Designing the plates through the thick-glass physics (green) keeps them under the bar at 4 and 2 wavelengths. At 1 wavelength it is not there yet. The cost tally assumed half-wavelength pixels; 2 wavelengths is 16 times less area density than that.</p>
+  <div class="chart" id="pitch"></div>
+</section>
+
+<section class="panel" aria-labelledby="risk-h">
+  <span class="eyebrow">Where it could break</span>
+  <h2 id="risk-h">Why this might not work</h2>
+  <div class="risks" id="risks"></div>
+</section>
+
+<p class="foot" id="check"></p>
+</div>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById("data").textContent);
+const O = D.optics, n = O.n, os = O.oversample, off = O.plate_offset, P = O.P, K = O.K, L = O.levels;
+const N = D.N, M = D.M, NN = n * n, TWO_PI = 2 * Math.PI;
+const $ = (id) => document.getElementById(id);
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+/* ---------- FFT (radix-2, in place, unnormalised; inverse scaled by 1/n^2 at the end) ---------- */
+const LOG = Math.log2(n), REV = new Uint32Array(n), COS = new Float64Array(n / 2), SIN = new Float64Array(n / 2);
+for (let i = 0; i < n; i++) { let r = 0; for (let b = 0; b < LOG; b++) r |= ((i >> b) & 1) << (LOG - 1 - b); REV[i] = r; }
+for (let i = 0; i < n / 2; i++) { COS[i] = Math.cos(TWO_PI * i / n); SIN[i] = Math.sin(TWO_PI * i / n); }
+const tr = new Float64Array(n), ti = new Float64Array(n);
+function fft1(inv) {
+  for (let i = 0; i < n; i++) { const j = REV[i]; if (j > i) { let t = tr[i]; tr[i] = tr[j]; tr[j] = t; t = ti[i]; ti[i] = ti[j]; ti[j] = t; } }
+  const sg = inv ? 1 : -1;
+  for (let size = 2; size <= n; size <<= 1) {
+    const half = size >> 1, step = n / size;
+    for (let s = 0; s < n; s += size) for (let k = 0; k < half; k++) {
+      const c = COS[k * step], sn = sg * SIN[k * step], a = s + k, b = a + half;
+      const xr = tr[b] * c - ti[b] * sn, xi = tr[b] * sn + ti[b] * c;
+      tr[b] = tr[a] - xr; ti[b] = ti[a] - xi; tr[a] += xr; ti[a] += xi;
+    }
+  }
+}
+function fft2(re, im, inv) {
+  for (let r = 0; r < n; r++) { const o = r * n; for (let c = 0; c < n; c++) { tr[c] = re[o + c]; ti[c] = im[o + c]; } fft1(inv); for (let c = 0; c < n; c++) { re[o + c] = tr[c]; im[o + c] = ti[c]; } }
+  for (let c = 0; c < n; c++) { for (let r = 0; r < n; r++) { tr[r] = re[r * n + c]; ti[r] = im[r * n + c]; } fft1(inv); for (let r = 0; r < n; r++) { re[r * n + c] = tr[r]; im[r * n + c] = ti[r]; } }
+  if (inv) { const s = 1 / NN; for (let i = 0; i < NN; i++) { re[i] *= s; im[i] *= s; } }
+}
+
+/* ---------- band-limited angular spectrum transfer function (owc/propagate.py) ---------- */
+function transfer(d, lam) {
+  const Hr = new Float64Array(NN), Hi = new Float64Array(NN), Lw = n * O.dx, inv = 1 / lam;
+  const ul = 1 / (lam * Math.sqrt((2 * d / Lw) ** 2 + 1)), f = (i) => (i < n / 2 ? i : i - n) / Lw;
+  for (let r = 0; r < n; r++) { const fy = f(r); for (let c = 0; c < n; c++) {
+    const fx = f(c), f2 = fx * fx + fy * fy;
+    if (f2 >= inv * inv || Math.abs(fx) > ul || Math.abs(fy) > ul || r === n / 2 || c === n / 2) continue;
+    const kz = Math.sqrt(inv * inv - f2), ph = -TWO_PI * d * f2 / (kz + inv);
+    Hr[r * n + c] = Math.cos(ph); Hi[r * n + c] = Math.sin(ph);
+  } }
+  return [Hr, Hi];
+}
+function propagate(re, im, H) {
+  fft2(re, im, false);
+  const [Hr, Hi] = H;
+  for (let i = 0; i < NN; i++) { const a = re[i], b = im[i]; re[i] = a * Hr[i] - b * Hi[i]; im[i] = a * Hi[i] + b * Hr[i]; }
+  fft2(re, im, true);
+}
+
+/* ---------- seeded randomness (common random numbers: sliders scale fixed unit draws) ---------- */
+function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function gauss(r) { let u = 0; while (u === 0) u = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(TWO_PI * r()); }
+let device = 1, unit = null;
+function drawUnits() {
+  const r = rng(device * 7919);
+  unit = { etch: [], shift: [], gap: [], ref: (r() * 2 - 1) >= 0 ? 1 : -1, noise: [] };
+  for (let k = 0; k < K; k++) { const e = new Float64Array(P * P); for (let i = 0; i < P * P; i++) e[i] = gauss(r); unit.etch.push(e); unit.shift.push([r() * 2 - 1, r() * 2 - 1]); }
+  for (let g = 0; g <= K; g++) unit.gap.push(r() * 2 - 1);
+}
+
+/* ---------- geometry: encoder spots and detector regions (owc/encode.py RegionIndex) ---------- */
+function regions(rects) {
+  return rects.map(([r0, c0, h, w]) => { const idx = []; for (let a = 0; a < h * os; a++) for (let b = 0; b < w * os; b++) idx.push((off + os * r0 + a) * n + off + os * c0 + b); return idx; });
+}
+const ENC = regions(D.enc_rects), DET = regions(D.det_rects);
+
+/* ---------- current device ---------- */
+const knob = { etch: 0, shift: 0, gap: 0, wl: 0, ref: 0, photons: 0, recal: true };
+let Hs = [], plates = [], lamOp = O.wavelength;
+function buildDevice() {
+  lamOp = O.wavelength + knob.wl * 1e-9;
+  Hs = O.gaps.map((d, g) => transfer(d * (1 + knob.gap / 100 * unit.gap[g]), lamOp));
+  plates = [];
+  for (let k = 0; k < K; k++) {
+    const tr_ = new Float64Array(NN), ti_ = new Float64Array(NN), lv = D.levels[k], e = unit.etch[k];
+    const sy = Math.round(knob.shift * os * unit.shift[k][0]), sx = Math.round(knob.shift * os * unit.shift[k][1]);
+    const scale = O.wavelength / lamOp;
+    for (let i = 0; i < P; i++) for (let j = 0; j < P; j++) {
+      const ph = (lv[i][j] * TWO_PI / L + knob.etch * e[i * P + j]) * scale, c = Math.cos(ph), s = Math.sin(ph);
+      for (let a = 0; a < os; a++) for (let b = 0; b < os; b++) {
+        const r = off + i * os + a + sy, cc = off + j * os + b + sx;
+        if (r >= 0 && r < n && cc >= 0 && cc < n) { tr_[r * n + cc] = c; ti_[r * n + cc] = s; }
+      }
+    }
+    plates.push([tr_, ti_, sy, sx]);
+  }
+}
+function encode(z) {
+  const re = new Float64Array(NN), im = new Float64Array(NN);
+  ENC.forEach((idx, j) => { const a = z[j] / Math.sqrt(idx.length); for (const p of idx) re[p] = a; });
+  return [re, im];
+}
+/* run the field through the stack; returns fields incident on each plane for display */
+function run(z, keep) {
+  const [re, im] = encode(z), frames = keep ? [[re.slice(), im.slice()]] : null;
+  for (let k = 0; k < K; k++) {
+    propagate(re, im, Hs[k]);
+    if (keep) frames.push([re.slice(), im.slice()]);
+    const [pr, pi] = plates[k];
+    for (let i = 0; i < NN; i++) { const a = re[i], b = im[i]; re[i] = a * pr[i] - b * pi[i]; im[i] = a * pi[i] + b * pr[i]; }
+  }
+  propagate(re, im, Hs[K]);
+  if (keep) frames.push([re.slice(), im.slice()]);
+  const refPh = knob.ref * unit.ref, cr = Math.cos(refPh), ci = Math.sin(refPh);
+  const c = DET.map((idx) => { let sr = 0, si = 0; for (const p of idx) { sr += re[p]; si += im[p]; } const s = 1 / Math.sqrt(idx.length); return [(sr * cr + si * ci) * s, (si * cr - sr * ci) * s]; });
+  return { c, frames };
+}
+let C = null;      // effective complex matrix (M x N) of the current device
+function effectiveMatrix() {
+  C = Array.from({ length: M }, () => new Array(N));
+  for (let j = 0; j < N; j++) { const z = new Float64Array(N); z[j] = 1; const { c } = run(z, false); for (let k = 0; k < M; k++) C[k][j] = c[k]; }
+}
+
+/* ---------- INT4 round-to-nearest of the block (owc/baselines.py, asymmetric, one group per row here) ---------- */
+const Wq = D.W.map((row) => { const mn = Math.min(...row), mx = Math.max(...row), s = (mx - mn) / 15 || 1, z = Math.min(15, Math.max(0, Math.round(-mn / s))); return row.map((w) => (Math.min(15, Math.max(0, Math.round(w / s) + z)) - z) * s); });
+const X = D.X, T = X.map((x) => D.W.map((row) => row.reduce((a, w, j) => a + w * x[j], 0)));
+function relErr(Y) { let num = 0, den = 0; Y.forEach((y, i) => y.forEach((v, k) => { num += (v - T[i][k]) ** 2; den += T[i][k] ** 2; })); return Math.sqrt(num / den); }
+const int4Err = relErr(X.map((x) => Wq.map((row) => row.reduce((a, w, j) => a + w * x[j], 0))));
+
+/* ---------- outputs with shot noise and gain calibration ---------- */
+const PHOTONS = [0, 30, 100, 1000, 1e4, 1e5];
+let gScale = null;   // photon scale of the ideal device (photons per |c|^2)
+function readOut(c, r) {
+  if (!knob.photons) return c.map((v) => v[0]);
+  const g = gScale * knob.photons;
+  return c.map((v) => v[0] + 0.5 * gauss(r) / Math.sqrt(g));
+}
+function outputs(r) {
+  const Y = X.map((x) => readOut(C.map((row) => { let a = 0, b = 0; row.forEach((v, j) => { a += v[0] * x[j]; b += v[1] * x[j]; }); return [a, b]; }), r));
+  let s = D.scale;
+  if (knob.recal) { let num = 0, den = 0; Y.forEach((y, i) => y.forEach((v, k) => { num += v * T[i][k]; den += v * v; })); s = den ? num / den : s; }
+  return { Y, s };
+}
+
+/* ---------- colour maps ---------- */
+function inferno(t) { t = Math.max(0, Math.min(1, t)); const r = Math.min(1, 1.6 * t + 0.05), g = Math.max(0, Math.min(1, 1.9 * t * t - 0.1)), b = Math.max(0, Math.min(1, 0.5 * Math.sin(Math.PI * t) + 0.9 * t * t * t)); return [r * 255, g * 255, b * 255]; }
+function hue(ph, v) { const h = ((ph / TWO_PI) % 1 + 1) % 1, f = (x) => { const k = (x + h * 6) % 6; return v * (1 - Math.max(0, Math.min(k, 4 - k, 1))); }; return [f(5) * 255, f(3) * 255, f(1) * 255]; }
+
+/* ---------- UI: bench canvases ---------- */
+const bench = $("bench"), canv = [];
+const names = ["Input plane"].concat(Array.from({ length: K }, (_, k) => `Plate ${k + 1}`), ["Detectors"]);
+names.forEach((nm, i) => {
+  const d = document.createElement("div"); d.className = "plane";
+  const cv = document.createElement("canvas"); cv.width = n; cv.height = n; cv.setAttribute("aria-label", nm + " field");
+  const cap = document.createElement("div"); cap.className = "cap"; cap.innerHTML = `<b>${nm}</b><span class="gapnote">${i === 0 ? "16 input spots" : (i <= K ? "light arriving" : "16 homodyne detectors")}</span>`;
+  d.append(cv, cap); bench.append(d); canv.push(cv);
+});
+let view = "int", single = -1, sample = 0;
+function drawFrames(frames) {
+  const ink = css("--accent");
+  frames.forEach(([re, im], i) => {
+    const ctx = canv[i].getContext("2d"), img = ctx.createImageData(n, n);
+    let mx = 0; for (let p = 0; p < NN; p++) mx = Math.max(mx, re[p] * re[p] + im[p] * im[p]);
+    for (let p = 0; p < NN; p++) {
+      let rgb;
+      if (view === "plate" && i >= 1 && i <= K) { const [pr, pi] = plates[i - 1]; const a = pr[p] * pr[p] + pi[p] * pi[p]; rgb = a ? hue(Math.atan2(pi[p], pr[p]), 0.85) : [8, 10, 14]; }
+      else { const a = (re[p] * re[p] + im[p] * im[p]) / (mx || 1); rgb = view === "ph" ? hue(Math.atan2(im[p], re[p]), Math.sqrt(a)) : inferno(Math.sqrt(a)); }
+      img.data[4 * p] = rgb[0]; img.data[4 * p + 1] = rgb[1]; img.data[4 * p + 2] = rgb[2]; img.data[4 * p + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+    ctx.lineWidth = 1;
+    if (i >= 1 && i <= K) { const [, , sy, sx] = plates[i - 1]; ctx.strokeStyle = "rgba(255,255,255,0.35)"; ctx.strokeRect(off + sx + 0.5, off + sy + 0.5, P * os - 1, P * os - 1); }
+    const regs = i === 0 ? D.enc_rects : (i === K + 1 ? D.det_rects : null);
+    if (regs) regs.forEach(([r0, c0, h, w], k) => { ctx.strokeStyle = (i === 0 && k === single) ? ink : "rgba(255,255,255,0.45)"; ctx.strokeRect(off + os * c0 + 0.5, off + os * r0 + 0.5, w * os - 1, h * os - 1); });
+  });
+}
+canv[0].addEventListener("click", (ev) => {
+  const b = canv[0].getBoundingClientRect(), x = (ev.clientX - b.left) / b.width * n, y = (ev.clientY - b.top) / b.height * n;
+  const hit = D.enc_rects.findIndex(([r0, c0, h, w]) => x >= off + os * c0 - 6 && x <= off + os * (c0 + w) + 6 && y >= off + os * r0 - 6 && y <= off + os * (r0 + h) + 6);
+  single = hit === single ? -1 : hit; refresh(false);
+});
+
+/* ---------- bar chart ---------- */
+function bars(target, got) {
+  const W = 560, H = 210, pad = 30, bw = (W - pad - 10) / M, mx = Math.max(1e-9, ...target.map(Math.abs), ...got.map(Math.abs));
+  const y = (v) => H / 2 - v / mx * (H / 2 - 14);
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Detector outputs against the exact answer">`;
+  s += `<line x1="${pad}" x2="${W - 6}" y1="${H / 2}" y2="${H / 2}" stroke="${css("--rule")}"/>`;
+  for (let k = 0; k < M; k++) {
+    const x0 = pad + k * bw + bw * 0.18, w = bw * 0.64;
+    const g = got[k], t = target[k];
+    s += `<rect x="${x0}" y="${Math.min(y(0), y(g))}" width="${w}" height="${Math.abs(y(g) - y(0))}" fill="${css("--accent")}" opacity="0.85"/>`;
+    s += `<rect x="${x0 - 2}" y="${Math.min(y(0), y(t))}" width="${w + 4}" height="${Math.abs(y(t) - y(0))}" fill="none" stroke="${css("--ink")}" stroke-width="1.3"/>`;
+    s += `<text x="${x0 + w / 2}" y="${H - 2}" text-anchor="middle">${k + 1}</text>`;
+  }
+  s += `<text x="2" y="12">out</text></svg>`;
+  $("bars").innerHTML = s;
+}
+
+/* ---------- refresh ---------- */
+let busy = false, pending = null;
+function refresh(rebuild) {
+  if (rebuild) { buildDevice(); effectiveMatrix(); }
+  const r = rng(device * 31 + sample);
+  const { Y, s } = outputs(r);
+  const z = single >= 0 ? Array.from({ length: N }, (_, j) => (j === single ? 1 : 0)) : X[sample];
+  const { c, frames } = run(z, true);
+  drawFrames(frames);
+  const target = single >= 0 ? D.W.map((row) => row[single]) : T[sample];
+  bars(target, readOut(c, r).map((v) => v * s));
+  const e = relErr(Y.map((y) => y.map((v) => v * s)));
+  $("s-opt").textContent = e.toFixed(3); $("s-int4").textContent = int4Err.toFixed(3);
+  const v = $("s-verdict"); const ok = e <= int4Err;
+  v.textContent = ok ? "beats INT4" : (e < 2 * int4Err ? "worse than INT4" : "broken");
+  v.className = "big verdict " + (ok ? "good" : "badv");
+}
+function schedule(rebuild) { if (busy) { pending = rebuild || pending; return; } busy = true; requestAnimationFrame(() => { refresh(rebuild); busy = false; if (pending !== null) { const p = pending; pending = null; schedule(p); } }); }
+
+const fmt = { etch: (v) => `${v.toFixed(2)} rad`, shift: (v) => `${v.toFixed(2)} px`, gap: (v) => `${v.toFixed(1)} %`, wl: (v) => `${v.toFixed(2)} nm`, ref: (v) => `${v.toFixed(2)} rad`, photons: (v) => (v ? PHOTONS[v].toLocaleString() : "no noise") };
+[["k-etch", "etch"], ["k-shift", "shift"], ["k-gap", "gap"], ["k-wl", "wl"], ["k-ref", "ref"], ["k-ph", "photons"]].forEach(([id, key]) => {
+  const el = $(id), show = () => { $(id + "-v").textContent = fmt[key](+el.value); };
+  show();
+  el.addEventListener("input", () => { knob[key] = +el.value; show(); schedule(key !== "photons" && key !== "ref" ? true : (key === "ref")); });
+});
+$("k-recal").addEventListener("change", (e) => { knob.recal = e.target.checked; schedule(false); });
+$("sample").addEventListener("input", (e) => { sample = +e.target.value; single = -1; $("sample-v").textContent = "#" + (sample + 1); schedule(false); });
+$("reroll").addEventListener("click", () => { device += 1; drawUnits(); schedule(true); });
+[["v-int", "int"], ["v-ph", "ph"], ["v-plate", "plate"]].forEach(([id, v]) => $(id).addEventListener("click", () => {
+  view = v; ["v-int", "v-ph", "v-plate"].forEach((b) => $(b).setAttribute("aria-pressed", String(b === id))); schedule(false);
+}));
+
+/* ---------- initial build + self-check against Python ---------- */
+drawUnits(); buildDevice(); effectiveMatrix();
+let num = 0, den = 0;
+for (let k = 0; k < M; k++) for (let j = 0; j < N; j++) { const dr = C[k][j][0] - D.C_re[k][j], di = C[k][j][1] - D.C_im[k][j]; num += dr * dr + di * di; den += D.C_re[k][j] ** 2 + D.C_im[k][j] ** 2; }
+{ let m2 = 0; C.forEach((row) => row.forEach(() => {})); let s2 = 0, cnt = 0; X.forEach((x) => C.forEach((row) => { let a = 0, b = 0; row.forEach((v, j) => { a += v[0] * x[j]; b += v[1] * x[j]; }); s2 += a * a + b * b; cnt++; })); gScale = 1 / (s2 / cnt); }
+$("check").textContent = `Self-check: the browser's effective matrix matches the Python simulator's to ${Math.sqrt(num / den).toExponential(1)} (relative). Grid ${n} × ${n} samples, ${os} samples per plate pixel, pixel pitch ${(O.pitch * 1e6).toFixed(2)} µm, plates ${P} × ${P} pixels, gaps ${(O.gaps[0] * 1e3).toFixed(2)} mm, 16 etch depths.`;
+$("geom").textContent = `Each panel shows the ${(n * O.dx * 1e3).toFixed(2)} mm simulation window; the plates are the ${(P * O.pitch * 1e3).toFixed(2)} mm square in the middle (white outline). Light outside a plate is blocked. Compiled from rows 1–16 and columns 1–16 of layer 15 q_proj; ${D.metrics.free_phases_per_weight} etched pixels per weight. Phase view shows the light's phase as hue; plate etch shows each plate's 16 depths.`;
+refresh(false);
+
+/* ---------- G1 section ---------- */
+(() => {
+  const g = D.g1, b = g.baselines, m = g.metrics;
+  $("g1plates").innerHTML = g.plates.map((src, k) => `<figure><img src="${src}" alt="Plate ${k + 1} etch map, 576 by 576 pixels, 16 depths"><figcaption>plate ${k + 1}</figcaption></figure>`).join("");
+  const rows = [["Optics, activation-weighted error", m.act_err, true], ["INT4 round-to-nearest", b.int4_act], ["GPTQ INT4 (best 4-bit method)", b.gptq4_act], ["INT3 round-to-nearest", b.int3_act], ["Optics, plain matrix (Frobenius) error", m.matrix_err], ["INT4, plain matrix error", b.int4_fro], ["Light reaching the measured signal, η", m.eta]];
+  $("g1table").innerHTML = `<tr><th>Measure</th><th style="text-align:right">Value</th></tr>` + rows.map(([k, v, hl]) => `<tr><td${hl ? ' style="font-weight:600"' : ""}>${k}</td><td class="num">${k.startsWith("Light") ? v.toExponential(1) : v.toFixed(3)}</td></tr>`).join("");
+  const h = g.history, pts = h.step.map((s, i) => [s, h.act_err[i], h.stage ? h.stage[i] : 1]).filter((p) => p[1] != null);
+  const W = 520, H = 240, l = 44, r = 10, t = 10, bt = 36, xmax = Math.max(...pts.map((p) => p[0]));
+  const ly = (v) => t + (Math.log10(1) - Math.log10(v)) / (Math.log10(1) - Math.log10(0.03)) * (H - t - bt), lx = (v) => l + v / xmax * (W - l - r);
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Activation error during training, log scale">`;
+  [1, 0.3, 0.1, 0.03].forEach((v) => { s += `<line x1="${l}" x2="${W - r}" y1="${ly(v)}" y2="${ly(v)}" stroke="${css("--rule")}"/><text x="${l - 6}" y="${ly(v) + 3}" text-anchor="end">${v}</text>`; });
+  [[b.int4_act, "INT4"], [b.gptq4_act, "GPTQ"]].forEach(([v, k]) => { s += `<line x1="${l}" x2="${W - r}" y1="${ly(v)}" y2="${ly(v)}" stroke="${css("--ref")}" stroke-dasharray="4 3"/><text x="${W - r - 2}" y="${ly(v) - 4}" text-anchor="end" style="fill:${css("--ref")}">${k} ${v.toFixed(3)}</text>`; });
+  const st2 = pts.find((p) => p[2] === 2);
+  if (st2) s += `<line x1="${lx(st2[0])}" x2="${lx(st2[0])}" y1="${t}" y2="${H - bt}" stroke="${css("--muted")}" stroke-dasharray="2 3"/><text x="${lx(st2[0]) + 4}" y="${t + 10}">finer grid</text>`;
+  s += `<polyline fill="none" stroke="${css("--accent")}" stroke-width="2" points="${pts.map((p) => `${lx(p[0])},${ly(p[1])}`).join(" ")}"/>`;
+  const last = pts[pts.length - 1]; s += `<circle cx="${lx(last[0])}" cy="${ly(last[1])}" r="4" fill="${css("--accent")}"/>`;
+  [0, 500, 1000, 1500, 2000].filter((v) => v <= xmax).forEach((v) => { s += `<text x="${lx(v)}" y="${H - 12}" text-anchor="middle">${v}</text>`; });
+  s += `<text x="${(W + l) / 2}" y="${H}" text-anchor="middle" dy="-2">training step</text></svg>`;
+  $("g1curve").innerHTML = s;
+})();
+
+/* ---------- pitch chart (owc/rigorous, reports/rigorous_pitch.md) ---------- */
+(() => {
+  const rows = [[16, 0.0369, 0.0579], [8, 0.0423, 0.0858], [4, 0.0381, 0.1495], [2, 0.0401, 0.3023], [1, 0.0463, 0.6025], [0.5, 0.0420, 0.9941]], thr = 0.0870;
+  const W = 940, H = 300, l = 50, r = 130, t = 12, bt = 40;
+  const lx = (p) => l + (Math.log2(16) - Math.log2(p)) / (Math.log2(16) - Math.log2(0.5)) * (W - l - r);
+  const ly = (v) => t + (Math.log10(1.2) - Math.log10(v)) / (Math.log10(1.2) - Math.log10(0.03)) * (H - t - bt);
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Matrix error against pixel pitch for thin and rigorous plate models">`;
+  [1, 0.3, 0.1, 0.03].forEach((v) => { s += `<line x1="${l}" x2="${W - r}" y1="${ly(v)}" y2="${ly(v)}" stroke="${css("--rule")}"/><text x="${l - 6}" y="${ly(v) + 3}" text-anchor="end">${v}</text>`; });
+  s += `<line x1="${l}" x2="${W - r}" y1="${ly(thr)}" y2="${ly(thr)}" stroke="${css("--ref")}" stroke-dasharray="4 3"/><text x="${W - r + 6}" y="${ly(thr) + 3}" style="fill:${css("--ref")}">INT4 bar</text>`;
+  const line = (i, col, lab) => { s += `<polyline fill="none" stroke="${col}" stroke-width="2" points="${rows.map((q) => `${lx(q[0])},${ly(q[i])}`).join(" ")}"/>`; rows.forEach((q) => { s += `<circle cx="${lx(q[0])}" cy="${ly(q[i])}" r="3.5" fill="${col}"/>`; }); const q = rows[rows.length - 1]; s += `<text x="${lx(q[0]) + 8}" y="${ly(q[i]) + 4}" style="fill:${col}">${lab}</text>`; };
+  line(1, css("--muted"), "thin-plate model"); line(2, css("--accent"), "real glass, thin-compiled");
+  const aware = [[4, 0.0481], [2, 0.0610], [1, 0.1292]], ok = css("--ok");
+  s += `<polyline fill="none" stroke="${ok}" stroke-width="2.5" points="${aware.map((q) => `${lx(q[0])},${ly(q[1])}`).join(" ")}"/>`;
+  aware.forEach((q) => { s += `<circle cx="${lx(q[0])}" cy="${ly(q[1])}" r="4" fill="${ok}"/>`; });
+  s += `<text x="${lx(1) + 8}" y="${ly(0.1292) + 14}" style="fill:${ok}">real glass, compiled through it</text>`;
+  rows.forEach((q) => { s += `<text x="${lx(q[0])}" y="${H - 16}" text-anchor="middle">${q[0]}λ</text>`; });
+  s += `<text x="${(W - r + l) / 2}" y="${H - 2}" text-anchor="middle">pixel pitch (wavelengths at 940 nm); the tally assumed 0.5λ</text></svg>`;
+  $("pitch").innerHTML = s;
+})();
+
+/* ---------- risks ---------- */
+const RISKS = [
+  [1, "Pixels can't be as small as the cost tally assumes", "Deep etched relief stops acting like a thin mask at small pixels. Designing through the thick-glass physics holds the INT4 bar down to 2λ (1.9 µm) on a small test, 16× less density than the tally's λ/2. Below that needs more work or a metasurface process. The 2λ result uses an approximate thick-plate model and a 32 × 32 test; it needs confirming at full size."],
+  [1, "Alignment tolerance is a fraction of a pixel", "Slide the misalignment knob: a quarter-pixel shift of one plate already costs a lot here. Four plates, each held to sub-micron lateral precision, stable over temperature and vibration, is the hardest thing on the list. Gate G2 measures this and has not been run."],
+  [2, "Very little of the light arrives", "On the full matrix only about 1 photon in 10 000 lands in the measured signal (η ≈ 1e-4). Nothing in the compiler rewards efficiency yet. At about 1 000 photons per detection that is still only femtojoules per multiply, so it hurts the laser budget less than it sounds, but a low η also amplifies stray light and noise."],
+  [2, "The reference beam must stay phase-locked", "Homodyne readout measures the light against a reference beam. A 0.1 rad drift costs about as much as INT4's whole error budget. Each module needs active phase locking."],
+  [2, "It only fits where the training text lives", "The full matrix beats INT4 on activations from WikiText, but its plain matrix error (0.16) is worse than INT4 (0.11). Inputs from a different kind of text could land in directions the plates fit poorly. Gate G3 tests one whole layer on held-out text, and other domains need checking too."],
+  [3, "Compiling a large model is slow", "One 576 × 576 tile took 19 minutes on this GPU. A model with a trillion weights is about 3 million tiles, roughly a million GPU-hours of compiling, before any fabrication."],
+];
+$("risks").innerHTML = RISKS.map(([sev, h, p]) => `<div class="risk sev-${sev}"><h3>${h}</h3><p>${p}</p></div>`).join("");
+</script>

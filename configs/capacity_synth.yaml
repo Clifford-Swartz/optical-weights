@@ -1,0 +1,58 @@
+# Capacity curve on synthetic matrices (plan §8.1, week 2 milestone: error vs pixels for random 256x256).
+#
+# Error vs free phases per weight  fppw = K P^2 / (m n)  with m = n = 256 (m n = 65536), K in {1, 2, 4, 8},
+# P chosen per K so that fppw spans ~0.25 ... 16 (P = 256 sqrt(fppw / K), rounded to FFT-friendly sizes;
+# grid side n = 4P with oversample 2, pad 2):
+#   K=1: P 128 256 384 512 768        -> fppw 0.25 1 2.25 4 9
+#   K=2: P  96 128 192 256 384 512    -> fppw 0.28 0.5 1.1 2 4.5 8
+#   K=4: P  64  96 128 192 256 384 512 -> fppw 0.25 0.56 1 2.25 4 9 16
+#   K=8: P  48  64  96 128 192 256 384 -> fppw 0.28 0.5 1.1 2 4.5 8 18
+# crossed with four matrix kinds (gaussian first; orthogonal, lowrank r=32, heavytail alpha=1): 100 runs.
+# Matrix objective (no activations). Auto-pruning OFF: low-budget runs are cheap and we want the whole
+# curve, not points stopped at 20 % of training.
+#
+# Grid: plates are trained on the oversample-2 grid and then refined for 100 steps on an oversample-4 grid
+# (compile.refine_*): at oversample 2 the grid aliases the light diffracted by sharp pixel edges and the
+# reported error is ~2x optimistic (owc/compile.py "Grid refinement"); every run reports its plates' error on
+# the oversample-4 grid.
+#
+# Runtime (measured step costs, `--dry-run` prints per-run estimates and peak GPU memory): the largest steps
+# are K=1 P=768 0.25 s, K=4 P=512 0.22 s, K=8 P=384 0.25 s at batch 32 (oversample 2); refinement steps at
+# oversample 4, batch 16, cost 0.7-0.9 s. One matrix kind ~0.7 h, all four ~2.7 h. Peak memory 12 GB (K=1
+# P=768 refinement, n = 6144); gradient checkpointing is off everywhere (no memory saving in owc, +39 % time).
+name: capacity_synth
+description: synthetic capacity curves (gaussian, orthogonal, lowrank, heavytail), K 1-8, fppw 0.25-16
+base:
+  matrix: {source: synthetic, m: 256, n: 256, rank: 32, alpha: 1.0, seed: 0}
+  arch: A
+  optics: {levels: 16, pitch_wl: 4.0, oversample: 2, pad_factor: 2, d_rel: 1.0}
+  compile: {objective: matrix, steps: 1000, batch: 32, eval_every: 250, checkpoint_every: 250, prune: false,
+            refine_oversample: 4, refine_steps: 100, refine_batch: 16}
+sweep:
+  matrix.kind: [gaussian, orthogonal, lowrank, heavytail]
+runs:
+  - {optics.K: 1, optics.P: 128}
+  - {optics.K: 1, optics.P: 256}
+  - {optics.K: 1, optics.P: 384}
+  - {optics.K: 1, optics.P: 512}
+  - {optics.K: 1, optics.P: 768}
+  - {optics.K: 2, optics.P: 96}
+  - {optics.K: 2, optics.P: 128}
+  - {optics.K: 2, optics.P: 192}
+  - {optics.K: 2, optics.P: 256}
+  - {optics.K: 2, optics.P: 384}
+  - {optics.K: 2, optics.P: 512}
+  - {optics.K: 4, optics.P: 64}
+  - {optics.K: 4, optics.P: 96}
+  - {optics.K: 4, optics.P: 128}
+  - {optics.K: 4, optics.P: 192}
+  - {optics.K: 4, optics.P: 256}
+  - {optics.K: 4, optics.P: 384}
+  - {optics.K: 4, optics.P: 512}
+  - {optics.K: 8, optics.P: 48}
+  - {optics.K: 8, optics.P: 64}
+  - {optics.K: 8, optics.P: 96}
+  - {optics.K: 8, optics.P: 128}
+  - {optics.K: 8, optics.P: 192}
+  - {optics.K: 8, optics.P: 256}
+  - {optics.K: 8, optics.P: 384}

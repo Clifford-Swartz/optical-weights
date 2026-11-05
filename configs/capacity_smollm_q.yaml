@@ -1,0 +1,37 @@
+# Capacity curve on a real projection matrix (plan §8.1, week 3 milestone: G1 read).
+#
+# SmolLM2-135M layer 15 q_proj (576 x 576, m n = 331776), captured activations (8192 train / 2048 eval),
+# activation objective (preferred, §5.1) vs matrix objective, K in {2, 4, 8}, P with FFT-friendly grids
+# n = 4P: P 192 288 384 576 768 (n 768 1152 1536 2304 3072):
+#   fppw = K P^2 / 331776:   P=192: 0.22 0.44 0.89 | P=288: 0.5 1 2 | P=384: 0.89 1.8 3.6
+#                            P=576: 2 4 8          | P=768: 3.6 7.1 14   (K = 2 | 4 | 8)
+# 2 objectives x 3 K x 5 P = 30 runs, batch 32 everywhere (one optimiser setting across the curve).
+# Auto-pruning OFF: a pruned point is an unconverged upper bound that would bend the curve below the knee, and
+# the small budgets are cheap. The activation K=4 P=576 run is the shared G1 design point (identical config in
+# archs/pitch/precision/g3_layer, same compile as the noise_g2 corner): whichever sweep runs it first, the
+# others copy or reuse it.
+#
+# Grid: 2000 steps on the oversample-2 grid, then 200 refinement steps on an oversample-4 grid
+# (compile.refine_*). Plates trained only at oversample 2 lose ~2x in accuracy on a converged grid, about the
+# size of the INT4 error itself; the refinement recovers it (owc/compile.py "Grid refinement"). The G1 flag
+# uses the refined plates.
+#
+# Runtime (measured step costs; `--dry-run` prints per-run estimates and peak GPU memory): K=4 P=576 0.28 s per
+# oversample-2 step and 1.98 s per oversample-4 refinement step (batch 16) -> ~19 min per run; K=8 P=768 1.43 s
+# per step -> ~1 h. Whole sweep ~7.4 h, about half per objective (the queue resumes across nights; the
+# activation half, G1-relevant, runs first). Peak memory 11 GB (K=8 P=576 refinement); the refinement batch
+# shrinks with P to keep every run under ~12 GB. No gradient checkpointing (no memory saving in owc, +39 % time).
+name: capacity_smollm_q
+description: SmolLM2-135M L15 q_proj capacity curve, activation vs matrix objective, K 2/4/8, P 192-768
+base:
+  matrix: {source: smollm2, name: q_proj, layer: 15, n_act_train: 8192, n_act_eval: 2048}
+  arch: A
+  optics: {levels: 16, pitch_wl: 4.0, oversample: 2, pad_factor: 2, d_rel: 1.0}
+  compile: {steps: 2000, batch: 32, eval_every: 250, checkpoint_every: 250, prune: false, refine_oversample: 4,
+            refine_steps: 200, refine_batch: 16}
+sweep:
+  compile.objective: [activation, matrix]
+  optics.K: [2, 4, 8]
+zip:
+  optics.P: [192, 288, 384, 576, 768]
+  compile.refine_batch: [32, 32, 16, 16, 8]

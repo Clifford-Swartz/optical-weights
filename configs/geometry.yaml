@@ -1,0 +1,43 @@
+# Geometry sweep (plan §8.4): gap distance, macro-pixel layout, sign encoding, detector region size.
+#
+# One-at-a-time variations around a base design. To keep 16 runs affordable the matrix is the top-left
+# 256 x 256 block of SmolLM2-135M L15 q_proj (real weight statistics, activations restricted to the block's
+# 256 inputs), arch A, K=4, P=256 (fppw 4), L=16, activation objective, 1500 steps.
+#   d_rel     gap in units of d_unit = P pitch^2 / lambda (base 1.0): 0.125 0.25 0.5 2 4
+#   layout    hex input lattice, hex detector lattice (base: square)
+#   signs     glass-mode dual rail with a fixed pi step (encoding: pair), interleaved A|B halves vs split
+#             half-planes (base: signed amplitude)
+#   fill      macro-pixel side / cell side (in_fill) and detector region side / cell side (out_fill):
+#             0.25 0.75 1.0 (base 0.5)
+#
+# Grid: 150 refinement steps on an oversample-4 grid after the main compile (owc/compile.py "Grid
+# refinement"); the geometry effects (fills, lattices, gaps) are compared on refined plates.
+#
+# Runtime (measured costs, `--dry-run`): P=256 (n=1024) 0.05 s/step, refinement (n=2048) 0.22 s/step ->
+# ~2 min per run, ~30 min in total; peak GPU memory ~4 GB.
+name: geometry
+description: one-at-a-time geometry variants (gaps, lattice, sign encoding, fills) on a q_proj 256 block
+base:
+  matrix: {source: smollm2, name: q_proj, layer: 15, block: [0, 0, 256, 256], n_act_train: 8192,
+           n_act_eval: 2048}
+  arch: A
+  optics: {K: 4, P: 256, levels: 16, pitch_wl: 4.0, oversample: 2, pad_factor: 2, d_rel: 1.0}
+  compile: {objective: activation, steps: 1500, batch: 32, eval_every: 250, checkpoint_every: 250,
+            prune: false, refine_oversample: 4, refine_steps: 150, refine_batch: 32}
+runs:
+  - {name: base}
+  - {name: gap_0.125, optics.d_rel: 0.125}
+  - {name: gap_0.25, optics.d_rel: 0.25}
+  - {name: gap_0.5, optics.d_rel: 0.5}
+  - {name: gap_2, optics.d_rel: 2.0}
+  - {name: gap_4, optics.d_rel: 4.0}
+  - {name: hex_in, optics.in_arrangement: hex}
+  - {name: hex_out, optics.out_arrangement: hex}
+  - {name: pair_interleaved, optics.encoding: pair, optics.pair_layout: interleaved}
+  - {name: pair_split, optics.encoding: pair, optics.pair_layout: split}
+  - {name: in_fill_0.25, optics.in_fill: 0.25}
+  - {name: in_fill_0.75, optics.in_fill: 0.75}
+  - {name: in_fill_1.0, optics.in_fill: 1.0}
+  - {name: out_fill_0.25, optics.out_fill: 0.25}
+  - {name: out_fill_0.75, optics.out_fill: 0.75}
+  - {name: out_fill_1.0, optics.out_fill: 1.0}

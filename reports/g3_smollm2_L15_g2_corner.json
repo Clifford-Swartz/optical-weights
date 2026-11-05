@@ -1,0 +1,636 @@
+{
+ "kind": "g3_optical",
+ "model": "smollm2",
+ "layer": 15,
+ "tag": "smollm2_L15_g2_corner",
+ "smoke": false,
+ "ppl_base": 17.463197575068815,
+ "eval": {
+  "dataset": "wikitext-2-raw-v1",
+  "split": "test",
+  "seq_len": 1024,
+  "n_windows": 297,
+  "n_predicted_tokens": 303831,
+  "max_windows": null
+ },
+ "layers": {
+  "15": {
+   "ppl": {
+    "optical_all": 17.500263958003217,
+    "optical_all_noisy": 21.10353026359136
+   },
+   "delta": {
+    "optical_all": 0.03706638293440179,
+    "optical_all_noisy": 3.640332688522543
+   },
+   "complete": true,
+   "g3_threshold_delta": 0.10681618520116487,
+   "threshold_source": "/mnt/c/Users/Black Mamba/Desktop/Projects/Light/optical-weights/reports/g3_baselines.json",
+   "projections": {
+    "q_proj": {
+     "source": "/mnt/c/Users/Black Mamba/Desktop/Projects/Light/optical-weights/runs/g3_layer/24e9d8efd1",
+     "tiles": 1,
+     "encoding": "signed",
+     "residual": false,
+     "arch": "A",
+     "K": 4,
+     "P": 576,
+     "levels": 16,
+     "oversample_final": 4,
+     "err": 0.04904456569593324,
+     "metric": "act",
+     "matrix_err": 0.16321056690787325,
+     "act_err": 0.04904456569593324,
+     "int4_ratio": 0.5505463875243801,
+     "eta": 0.00010451718575807345
+    },
+    "k_proj": {
+     "source": "/mnt/c/Users/Black Mamba/Desktop/Projects/Light/optical-weights/runs/g3_layer/404f8cd824",
+     "tiles": 1,
+     "encoding": "signed",
+     "residual": false,
+     "arch": "A",
+     "K": 4,
+     "P": 384,
+     "levels": 16,
+     "oversample_final": 4,
+     "err": 0.03565752480993527,
+     "metric": "act",
+     "matrix_err": 0.1397254158240456,
+     "act_err": 0.03565752480993527,
+     "int4_ratio": 0.4854194209896349,
+     "eta": 0.00010991587751105448
+    },
+    "v_proj": {
+     "source": "/mnt/c/Users/Black Mamba/Desktop/Projects/Light/optical-weights/runs/g3_layer/936e15bd5c",
+     "tiles": 1,
+     "encoding": "signed",
+     "residual": false,
+     "arch": "A",
+     "K": 4,
+     "P": 384,
+     "levels": 16,
+     "oversample_final": 4,
+     "err": 0.0807207975610437,
+     "metric": "act",
+     "matrix_err": 0.11481205873439967,
+     "act_err": 0.0807207975610437,
+     "int4_ratio": 0.45126155671942514,
+     "eta": 3.345741723802983e-05
+    },
+    "o_proj": {
+     "source": "/mnt/c/Users/Black Mamba/Desktop/Projects/Light/optical-weights/runs/g3_layer/090a63fc15",
+     "tiles": 1,
+     "encoding": "signed",
+     "residual": false,
+     "arch": "A",
+     "K": 4,
+     "P": 576,
+     "levels": 16,
+     "oversample_final": 4,
+     "err": 0.06362489949744068,
+     "metric": "act",
+     "matrix_err": 0.1850580824347694,
+     "act_err": 0.06362489949744068,
+     "int4_ratio": 0.674022818331449,
+     "eta": 0.00012230109151761925
+    },
+    "gate_proj": {
+     "source": "/mnt/c/Users/Black Mamba/Desktop/Projects/Light/optical-weights/runs/g3_layer/4002778b0a",
+     "tiles": 3,
+     "encoding": "signed",
+     "residual": false,
+     "arch": "A",
+     "K": 4,
+     "P": 576,
+     "levels": 16,
+     "oversample_final": 4,
+     "err": 0.055050988636562166,
+     "metric": "act",
+     "matrix_err": 0.12840680423705644,
+     "act_err": 0.055050988636562166,
+     "int4_ratio": 0.6909056901403758,
+     "eta": 0.00013651001135051854
+    },
+    "up_proj": {
+     "source": "/mnt/c/Users/Black Mamba/Desktop/Projects/Light/optical-weights/runs/g3_layer/26d0c52863",
+     "tiles": 3,
+     "encoding": "signed",
+     "residual": false,
+     "arch": "A",
+     "K": 4,
+     "P": 576,
+     "levels": 16,
+     "oversample_final": 4,
+     "err": 0.07025122112772957,
+     "metric": "act",
+     "matrix_err": 0.11924995746307501,
+     "act_err": 0.07025122112772957,
+     "int4_ratio": 0.6569399330943331,
+     "eta": 9.533552435722154e-05
+    },
+    "down_proj": {
+     "source": "/mnt/c/Users/Black Mamba/Desktop/Projects/Light/optical-weights/runs/g3_layer/0ef019e08c",
+     "tiles": 3,
+     "encoding": "signed",
+     "residual": false,
+     "arch": "A",
+     "K": 4,
+     "P": 576,
+     "levels": 16,
+     "oversample_final": 4,
+     "err": 0.07633574150018191,
+     "metric": "act",
+     "matrix_err": 0.10759322810267331,
+     "act_err": 0.07633574150018191,
+     "int4_ratio": 0.7025127693474102,
+     "eta": 0.00011490925954806664
+    }
+   },
+   "noise": {
+    "etch_sigma": 0.05,
+    "level_offset": 0.05,
+    "shift_px": 0.25,
+    "rotation_mrad": 0.5,
+    "gap_rel": 0.005,
+    "wavelength_drift": 1e-10,
+    "edge_rounding": 0.1,
+    "enc_amp_sigma": 0.01,
+    "enc_phase_sigma": 0.02,
+    "ref_phase_sigma": 0.05,
+    "enc_bits": 8,
+    "photons": 1000.0,
+    "read_noise": 0.5,
+    "adc_bits": 8,
+    "adc_clip": 4.0,
+    "ref_phase_jitter": 0.02,
+    "recalibrate": "scale",
+    "edge_model": "cell"
+   },
+   "noise_draws": [
+    {
+     "draw": 0,
+     "ppl": 20.94743922298963,
+     "delta": 3.4842416479208147,
+     "tiles": {
+      "q_proj": {
+       "tiles": [
+        {
+         "tile": 0,
+         "scale": -883.0390276662113,
+         "photon_scale": 263487007.32637188,
+         "adc_full_scale": 106.11214352338541
+        }
+       ]
+      },
+      "k_proj": {
+       "tiles": [
+        {
+         "tile": 0,
+         "scale": -660.0430950513812,
+         "photon_scale": 84811058.31748986,
+         "adc_full_scale": 93.89020163434921
+        }
+       ]
+      },
+      "v_proj": {
+       "tiles": [
+        {
+         "tile": 0,
+         "scale": -252.21480892641364,
+         "photon_scale": 152239125.14467198,
+         "adc_full_scale": 96.78995684977819
+        }
+       ]
+      },
+      "o_proj": {
+       "tiles": [
+        {
+         "tile": 0,
+         "scale": -569.680257312551,
+         "photon_scale": 257115732.1914691,
+         "adc_full_scale": 100.20885990663372
+        }
+       ]
+      },
+      "gate_proj": {
+       "tiles": [
+        {
+         "tile": 0,
+         "scale": 810.6662550703305,
+         "photon_scale": 1213373754.2513068,
+         "adc_full_scale": 91.57245168808242
+        },
+        {
+         "tile": 1,
+         "scale": -872.371960501888,
+         "photon_scale": 1017984972.4384011,
+         "adc_full_scale": 99.09373202936108
+        },
+        {
+         "tile": 2,
+         "scale": -834.9405387616201,
+         "photon_scale": 901709014.6978449,
+         "adc_full_scale": 103.16215510679584
+        }
+       ]
+      },
+      "up_proj": {
+       "tiles": [
+        {
+         "tile": 0,
+         "scale": 540.3558702877094,
+         "photon_scale": 1245586210.6540267,
+         "adc_full_scale": 95.85466331289112
+        },
+        {
+         "tile": 1,
+         "scale": 83.71262458850235,
+         "photon_scale": 1184310587.8454182,
+         "adc_full_scale": 80.68651257638301
+        },
+        {
+         "tile": 2,
+         "scale": 683.8548692715332,
+         "photon_scale": 853481412.1950754,
+         "adc_full_scale": 105.54925230395325
+        }
+       ]
+      },
+      "down_proj": {
+       "tiles": [
+        {
+         "tile": 0,
+         "scale": 398.9668203154738,
+         "photon_scale": 662727769.7808633,
+         "adc_full_scale": 88.18462010939507
+        },
+        {
+         "tile": 1,
+         "scale": 487.77946239696837,
+         "photon_scale": 627343337.3526067,
+         "adc_full_scale": 89.97483634036212
+        },
+        {
+         "tile": 2,
+         "scale": -558.6771009853653,
+         "photon_scale": 684314570.9473579,
+         "adc_full_scale": 98.15971243284383
+        }
+       ]
+      }
+     }
+    },
+    {
+     "draw": 1,
+     "ppl": 21.444677070306113,
+     "delta": 3.9814794952372985,
+     "tiles": {
+      "q_proj": {
+       "tiles": [
+        {
+         "tile": 0,
+         "scale": -746.4257641904461,
+         "photon_scale": 322936266.37966394,
+         "adc_full_scale": 94.92425877451684
+        }
+       ]
+      },
+      "k_proj": {
+       "tiles": [
+        {
+         "tile": 0,
+         "scale": -614.5975800093784,
+         "photon_scale": 72658742.83862253,
+         "adc_full_scale": 107.40121234394083
+        }
+       ]
+      },
+      "v_proj": {
+       "tiles": [
+        {
+         "tile": 0,
+         "scale": -234.1328971337811,
+         "photon_scale": 156023021.1891218,
+         "adc_full_scale": 95.51120343056762
+        }
+       ]
+      },
+      "o_proj": {
+       "tiles": [
+        {
+         "tile": 0,
+         "scale": -611.1799385932733,
+         "photon_scale": 265278204.10995138,
+         "adc_full_scale": 102.69758234857234
+        }
+       ]
+      },
+      "gate_proj": {
+       "tiles": [
+        {
+         "tile": 0,
+         "scale": 846.4235542027886,
+         "photon_scale": 892330189.0619934,
+         "adc_full_scale": 105.59351817965117
+        },
+        {
+         "tile": 1,
+         "scale": -870.2997856382957,
+         "photon_scale": 1041284780.6037673,
+         "adc_full_scale": 100.90665775293986
+        },
+        {
+         "tile": 2,
+         "scale": -233.9975372914352,
+         "photon_scale": 884045983.0892587,
+         "adc_full_scale": 73.59409537256793
+        }
+       ]
+      },
+      "up_proj": {
+       "tiles": [
+        {
+         "tile": 0,
+         "scale": 49.424446338640855,
+         "photon_scale": 1223980296.3138862,
+         "adc_full_scale": 82.91654443166928
+        },
+        {
+         "tile": 1,
+         "scale": 102.44840153248064,
+         "photon_scale": 1203680739.0986052,
+         "adc_full_scale": 83.65900644881015
+        },
+        {
+         "tile": 2,
+         "scale": 238.401085086968,
+         "photon_scale": 1032069749.2841398,
+         "adc_full_scale": 79.0326504907108
+        }
+       ]
+      },
+      "down_proj": {
+       "tiles": [
+        {
+         "tile": 0,
+         "scale": 582.1048448137688,
+         "photon_scale": 631873797.6004256,
+         "adc_full_scale": 97.4603466743437
+        },
+        {
+         "tile": 1,
+         "scale": 514.4951614365701,
+         "photon_scale": 629837901.9076955,
+         "adc_full_scale": 89.06265597291106
+        },
+        {
+         "tile": 2,
+         "scale": -536.8148832189557,
+         "photon_scale": 636259772.9149141,
+         "adc_full_scale": 92.5391687477093
+        }
+       ]
+      }
+     }
+    },
+    {
+     "draw": 2,
+     "ppl": 21.259621304193086,
+     "delta": 3.796423729124271,
+     "tiles": {
+      "q_proj": {
+       "tiles": [
+        {
+         "tile": 0,
+         "scale": 48.680063503385675,
+         "photon_scale": 286514037.8166596,
+         "adc_full_scale": 76.92284204683959
+        }
+       ]
+      },
+      "k_proj": {
+       "tiles": [
+        {
+         "tile": 0,
+         "scale": -597.8255416539255,
+         "photon_scale": 89780335.11249353,
+         "adc_full_scale": 84.02186640716835
+        }
+       ]
+      },
+      "v_proj": {
+       "tiles": [
+        {
+         "tile": 0,
+         "scale": -197.86974397780645,
+         "photon_scale": 147507112.9542469,
+         "adc_full_scale": 95.56394014475332
+        }
+       ]
+      },
+      "o_proj": {
+       "tiles": [
+        {
+         "tile": 0,
+         "scale": -601.212649813701,
+         "photon_scale": 275430522.02948225,
+         "adc_full_scale": 102.06310678293912
+        }
+       ]
+      },
+      "gate_proj": {
+       "tiles": [
+        {
+         "tile": 0,
+         "scale": 832.3479638255092,
+         "photon_scale": 1235397028.60009,
+         "adc_full_scale": 94.33041801925347
+        },
+        {
+         "tile": 1,
+         "scale": -834.1136420524308,
+         "photon_scale": 935624889.7976333,
+         "adc_full_scale": 90.73550133949085
+        },
+        {
+         "tile": 2,
+         "scale": -671.9646388348747,
+         "photon_scale": 720526224.9993166,
+         "adc_full_scale": 73.167407045694
+        }
+       ]
+      },
+      "up_proj": {
+       "tiles": [
+        {
+         "tile": 0,
+         "scale": 651.9235004833758,
+         "photon_scale": 1203863369.4315386,
+         "adc_full_scale": 98.77830117924098
+        },
+        {
+         "tile": 1,
+         "scale": 543.4678242035334,
+         "photon_scale": 1321209056.9939432,
+         "adc_full_scale": 94.45328032989602
+        },
+        {
+         "tile": 2,
+         "scale": 691.7268573411951,
+         "photon_scale": 1035330714.6401324,
+         "adc_full_scale": 99.5894142226111
+        }
+       ]
+      },
+      "down_proj": {
+       "tiles": [
+        {
+         "tile": 0,
+         "scale": 299.12571554915746,
+         "photon_scale": 548769684.6115761,
+         "adc_full_scale": 82.57399487531961
+        },
+        {
+         "tile": 1,
+         "scale": 488.6971179930733,
+         "photon_scale": 684713806.2268925,
+         "adc_full_scale": 92.51354117650939
+        },
+        {
+         "tile": 2,
+         "scale": -557.2469837149368,
+         "photon_scale": 659095174.8147533,
+         "adc_full_scale": 96.89815042443577
+        }
+       ]
+      }
+     }
+    },
+    {
+     "draw": 3,
+     "ppl": 20.666908853452096,
+     "delta": 3.203711278383281,
+     "tiles": {
+      "q_proj": {
+       "tiles": [
+        {
+         "tile": 0,
+         "scale": -824.2209697819713,
+         "photon_scale": 210877807.3823938,
+         "adc_full_scale": 109.48088020632828
+        }
+       ]
+      },
+      "k_proj": {
+       "tiles": [
+        {
+         "tile": 0,
+         "scale": -623.1591110924699,
+         "photon_scale": 89638396.19296136,
+         "adc_full_scale": 107.28098718358386
+        }
+       ]
+      },
+      "v_proj": {
+       "tiles": [
+        {
+         "tile": 0,
+         "scale": -200.45617655640146,
+         "photon_scale": 149897546.70643947,
+         "adc_full_scale": 89.08926351687327
+        }
+       ]
+      },
+      "o_proj": {
+       "tiles": [
+        {
+         "tile": 0,
+         "scale": -410.13790573533834,
+         "photon_scale": 257279453.7687825,
+         "adc_full_scale": 79.61420958968344
+        }
+       ]
+      },
+      "gate_proj": {
+       "tiles": [
+        {
+         "tile": 0,
+         "scale": 807.2908469638152,
+         "photon_scale": 1213677790.6521983,
+         "adc_full_scale": 90.43684166915189
+        },
+        {
+         "tile": 1,
+         "scale": -609.6754696305196,
+         "photon_scale": 1125281316.7956648,
+         "adc_full_scale": 80.63605469438582
+        },
+        {
+         "tile": 2,
+         "scale": -822.0687092617985,
+         "photon_scale": 827584386.9483016,
+         "adc_full_scale": 106.36166219739648
+        }
+       ]
+      },
+      "up_proj": {
+       "tiles": [
+        {
+         "tile": 0,
+         "scale": 438.7656493503038,
+         "photon_scale": 1408981392.7432375,
+         "adc_full_scale": 91.44236969589313
+        },
+        {
+         "tile": 1,
+         "scale": 610.9583692045096,
+         "photon_scale": 1234707899.5465348,
+         "adc_full_scale": 95.65549503138729
+        },
+        {
+         "tile": 2,
+         "scale": 660.4765119093151,
+         "photon_scale": 1006413365.2799529,
+         "adc_full_scale": 93.86687251475514
+        }
+       ]
+      },
+      "down_proj": {
+       "tiles": [
+        {
+         "tile": 0,
+         "scale": 407.9897395371526,
+         "photon_scale": 629604408.6131359,
+         "adc_full_scale": 86.20003564078641
+        },
+        {
+         "tile": 1,
+         "scale": 231.54957196027152,
+         "photon_scale": 691569387.7296139,
+         "adc_full_scale": 87.37932708754444
+        },
+        {
+         "tile": 2,
+         "scale": -568.9214703767617,
+         "photon_scale": 663549410.2263459,
+         "adc_full_scale": 102.62129961905407
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "g3_delta": 3.640332688522543,
+   "pass": false
+  }
+ },
+ "seconds": 1878.9363093479988,
+ "provenance": {
+  "source_hash": "dbb5cf5e7595",
+  "git_commit": "9bd25e7e410fdaeb500685267e6a959113d90653+dirty",
+  "torch": "2.9.1+rocm6.4",
+  "device": "AMD Radeon RX 7900 XTX",
+  "hip": "6.4.43484-123eb5128"
+ }
+}

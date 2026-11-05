@@ -163,10 +163,10 @@
    "pass": true
   }
  },
- "seconds": 98.88625272100035,
+ "seconds": 97.02788012999918,
  "provenance": {
-  "source_hash": "16f15695ba16",
-  "git_commit": "348ea38b0bc9c70d03cac3d9cf79cb4cbcc7dcfd",
+  "source_hash": "dbb5cf5e7595",
+  "git_commit": "9bd25e7e410fdaeb500685267e6a959113d90653+dirty",
   "torch": "2.9.1+rocm6.4",
   "device": "AMD Radeon RX 7900 XTX",
   "hip": "6.4.43484-123eb5128"

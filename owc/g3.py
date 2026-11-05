@@ -93,6 +93,9 @@ __all__ = [
 #: decoder-layer linears (``models.extract.LINEAR_NAMES``; repeated here so importing owc.g3 needs no models/)
 PROJECTIONS: Tuple[str, ...] = ("q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj")
 N_CALIB = 2048
+#: unit-vector probes per batch when extracting a noisy device's matrix; the model and earlier layers share the
+#: GPU here, and the default 64 needs one 10 GiB buffer on the 4608^2 grid
+EXTRACT_CHUNK = 16
 PathLike = Union[str, Path]
 LogFn = Callable[..., Any]
 Gain = Union[float, Tensor]
@@ -349,7 +352,7 @@ def optical_linear(part: OpticalPart, bias: Optional[Tensor] = None, tiles: Opti
 
 def _tile_matrices(part: OpticalPart, noise: NoiseConfig, seed: int, draw: int, device: Any) -> List[Tensor]:
     """Complex tile matrices of one fabricated device (static noise), optical parts only."""
-    from .noise import derive_seed, make_generator, sample_draw
+    from .noise import _effective, derive_seed, make_generator, sample_draw
 
     system = part.load_system(device)
     d = sample_draw(noise, system, make_generator(derive_seed(int(seed), "g3", part.name, "static", int(draw))))
@@ -358,11 +361,16 @@ def _tile_matrices(part: OpticalPart, noise: NoiseConfig, seed: int, draw: int, 
     subs = list(system.tiles) if tiled else [system]
     for i, sysm in enumerate(subs):
         di = system._tile_draw(d, i) if tiled else d
-        C = sysm.effective_matrix(di, complex=True).detach()
+        C = _effective(sysm, di, EXTRACT_CHUNK)
         R, sig = _lowrank_parts(sysm)
         out.append(_digital_split(C, R, sig, part.encoding))
     if len(out) != len(part.tiles):
         raise ValueError(f"{part.name}: the system has {len(out)} tiles, the part {len(part.tiles)}")
+    if part.run_dir is not None:                           # rebuilt next draw: the model shares this GPU
+        part.system = None
+        del system, subs
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
     return out
 
 

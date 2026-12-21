@@ -1,0 +1,72 @@
+{
+  "stage": "reference_fields",
+  "actions": [
+    {
+      "stage": "prepare",
+      "command": [
+        "/root/venvs/owc/bin/python",
+        "/mnt/c/Users/Black Mamba/Desktop/Projects/Light/optical-weights/scripts/prepare_stack_s3.py"
+      ],
+      "returncode": 0,
+      "seconds": 85.14178228378296
+    },
+    {
+      "stage": "budget",
+      "command": [
+        "/root/venvs/owc/bin/python",
+        "/mnt/c/Users/Black Mamba/Desktop/Projects/Light/optical-weights/scripts/budget_machine_b1.py"
+      ],
+      "returncode": 0,
+      "seconds": 7.969365835189819
+    },
+    {
+      "stage": "publish_initial",
+      "command": [
+        "/root/venvs/owc/bin/python",
+        "/mnt/c/Users/Black Mamba/Desktop/Projects/Light/optical-weights/scripts/publish_study_report.py"
+      ],
+      "returncode": 0,
+      "seconds": 32.83202314376831
+    },
+    {
+      "stage": "compile",
+      "command": [
+        "/root/venvs/owc/bin/python",
+        "/mnt/c/Users/Black Mamba/Desktop/Projects/Light/optical-weights/scripts/compile_stack_s3.py"
+      ],
+      "returncode": 0,
+      "seconds": 18291.754803180695
+    },
+    {
+      "stage": "publish_compiled",
+      "command": [
+        "/root/venvs/owc/bin/python",
+        "/mnt/c/Users/Black Mamba/Desktop/Projects/Light/optical-weights/scripts/publish_study_report.py"
+      ],
+      "returncode": 0,
+      "seconds": 17.29078507423401
+    },
+    {
+      "stage": "coarse_fields",
+      "command": [
+        "/root/venvs/owc/bin/python",
+        "/mnt/c/Users/Black Mamba/Desktop/Projects/Light/optical-weights/scripts/propagate_stack_s3.py",
+        "--grid",
+        "4"
+      ],
+      "returncode": 0,
+      "seconds": 6965.503655195236
+    },
+    {
+      "stage": "publish_coarse",
+      "command": [
+        "/root/venvs/owc/bin/python",
+        "/mnt/c/Users/Black Mamba/Desktop/Projects/Light/optical-weights/scripts/publish_study_report.py"
+      ],
+      "returncode": 0,
+      "seconds": 24.640381813049316
+    }
+  ],
+  "seconds": 25425.404265403748,
+  "updated_utc": "2026-11-17T03:13:10.606681+00:00"
+}

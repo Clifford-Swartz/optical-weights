@@ -1,0 +1,322 @@
+{
+  "schema": 1,
+  "target_error": 0.09013173667834459,
+  "cases": [
+    {
+      "floor": 0.05576878768710801,
+      "shot_a_s": 1.2816575457025934,
+      "thermal_a_s": 6.611609585847764e-10,
+      "read_b_s2": 0.0003556362120790223,
+      "total_a_s": 1.2816575463637543,
+      "signal_fraction": 0.9800457956126388,
+      "label": "Sun 0.5 nm; reference filter only",
+      "source_photon_rate_s": 1204151436145.4329,
+      "source_power_w": 2.5446637663027204e-07,
+      "reference_mode_equivalent_power_w": 6.925242879797361e-10,
+      "reference_projection_fraction": 0.0027214767797694816,
+      "gain": -208259.91246282659,
+      "target_time_s": 255.6378699328948,
+      "exposure_shot_only_s": 255.63759231985793,
+      "model": "bucket detector; passive uniform-beam input mask",
+      "bucket_mc_approx_2sem_time_bounds_s": [
+        254.89473259060867,
+        256.3810072798706
+      ],
+      "output_mode_filter_time_s": 250.71246440834682
+    },
+    {
+      "floor": 0.04942868427132111,
+      "shot_a_s": 1.2531958513836678,
+      "thermal_a_s": 5.90096439427705e-12,
+      "read_b_s2": 0.006545881560001043,
+      "total_a_s": 1.253195851389569,
+      "signal_fraction": 0.9989396564062443,
+      "label": "Sun 0.5 nm; both arms mode filtered",
+      "source_photon_rate_s": 3339331903.571205,
+      "source_power_w": 7.056816988753542e-10,
+      "reference_mode_equivalent_power_w": 7.056816988753542e-10,
+      "reference_projection_fraction": 1.0,
+      "gain": -576.657289462266,
+      "target_time_s": 220.61751118627993,
+      "exposure_shot_only_s": 220.61228795810084,
+      "model": "bucket detector; passive uniform-beam input mask",
+      "output_mode_filter_time_s": 220.4027954150796
+    },
+    {
+      "floor": 0.057003484727067046,
+      "shot_a_s": 0.677301080202053,
+      "thermal_a_s": 3.4140750010067894e-10,
+      "read_b_s2": 9.620865915991061e-05,
+      "total_a_s": 0.6773010805434605,
+      "signal_fraction": 0.9800457888928917,
+      "label": "Sun 1 nm; reference filter only",
+      "source_photon_rate_s": 2352253702727.163,
+      "source_power_w": 4.970891994071041e-07,
+      "reference_mode_equivalent_power_w": 1.3528113131182114e-09,
+      "reference_projection_fraction": 0.0027214664676268627,
+      "gain": -211598.6531703441,
+      "target_time_s": 138.95271755352036,
+      "exposure_shot_only_s": 138.95257543651653,
+      "model": "bucket detector; passive uniform-beam input mask",
+      "bucket_mc_approx_2sem_time_bounds_s": [
+        138.54878164599995,
+        139.35665346344155
+      ],
+      "output_mode_filter_time_s": 136.2754894836096
+    },
+    {
+      "floor": 0.05078453856048979,
+      "shot_a_s": 0.6622891956718832,
+      "thermal_a_s": 2.9669530101892977e-12,
+      "read_b_s2": 0.0017718739571321996,
+      "total_a_s": 0.6622891956748501,
+      "signal_fraction": 0.9989402363566829,
+      "label": "Sun 1 nm; both arms mode filtered",
+      "source_photon_rate_s": 6523204471.7632475,
+      "source_power_w": 1.378513643535257e-09,
+      "reference_mode_equivalent_power_w": 1.378513643535257e-09,
+      "reference_projection_fraction": 1.0,
+      "gain": -585.9126278277753,
+      "target_time_s": 119.44897572690338,
+      "exposure_shot_only_s": 119.44630040826894,
+      "model": "bucket detector; passive uniform-beam input mask",
+      "output_mode_filter_time_s": 119.33262479558493
+    },
+    {
+      "floor": 0.06755738755089995,
+      "shot_a_s": 0.4010143834903398,
+      "thermal_a_s": 1.9291114065171477e-10,
+      "read_b_s2": 2.9907309743941406e-05,
+      "total_a_s": 0.40101438368325093,
+      "signal_fraction": 0.9800458047314481,
+      "label": "Sun 2 nm; reference filter only",
+      "source_photon_rate_s": 4480292132272.13,
+      "source_power_w": 9.468041834004482e-07,
+      "reference_mode_equivalent_power_w": 2.576652564148263e-09,
+      "reference_projection_fraction": 0.002721422740468327,
+      "gain": -224706.94498080743,
+      "target_time_s": 112.6531290492565,
+      "exposure_shot_only_s": 112.65305441596855,
+      "model": "bucket detector; passive uniform-beam input mask",
+      "bucket_mc_approx_2sem_time_bounds_s": [
+        112.32564046002747,
+        112.9806176397461
+      ],
+      "output_mode_filter_time_s": 110.48258260210949
+    },
+    {
+      "floor": 0.06231940725082537,
+      "shot_a_s": 0.3921901004012881,
+      "thermal_a_s": 1.5262786336480397e-12,
+      "read_b_s2": 0.0005525484241219896,
+      "total_a_s": 0.3921901004028144,
+      "signal_fraction": 0.9989434161999307,
+      "label": "Sun 2 nm; both arms mode filtered",
+      "source_photon_rate_s": 12424421315.862343,
+      "source_power_w": 2.625606786462772e-09,
+      "reference_mode_equivalent_power_w": 2.625606786462772e-09,
+      "reference_projection_fraction": 1.0,
+      "gain": -622.2500685270323,
+      "target_time_s": 92.49860640031663,
+      "exposure_shot_only_s": 92.49719754234495,
+      "model": "bucket detector; passive uniform-beam input mask",
+      "output_mode_filter_time_s": 92.40813512196338
+    },
+    {
+      "floor": 0.06231940725082537,
+      "shot_a_s": 0.0002935210191038109,
+      "thermal_a_s": 1.5262786336480397e-12,
+      "read_b_s2": 1.0894490203592343e-08,
+      "total_a_s": 0.0002935210206300895,
+      "signal_fraction": 0.9613826363397031,
+      "label": "Sun 2 nm; mode filtered, lossless encoder",
+      "source_photon_rate_s": 12424421315.862343,
+      "source_power_w": 2.625606786462772e-09,
+      "reference_mode_equivalent_power_w": 2.625606786462772e-09,
+      "reference_projection_fraction": 1.0,
+      "gain": -622.2500685270323,
+      "target_time_s": 0.06926340249468432,
+      "exposure_shot_only_s": 0.06922630545517572,
+      "model": "bucket detector; ideal lossless input shaping",
+      "output_mode_filter_time_s": 0.06678941487677549
+    },
+    {
+      "floor": 0.04907138608532284,
+      "shot_a_s": 8.700105403383504e-07,
+      "thermal_a_s": 0.0,
+      "read_b_s2": 3.2061389303909124e-15,
+      "total_a_s": 8.700105403383504e-07,
+      "signal_fraction": 0.9989394123855088,
+      "label": "Laser 1 mW",
+      "source_photon_rate_s": 4732069573490147.0,
+      "source_power_w": 0.001,
+      "reference_mode_equivalent_power_w": 0.001,
+      "reference_projection_fraction": 1.0,
+      "gain": -571.9608885679404,
+      "target_time_s": 0.0001522170836955449,
+      "exposure_shot_only_s": 0.0001522133986122464,
+      "model": "bucket detector; passive uniform-beam input mask",
+      "output_mode_filter_time_s": 0.0001520689950457979
+    },
+    {
+      "floor": 0.04907138608532284,
+      "shot_a_s": 6.511334311516401e-10,
+      "thermal_a_s": 0.0,
+      "read_b_s2": 6.322037303698039e-20,
+      "total_a_s": 6.511334311516401e-10,
+      "signal_fraction": 0.9612338609521264,
+      "label": "Laser 1 mW; lossless encoder",
+      "source_photon_rate_s": 4732069573490147.0,
+      "source_power_w": 0.001,
+      "reference_mode_equivalent_power_w": 0.001,
+      "reference_projection_fraction": 1.0,
+      "gain": -571.9608885679404,
+      "target_time_s": 1.1401658692661893e-07,
+      "exposure_shot_only_s": 1.1391957672961015e-07,
+      "model": "bucket detector; ideal lossless input shaping",
+      "output_mode_filter_time_s": 1.099685604002155e-07
+    }
+  ],
+  "spectra": [
+    {
+      "bandwidth_nm": 0.5,
+      "nodes_nm": [
+        939.75,
+        940.0,
+        940.25
+      ],
+      "weights_nm": [
+        0.125,
+        0.25,
+        0.125
+      ],
+      "direct_w_m2_nm": [
+        0.42706,
+        0.44411,
+        0.42076
+      ],
+      "full_source_w": 2.5446637663027204e-07,
+      "single_mode_source_w": 7.056816988753542e-10
+    },
+    {
+      "bandwidth_nm": 1.0,
+      "nodes_nm": [
+        939.5,
+        939.75,
+        940.0,
+        940.25,
+        940.5
+      ],
+      "weights_nm": [
+        0.125,
+        0.25,
+        0.25,
+        0.25,
+        0.125
+      ],
+      "direct_w_m2_nm": [
+        0.41001,
+        0.42706,
+        0.44411,
+        0.42076,
+        0.39741000000000004
+      ],
+      "full_source_w": 4.97089199407104e-07,
+      "single_mode_source_w": 1.3785136435352567e-09
+    },
+    {
+      "bandwidth_nm": 2.0,
+      "nodes_nm": [
+        939.0,
+        939.25,
+        939.5,
+        939.75,
+        940.0,
+        940.25,
+        940.5,
+        940.75,
+        941.0
+      ],
+      "weights_nm": [
+        0.125,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.125
+      ],
+      "direct_w_m2_nm": [
+        0.37591,
+        0.39296000000000003,
+        0.41001,
+        0.42706,
+        0.44411,
+        0.42076,
+        0.39741000000000004,
+        0.37406,
+        0.35071
+      ],
+      "full_source_w": 9.468041834004483e-07,
+      "single_mode_source_w": 2.6256067864627714e-09
+    }
+  ],
+  "input_transmission": {
+    "median": 0.0007064050849417535,
+    "min": 0.0005052031943776915,
+    "max": 0.001287378583602524
+  },
+  "plate_width_m": 0.00216576,
+  "input_samples": 128,
+  "validation_samples": 64,
+  "assumptions": {
+    "optical_transmission": 0.5,
+    "qe": 0.7,
+    "signal_arm_t": 0.8,
+    "reference_arm_t": 0.8,
+    "read_electrons_per_port": 3.0,
+    "source_radius_rad": 0.00465,
+    "source_polarizations": 1,
+    "spectrum": "ASTM G173-03 direct column, piecewise linear interpolation",
+    "spectral_resolution_notice": "Reference table is 1 nm near 940 nm; sub-nm spectral features are unresolved."
+  },
+  "numerical_checks": {
+    "central_draws": 16,
+    "endpoint_draws": 4,
+    "independent_half_bucket_ratio": 1.0579977090360886,
+    "endpoint_checks": [
+      {
+        "offset_nm": -1.0,
+        "mode_ratio": 0.9551177338798307,
+        "bucket_ratio": 1.005255009012981
+      },
+      {
+        "offset_nm": 1.0,
+        "mode_ratio": 0.9558269802312434,
+        "bucket_ratio": 0.9965410185043109
+      }
+    ],
+    "analytic_reference_fraction": 0.0027214817475281726,
+    "fft_reference_fraction_pad4": 0.002725015782288311,
+    "fft_reference_fraction_pad8": 0.0027205605019864445,
+    "bucket_mc_relative_sem": 0.07284837627491153
+  },
+  "provenance": {
+    "download": "https://raw.githubusercontent.com/pvlib/pvlib-python/v0.14.0/pvlib/data/ASTMG173.csv",
+    "origin": "ASTM G173-03 NREL-distributed reference, preserved in pvlib v0.14.0",
+    "sha256": "91964ac23c0ec82dbbda4a7f160a5f5faf551dfe18ffae7e2446d74b57ee7859",
+    "official_download_attempt": "NLR zip returned HTTP 403"
+  },
+  "elapsed_s": 18.56081223487854,
+  "limitations": [
+    "Frozen scalar nondispersive plates; not a full LLM or a fabricated device.",
+    "Thermal signal intensities sampled at central wavelength, endpoint checks bound this approximation.",
+    "Source Gaussian fields sampled on plate-pixel grid then interpolated to field grid.",
+    "Uniform single-mode reference projection and ideal reference redistribution over output regions.",
+    "Exact passive-mask scaling under a uniform beam; alternative encoders can change transmission.",
+    "No dark current, ADC clipping, background daylight leaking around the optical path, drift, weather, tracking or fabrication errors.",
+    "Exposure-only expected relative RMS criterion; not token latency, worst-case error or guaranteed throughput."
+  ]
+}

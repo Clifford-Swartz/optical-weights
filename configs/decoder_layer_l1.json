@@ -1,0 +1,51 @@
+{
+  "id": "L1",
+  "role": "One complete simulated decoder layer using fixed diffractive tiles",
+  "model": "HuggingFaceTB/SmolLM2-135M",
+  "layer": 15,
+  "projections": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+  "compiled_weights": 3538944,
+  "tiles": 864,
+  "tile_shape": [64, 64],
+  "optics_and_construction_source": "configs/candidate_c1.json",
+  "q_mask_run": "runs/_projection_tiles/d10bf9d53dca",
+  "additional_mask_run": "runs/_decoder_tiles/1b975b34d5f0",
+  "additional_compile_steps": [1500, 300],
+  "additional_compile_batches": [16, 8],
+  "training_vectors": [0, 2048],
+  "tuning_vectors": [2048, 2304],
+  "factory_calibration_vectors": [2304, 4352],
+  "validation_vectors": [1024, 2048],
+  "physical_encoder_modes_if_shared": 64,
+  "encoder_static_error_seed": 114000,
+  "global_process_and_wavelength_seed": 116000,
+  "per_tile_static_error_seed": "116000 + global_tile_id",
+  "primary_receiver": {
+    "input_bits": 8,
+    "adc_bits": 8,
+    "adc_clip_rms": 8,
+    "photons": 1000,
+    "reference_jitter_rad": 0.02,
+    "read_noise": 0.25
+  },
+  "receiver_option": {
+    "input_bits": 8,
+    "adc_bits": 10,
+    "adc_clip_rms": 16,
+    "photons": 1000,
+    "reference_jitter_rad": 0.02,
+    "read_noise": 0.25,
+    "selection": "training-tune ideal-transfer sweep before compiled-layer validation"
+  },
+  "assessment": {
+    "matrix_gate": "Each full-projection median activation error across four dynamic repeats <= its full-projection INT4-RTN g128 reference error",
+    "model_gate": "Complete layer perplexity <= complete layer INT4-RTN g128 perplexity",
+    "model_dataset": "WikiText-2 raw test; 297 nonoverlapping windows of 1024 tokens; 303831 predicted tokens",
+    "optical_sampling_resolutions": [4, 8],
+    "assemblies": 1,
+    "receiver_option_model_dynamic_repetitions": 3,
+    "post_sum_refitting": false,
+    "digital_weight_complement": false
+  },
+  "interpretation": "A software simulation of one decoder layer; no hardware timing, power, routing, or production-yield validation"
+}

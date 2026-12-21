@@ -97,6 +97,17 @@ except Exception as _e:  # pragma: no cover - exercised only without torcwa
 else:
     _TORCWA_ERROR = None
 
+from .ozaki_gfx1100 import (
+    OzakiSliceA,
+    OzakiSliceB,
+    ozaki_available,
+    ozaki_matmul,
+    ozaki_slice_a,
+    ozaki_slice_b,
+    ozaki_zgemm,
+    ozaki_zinv,
+)
+
 __all__ = [
     "Material",
     "MATERIALS",
@@ -327,6 +338,48 @@ def _toeplitz_from_coeffs(c: Tensor, M: int) -> Tensor:
 
 _RCWA_BASE: type = _torcwa.rcwa if _torcwa is not None else object
 
+_FACT_TABLE: Tuple[float, ...] = tuple(float(math.factorial(k)) for k in range(22))
+_PS8_C: Tuple[float, ...] = tuple(((-1.0 if (k & 1) else 1.0) / _FACT_TABLE[2 * k]) for k in range(9))
+_PS8_S: Tuple[float, ...] = tuple(((-1.0 if (k & 1) else 1.0) / _FACT_TABLE[2 * k + 1]) for k in range(9))
+_PS8_H: Tuple[float, ...] = tuple(((-1.0 if (k & 1) else 1.0) / _FACT_TABLE[2 * k + 2]) for k in range(9))
+
+
+def _bdiag2_inv(a11: Tensor, a12: Tensor, a21: Tensor, a22: Tensor) -> Tuple[Tensor, Tensor, Tensor, Tensor]:
+    """Analytic inverse of a 2x2 block matrix of diagonal blocks via Cramer's rule."""
+    det = a11 * a22 - a12 * a21
+    return a22 / det, -a12 / det, -a21 / det, a11 / det
+
+
+def _bdiag2_mul(
+    a: Tuple[Tensor, Tensor, Tensor, Tensor],
+    b: Tuple[Tensor, Tensor, Tensor, Tensor],
+) -> Tuple[Tensor, Tensor, Tensor, Tensor]:
+    """Product of two 2x2 block matrices of diagonal blocks."""
+    a11, a12, a21, a22 = a
+    b11, b12, b21, b22 = b
+    return (
+        a11 * b11 + a12 * b21,
+        a11 * b12 + a12 * b22,
+        a21 * b11 + a22 * b21,
+        a21 * b12 + a22 * b22,
+    )
+
+
+def _bdiag2_to_dense(b: Tuple[Tensor, Tensor, Tensor, Tensor]) -> Tensor:
+    """Materialise a 2x2 block matrix of N_h x N_h diagonal blocks."""
+    b11, b12, b21, b22 = b
+    return torch.cat([
+        torch.cat([torch.diag(b11), torch.diag(b12)], dim=1),
+        torch.cat([torch.diag(b21), torch.diag(b22)], dim=1),
+    ], dim=0)
+
+
+def _blkdiag_dense(a: Tensor, b: Tensor) -> Tensor:
+    """Materialise [[a, 0], [0, b]] for square blocks a, b."""
+    z1 = torch.zeros((a.shape[0], b.shape[1]), dtype=a.dtype, device=a.device)
+    z2 = torch.zeros((b.shape[0], a.shape[1]), dtype=a.dtype, device=a.device)
+    return torch.cat([torch.cat([a, z1], dim=1), torch.cat([z2, b], dim=1)], dim=0)
+
 
 class PixelRCWA(_RCWA_BASE):  # type: ignore[valid-type, misc]
     """``torcwa.rcwa`` at normal incidence with pixel-map layers (exact coefficients, Li's rules) and an
@@ -351,11 +404,97 @@ class PixelRCWA(_RCWA_BASE):  # type: ignore[valid-type, misc]
         self.add_output_layer(eps=complex(eps_out))
         self.set_incident_angle(inc_ang=0.0, azi_ang=0.0)
         self._S_acc: Optional[List[Tensor]] = None
+        self._S_acc_1d: Optional[Tuple[List[Tensor], List[Tensor]]] = None
         self.n_eig = 0
         self.t_eig = 0.0
         self.t_layers = 0.0
         self._kx = self.Kx_norm_dn.real.to(torch.float64)
         self._ky = self.Ky_norm_dn.real.to(torch.float64)
+        self._is_1d = bool(int(self.order[1]) == 0 and torch.all(self._ky == 0).item())
+        self._use_ozaki = bool(self._dtype == torch.complex128 and ozaki_available(self._device))
+
+    # ---- fast linear algebra dispatch -------------------------------------------------------
+    def _mm(self, A: Union[Tensor, OzakiSliceA], B: Union[Tensor, OzakiSliceB]) -> Tensor:
+        if self._use_ozaki:
+            return ozaki_matmul(A, B)
+        assert isinstance(A, Tensor) and isinstance(B, Tensor)
+        return torch.matmul(A, B)
+
+    def _inv(self, A: Tensor) -> Tensor:
+        if self._use_ozaki:
+            return ozaki_zinv(A)
+        return torch.linalg.inv(A)
+
+    def _sl_a(self, A: Tensor) -> Union[Tensor, OzakiSliceA]:
+        if self._use_ozaki and min(A.shape) >= 128:
+            return ozaki_slice_a(A)
+        return A
+
+    def _sl_b(self, B: Tensor) -> Union[Tensor, OzakiSliceB]:
+        if self._use_ozaki and min(B.shape) >= 128:
+            return ozaki_slice_b(B)
+        return B
+
+    # ---- O(N_h) analytic k-vectors and homogeneous interfaces (no 2N_h dense inversions) ----
+    def _mode_v_bdiag(self, eps_mu: Union[Tensor, complex, float]) -> Tuple[Tensor, Tensor, Tensor, Tensor]:
+        kx = self.Kx_norm_dn
+        ky = self.Ky_norm_dn
+        kz = torch.sqrt(eps_mu - kx ** 2 - ky ** 2)
+        kz = torch.where(torch.imag(kz) < 0, torch.conj(kz), kz)
+        kxy = kx * ky / kz
+        return (-kxy, -kz - (ky ** 2) / kz, kz + (kx ** 2) / kz, kxy)
+
+    def _kvectors(self) -> None:
+        if self.angle_layer == "input":
+            n_ang = torch.real(torch.sqrt(self.eps_in * self.mu_in))
+        else:
+            n_ang = torch.real(torch.sqrt(self.eps_out * self.mu_out))
+        self.kx0_norm = n_ang * torch.sin(self.inc_ang) * torch.cos(self.azi_ang)
+        self.ky0_norm = n_ang * torch.sin(self.inc_ang) * torch.sin(self.azi_ang)
+        self.kx_norm = self.kx0_norm + self.order_x * self.Gx_norm
+        self.ky_norm = self.ky0_norm + self.order_y * self.Gy_norm
+
+        kx_grid, ky_grid = torch.meshgrid(self.kx_norm, self.ky_norm, indexing="ij")
+        self.Kx_norm_dn = torch.reshape(kx_grid, (-1,))
+        self.Ky_norm_dn = torch.reshape(ky_grid, (-1,))
+        self.Kx_norm = torch.diag(self.Kx_norm_dn)
+        self.Ky_norm = torch.diag(self.Ky_norm_dn)
+
+        vf = self._mode_v_bdiag(1.0)
+        self._vf_cache = tuple(t.clone() for t in vf)  # type: ignore[assignment]
+        self.Vf = _bdiag2_to_dense(vf)
+
+        if hasattr(self, "Sin"):
+            vi = self._mode_v_bdiag(self.eps_in * self.mu_in)
+            self.Vi = _bdiag2_to_dense(vi)
+            vsum_i = _bdiag2_inv(vf[0] + vi[0], vf[1] + vi[1], vf[2] + vi[2], vf[3] + vi[3])
+            vdiff = (vf[0] - vi[0], vf[1] - vi[1], vf[2] - vi[2], vf[3] - vi[3])
+            t_in = _bdiag2_mul(vsum_i, vi)
+            r_in = _bdiag2_mul(vsum_i, vdiff)
+            tb_in = _bdiag2_mul(vsum_i, vf)
+            self._Sin_bdiag = [
+                tuple(2.0 * x for x in t_in),
+                tuple(-x for x in r_in),
+                r_in,
+                tuple(2.0 * x for x in tb_in),
+            ]
+            self.Sin = [_bdiag2_to_dense(b) for b in self._Sin_bdiag]  # type: ignore[misc]
+
+        if hasattr(self, "Sout"):
+            vo = self._mode_v_bdiag(self.eps_out * self.mu_out)
+            self.Vo = _bdiag2_to_dense(vo)
+            vsum_i = _bdiag2_inv(vf[0] + vo[0], vf[1] + vo[1], vf[2] + vo[2], vf[3] + vo[3])
+            vdiff = (vf[0] - vo[0], vf[1] - vo[1], vf[2] - vo[2], vf[3] - vo[3])
+            tf_out = _bdiag2_mul(vsum_i, vf)
+            r_out = _bdiag2_mul(vsum_i, vdiff)
+            tb_out = _bdiag2_mul(vsum_i, vo)
+            self._Sout_bdiag = [
+                tuple(2.0 * x for x in tf_out),
+                r_out,
+                tuple(-x for x in r_out),
+                tuple(2.0 * x for x in tb_out),
+            ]
+            self.Sout = [_bdiag2_to_dense(b) for b in self._Sout_bdiag]  # type: ignore[misc]
 
     # ---- convolution matrices ---------------------------------------------------------------
     def _conv_matrices(self, eps_map: Tensor) -> Tuple[Tensor, Tensor, Tensor]:
@@ -396,7 +535,7 @@ class PixelRCWA(_RCWA_BASE):  # type: ignore[valid-type, misc]
         kx = self._kx.to(device=dev, dtype=dt)
         ky = self._ky.to(device=dev, dtype=dt)
         I = torch.eye(Nh, dtype=dt, device=dev)
-        ei = torch.linalg.inv(e_conv)
+        ei = self._inv(e_conv)
         # P = [[Kx ei Ky, I - Kx ei Kx], [Ky ei Ky - I, -Ky ei Kx]]   (Kx, Ky diagonal)
         P = torch.cat([
             torch.cat([kx[:, None] * ei * ky[None, :], I - kx[:, None] * ei * kx[None, :]], dim=1),
@@ -409,6 +548,13 @@ class PixelRCWA(_RCWA_BASE):  # type: ignore[valid-type, misc]
         ], dim=0)
         return P, Q, e_conv
 
+    def _lift_1d_acc(self) -> None:
+        """Convert 1-D decoupled (S_tm, S_te) running accumulator to full 2N_h x 2N_h S-matrix."""
+        if self._S_acc_1d is not None:
+            s1, s2 = self._S_acc_1d
+            self._S_acc = [_blkdiag_dense(s1[i], s2[i]) for i in range(4)]
+            self._S_acc_1d = None
+
     def add_pixel_layer(self, thickness: float, eps_map: Tensor, method: str = "eig") -> None:
         """Add a layer of thickness ``thickness`` (wavelengths) whose permittivity is the pixel map
         ``eps_map`` (Ny, Nx) (row = y). Layers are added from the input side towards the output side.
@@ -418,13 +564,21 @@ class PixelRCWA(_RCWA_BASE):  # type: ignore[valid-type, misc]
         products and inversions only, fast on the GPU). Both give the same S-matrix (tested).
         """
         t0 = time.perf_counter()
+        if method == "expm" and self._is_1d:
+            e_conv, e_xx, e_yy = self._conv_matrices(eps_map)
+            s_tm, s_te = self._expm_smatrix_1d(e_conv, e_xx, e_yy, float(thickness))
+            self._accumulate_1d(s_tm, s_te)
+            self.t_layers += time.perf_counter() - t0
+            return
         P, Q, e_conv = self._pq(eps_map)
         if method == "expm":
-            self._accumulate(self._expm_smatrix(P, Q, float(thickness)))
+            self._lift_1d_acc()
+            self._accumulate(self._expm_smatrix(P, Q, float(thickness), q_diag_structure=True))
             self.t_layers += time.perf_counter() - t0
             return
         if method != "eig":
             raise ValueError(f"method must be 'eig' or 'expm', got {method!r}")
+        self._lift_1d_acc()
         te = time.perf_counter()
         ev, W = torch.linalg.eig(P @ Q)
         self.t_eig += time.perf_counter() - te
@@ -463,7 +617,214 @@ class PixelRCWA(_RCWA_BASE):  # type: ignore[valid-type, misc]
                               torch.diagonal(Vf[N:, :N]).clone(), torch.diagonal(Vf[N:, N:]).clone())
         return self._vf_cache
 
-    def _expm_smatrix(self, P: Tensor, Q: Tensor, thickness: float) -> List[Tensor]:
+    def _taylor_double_csh(self, Ys: Tensor, m: int, *, need_h: bool = True) -> Tuple[Tensor, Tensor, Optional[Tensor]]:
+        """Evaluate ``C = cos(sqrt Y)``, ``S = sin(sqrt Y) / sqrt Y``, and optionally ``H = (I - C) / Y``
+        at ``Y = 4^m Ys`` (``||Ys||_1 <= 0.5``) via degree-8 Paterson-Stockmeyer (5 GEMMs, truncation 3e-19)
+        plus m doubling steps using the exact half-angle identity ``H(4 Z) = 0.5 * S(Z)^2`` (omitting H from
+        Taylor and the first m - 1 doublings when ``m >= 1``)."""
+        n = Ys.shape[0]
+        I = torch.eye(n, dtype=self._dtype, device=self._device)
+        Ys_b = self._sl_b(Ys)
+        Y2 = self._mm(Ys, Ys_b)
+        Y3 = self._mm(Y2, Ys_b)
+        del Ys_b
+        Y4 = self._mm(Y2, Y2)
+
+        c = _PS8_C
+        C_lo = c[1] * Ys + c[2] * Y2 + c[3] * Y3
+        C_lo.diagonal().add_(c[0])
+        C_hi = c[5] * Ys + c[6] * Y2 + c[7] * Y3 + c[8] * Y4
+        C_hi.diagonal().add_(c[4])
+
+        s = _PS8_S
+        S_lo = s[1] * Ys + s[2] * Y2 + s[3] * Y3
+        S_lo.diagonal().add_(s[0])
+        S_hi = s[5] * Ys + s[6] * Y2 + s[7] * Y3 + s[8] * Y4
+        S_hi.diagonal().add_(s[4])
+
+        Y4_b = self._sl_b(Y4)
+        C = C_lo + self._mm(C_hi, Y4_b)
+        del C_lo, C_hi
+        Sn = S_lo + self._mm(S_hi, Y4_b)
+        del S_lo, S_hi
+
+        Hh: Optional[Tensor] = None
+        if need_h and m == 0:
+            h = _PS8_H
+            H_lo = h[1] * Ys + h[2] * Y2 + h[3] * Y3
+            H_lo.diagonal().add_(h[0])
+            H_hi = h[5] * Ys + h[6] * Y2 + h[7] * Y3 + h[8] * Y4
+            H_hi.diagonal().add_(h[4])
+            Hh = H_lo + self._mm(H_hi, Y4_b)
+            del H_lo, H_hi
+        del Y2, Y3, Y4, Y4_b
+
+        for step in range(m):
+            if need_h and step == m - 1:
+                Hh = 0.5 * self._mm(Sn, Sn)
+            C_b = self._sl_b(C)
+            Sn = self._mm(Sn, C_b)
+            C = 2.0 * self._mm(C, C_b) - I
+            del C_b
+        return C, Sn, Hh
+
+    def _rs_prod_dense(self, Sm: List[Tensor], Sn: List[Tensor],
+                       Cm: Optional[List[List[Tensor]]] = None,
+                       Cn: Optional[List[List[Tensor]]] = None) -> Tuple[List[Tensor], List[List[Tensor]]]:
+        """Single-inverse Redheffer star product using the push-through identity
+        ``(I - B A)^-1 = I + B (I - A B)^-1 A`` (1 inverse instead of 2, reusing pre-sliced operands)."""
+        n = Sm[0].shape[0]
+        Sm2_a = self._sl_a(Sm[2])
+        I_minus_AB = -self._mm(Sm2_a, Sn[1])
+        I_minus_AB.diagonal().add_(1.0)
+        D1 = self._inv(I_minus_AB)
+        del I_minus_AB
+
+        D1_a = self._sl_a(D1)
+        F1 = self._mm(D1_a, Sm[0])
+        Sm2_Sn3 = self._mm(Sm2_a, Sn[3])
+        del Sm2_a
+        H1 = self._mm(D1_a, Sm2_Sn3)
+        del D1, D1_a, Sm2_Sn3
+
+        F1_b = self._sl_b(F1)
+        H1_b = self._sl_b(H1)
+        Sn0_a = self._sl_a(Sn[0])
+        Sn1_a = self._sl_a(Sn[1])
+
+        S11 = self._mm(Sn0_a, F1_b)
+        S12 = Sn[2] + self._mm(Sn0_a, H1_b)
+        del Sn0_a
+        BF1 = self._mm(Sn1_a, F1_b)
+        BH1 = self._mm(Sn1_a, H1_b)
+        del Sn1_a, F1_b, H1_b
+
+        D2_Sn3 = Sn[3] + BH1
+        del BH1
+        Sm3_a = self._sl_a(Sm[3])
+        S21 = Sm[1] + self._mm(Sm3_a, BF1)
+        S22 = self._mm(Sm3_a, D2_Sn3)
+        del Sm3_a
+
+        C: List[List[Tensor]] = [[], []]
+        if Cm is not None and Cm[0]:
+            for m in range(len(Cm[0])):
+                C[0].append(Cm[0][m] + self._mm(Cm[1][m], BF1))
+                C[1].append(self._mm(Cm[1][m], D2_Sn3))
+        if Cn is not None and Cn[0]:
+            for k in range(len(Cn[0])):
+                C[0].append(self._mm(Cn[0][k], F1))
+                C[1].append(Cn[1][k] + self._mm(Cn[0][k], H1))
+        return [S11, S21, S12, S22], C
+
+    def _RS_prod(self, Sm: List[Tensor], Sn: List[Tensor], Cm: List[List[Tensor]],
+                 Cn: List[List[Tensor]]) -> Tuple[List[Tensor], List[List[Tensor]]]:
+        return self._rs_prod_dense(Sm, Sn, Cm, Cn)
+
+    def _power_smatrix(self, S: List[Tensor], n_sub: int) -> List[Tensor]:
+        if n_sub <= 1:
+            return S
+        out: Optional[List[Tensor]] = None
+        base = S
+        k = n_sub
+        while k > 0:
+            if k & 1:
+                out = base if out is None else self._rs_prod_dense(out, base)[0]
+            k >>= 1
+            if k:
+                base = self._rs_prod_dense(base, base)[0]
+        assert out is not None
+        return out
+
+    def _expm_smatrix_1d(self, e_conv: Tensor, e_xx: Tensor, e_yy: Tensor,
+                         thickness: float) -> Tuple[List[Tensor], List[Tensor]]:
+        """Decoupled N_h x N_h TM (x-pol) and TE (y-pol) layer S-matrices for 1-D gratings (My = 0, ky = 0),
+        cutting dense linear algebra FLOPs by 4x compared to the coupled 2 N_h x 2 N_h solve."""
+        dev, dt = self._device, self._dtype
+        N = self.order_N
+        kx = self._kx.to(device=dev, dtype=dt)
+        I = torch.eye(N, dtype=dt, device=dev)
+        ei = self._inv(e_conv)
+        P12 = I - kx[:, None] * ei * kx[None, :]
+        Q12 = torch.diag(kx * kx) - e_yy
+        Q21 = e_xx
+
+        PQ1 = self._mm(P12, Q21)
+        PQ2 = -Q12
+        theta_full = self.omega * float(thickness)
+        nrm1 = float(torch.linalg.matrix_norm(PQ1, ord=1).item())
+        nrm2 = float(torch.linalg.matrix_norm(PQ2, ord=1).item())
+        nrm = max(nrm1, nrm2) * theta_full ** 2
+        n_sub = max(1, int(math.ceil(math.sqrt(nrm / self.EXPM_YMAX)))) if nrm > 0 else 1
+        th = theta_full / n_sub
+        nrm_sub = nrm / n_sub ** 2
+        m = int(math.ceil(math.log(nrm_sub / self.EXPM_RHO, 4))) if nrm_sub > self.EXPM_RHO else 0
+        scale = th * th / (4.0 ** m)
+
+        C1, S1, H1 = self._taylor_double_csh(PQ1 * scale, m, need_h=True)
+        assert H1 is not None
+        C2, S2, _ = self._taylor_double_csh(PQ2 * scale, m, need_h=False)
+        del PQ1, PQ2
+
+        P12_b = self._sl_b(P12)
+        Q21_a = self._sl_a(Q21)
+        T12_ab = (1j * th) * self._mm(S1, P12_b)
+        T21_ba = (1j * th) * self._mm(Q21_a, S1)
+        H1_P12 = self._mm(H1, P12_b)
+        T22_2 = I - (th * th) * self._mm(Q21_a, H1_P12)
+        del S1, H1, P12_b, Q21_a, H1_P12
+
+        T12_ba = (-1j * th) * S2
+        T21_ab = (1j * th) * self._mm(Q12, S2)
+        T22_1 = C2
+        del S2
+
+        _, d12, d21, _ = self._vf_blocks()
+        e12 = 1.0 / d21
+        e21 = 1.0 / d12
+
+        # TM block (top-left N_h x N_h)
+        A12_1 = T12_ab * d21[None, :]
+        A22_2 = T22_2 * d21[None, :]
+        U11_1, U12_1 = C1 + A12_1, C1 - A12_1
+        B21_1 = e12[:, None] * (T21_ba + A22_2)
+        B22_1 = e12[:, None] * (T21_ba - A22_2)
+        del C1, T12_ab, T21_ba, T22_2, A12_1, A22_2
+
+        X11_1, X12_1 = 0.5 * (U11_1 + B21_1), 0.5 * (U12_1 + B22_1)
+        X21_1, X22_1 = 0.5 * (U11_1 - B21_1), 0.5 * (U12_1 - B22_1)
+        del U11_1, U12_1, B21_1, B22_1
+        X22i_1 = self._inv(X22_1)
+        S21_1 = -self._mm(X22i_1, X21_1)
+        X12_1a = self._sl_a(X12_1)
+        S11_1 = X11_1 + self._mm(X12_1a, S21_1)
+        S12_1 = self._mm(X12_1a, X22i_1)
+        del X11_1, X12_1, X12_1a, X21_1, X22_1
+        S_tm = self._power_smatrix([S11_1, S21_1, S12_1, X22i_1], n_sub)
+
+        # TE block (bottom-right N_h x N_h)
+        A12_2 = T12_ba * d12[None, :]
+        A22_1 = T22_1 * d12[None, :]
+        U11_2, U12_2 = C2 + A12_2, C2 - A12_2
+        B21_2 = e21[:, None] * (T21_ab + A22_1)
+        B22_2 = e21[:, None] * (T21_ab - A22_1)
+        del C2, T12_ba, T21_ab, A12_2, A22_1
+
+        X11_2, X12_2 = 0.5 * (U11_2 + B21_2), 0.5 * (U12_2 + B22_2)
+        X21_2, X22_2 = 0.5 * (U11_2 - B21_2), 0.5 * (U12_2 - B22_2)
+        del U11_2, U12_2, B21_2, B22_2
+        X22i_2 = self._inv(X22_2)
+        S21_2 = -self._mm(X22i_2, X21_2)
+        X12_2a = self._sl_a(X12_2)
+        S11_2 = X11_2 + self._mm(X12_2a, S21_2)
+        S12_2 = self._mm(X12_2a, X22i_2)
+        del X11_2, X12_2, X12_2a, X21_2, X22_2
+        S_te = self._power_smatrix([S11_2, S21_2, S12_2, X22i_2], n_sub)
+
+        return S_tm, S_te
+
+    def _expm_smatrix(self, P: Tensor, Q: Tensor, thickness: float, *,
+                      q_diag_structure: bool = False) -> List[Tensor]:
         """Layer S-matrix from the transfer matrix ``T = exp(i theta A)``, ``A = [[0, P], [Q, 0]]``.
 
         In the layer ``d/dz' [E; H] = i A [E; H]`` (``z' = k0 z``; torcwa's modes ``W``, ``V = P^-1 W Kz``
@@ -473,47 +834,77 @@ class PixelRCWA(_RCWA_BASE):  # type: ignore[valid-type, misc]
             C = cos(sqrt Y),  S = sin(sqrt Y) / sqrt Y,  H = (I - cos(sqrt Y)) / Y
 
         (even power series in sqrt(Y), i.e. entire functions of Y; ``cos(theta sqrt(QP)) = I - theta^2 Q H P``).
-        They are evaluated by a 9-term Taylor series of ``Y / 4^m`` (``||Y / 4^m||_1 <= 1/2``) followed by m
-        doubling steps ``C <- 2 C^2 - I``, ``S <- S C``, ``H <- H (I + C) / 2``. The transfer matrix is mapped
-        to torcwa's gap-mode amplitudes (``E = a+ + a-``, ``H = Vf (a+ - a-)``): ``X = G^-1 T G``,
-        ``G = [[I, I], [Vf, -Vf]]``, and then to the scattering matrix ``S11 = X11 - X12 X22^-1 X21``,
-        ``S21 = -X22^-1 X21``, ``S12 = X12 X22^-1``, ``S22 = X22^-1`` (torcwa's Tf, Rf, Rb, Tb). Layers with
-        ``theta^2 ||PQ||_1 > EXPM_YMAX`` are split into identical sub-layers whose S-matrix is cascaded with
-        itself (binary powering), so no exponentially growing evanescent factor exceeds ~e^3.
+        Evaluated via degree-8 Paterson-Stockmeyer on ``Y / 4^m`` (``||Y / 4^m||_1 <= 1/2``) followed by m
+        doubling steps ``C <- 2 C^2 - I``, ``S <- S C``, and exact half-angle ``H = 0.5 S_{m-1}^2``. The
+        transfer matrix is mapped to torcwa's gap-mode amplitudes (``E = a+ + a-``, ``H = Vf (a+ - a-)``):
+        ``X = G^-1 T G``, ``G = [[I, I], [Vf, -Vf]]``, and then to the scattering matrix
+        ``S11 = X11 - X12 X22^-1 X21``, ``S21 = -X22^-1 X21``, ``S12 = X12 X22^-1``, ``S22 = X22^-1``.
         """
         dev, dt = self._device, self._dtype
         n2 = P.shape[0]
         N = n2 // 2
         theta_full = self.omega * float(thickness)
-        PQ = P @ Q
+
+        # Exploit Q = [[diag(qd), Q12], [Q21, -diag(qd)]] structure (2x fewer FLOPs on P@Q, Q@Sn, Q@(Hh@P))
+        if not q_diag_structure:
+            qd0 = torch.diagonal(Q[:N, :N])
+            qd1 = torch.diagonal(Q[N:, N:])
+            q_diag_structure = bool(
+                torch.equal(Q[:N, :N], torch.diag(qd0)) and torch.equal(Q[N:, N:], -torch.diag(qd0))
+                and torch.equal(qd1, -qd0)
+            )
+        if q_diag_structure:
+            qd = torch.diagonal(Q[:N, :N])
+            Q12 = Q[:N, N:]
+            Q21 = Q[N:, :N]
+            PQ_left = P[:, :N] * qd[None, :] + self._mm(P[:, N:], Q21)
+            PQ_right = self._mm(P[:, :N], Q12) - P[:, N:] * qd[None, :]
+            PQ = torch.cat([PQ_left, PQ_right], dim=1)
+            del PQ_left, PQ_right
+        else:
+            PQ = self._mm(P, Q)
+
         nrm = float(torch.linalg.matrix_norm(PQ, ord=1).item()) * theta_full ** 2
         n_sub = max(1, int(math.ceil(math.sqrt(nrm / self.EXPM_YMAX)))) if nrm > 0 else 1
         th = theta_full / n_sub
         nrm_sub = nrm / n_sub ** 2
         m = int(math.ceil(math.log(nrm_sub / self.EXPM_RHO, 4))) if nrm_sub > self.EXPM_RHO else 0
         Ys = PQ * (th * th / 4.0 ** m)
+        del PQ
+
         I = torch.eye(n2, dtype=dt, device=dev)
-        C = I.clone()
-        Sn = I.clone()
-        Hh = I * 0.5
-        Yk = I
-        fact = [math.factorial(k) for k in range(2 * self.EXPM_TERMS + 3)]
-        for k in range(1, self.EXPM_TERMS + 1):
-            Yk = Yk @ Ys
-            sg = -1.0 if k % 2 else 1.0
-            C = C + (sg / fact[2 * k]) * Yk
-            Sn = Sn + (sg / fact[2 * k + 1]) * Yk
-            Hh = Hh + (sg / fact[2 * k + 2]) * Yk
-        del Yk, Ys, PQ
-        for _ in range(m):
-            Sn = Sn @ C
-            Hh = (Hh @ (I + C)) * 0.5
-            C = 2.0 * (C @ C) - I
+        C, Sn, Hh = self._taylor_double_csh(Ys, m, need_h=True)
+        assert Hh is not None
+        del Ys
+
+        P_b = self._sl_b(P)
         T11 = C
-        T12 = (1j * th) * (Sn @ P)
-        T21 = (1j * th) * (Q @ Sn)
-        T22 = I - (th * th) * (Q @ (Hh @ P))
-        del C, Sn, Hh
+        T12 = (1j * th) * self._mm(Sn, P_b)
+        HhP = self._mm(Hh, P_b)
+        del P_b, C, Hh
+
+        if q_diag_structure:
+            Q12_a = self._sl_a(Q12)
+            Q21_a = self._sl_a(Q21)
+            QSn = torch.cat([
+                qd[:, None] * Sn[:N, :] + self._mm(Q12_a, Sn[N:, :]),
+                self._mm(Q21_a, Sn[:N, :]) - qd[:, None] * Sn[N:, :],
+            ], dim=0)
+            QHhP = torch.cat([
+                qd[:, None] * HhP[:N, :] + self._mm(Q12_a, HhP[N:, :]),
+                self._mm(Q21_a, HhP[:N, :]) - qd[:, None] * HhP[N:, :],
+            ], dim=0)
+            del Q12_a, Q21_a
+        else:
+            Q_a = self._sl_a(Q)
+            QSn = self._mm(Q_a, Sn)
+            QHhP = self._mm(Q_a, HhP)
+            del Q_a
+
+        T21 = (1j * th) * QSn
+        T22 = I - (th * th) * QHhP
+        del Sn, HhP, QSn, QHhP
+
         d11, d12, d21, d22 = self._vf_blocks()
         det = d11 * d22 - d12 * d21
         e11, e12, e21, e22 = d22 / det, -d12 / det, -d21 / det, d11 / det     # Vf^-1 blocks (diagonals)
@@ -535,29 +926,50 @@ class PixelRCWA(_RCWA_BASE):  # type: ignore[valid-type, misc]
         X11, X12 = 0.5 * (U11 + B21), 0.5 * (U12 + B22)
         X21, X22 = 0.5 * (U11 - B21), 0.5 * (U12 - B22)
         del U11, U12, U21, U22, B21, B22
-        X22i = torch.linalg.inv(X22)
-        S21 = -(X22i @ X21)
-        S11 = X11 + X12 @ S21
-        S12 = X12 @ X22i
-        S = [S11, S21, S12, X22i]
-        # identical sub-layers: S^(n_sub) by binary powering of the Redheffer product
-        out: Optional[List[Tensor]] = None
-        base = S
-        k = n_sub
-        while k > 0:
-            if k & 1:
-                out = base if out is None else self._RS_prod(Sm=out, Sn=base, Cm=[[], []], Cn=[[], []])[0]
-            k >>= 1
-            if k:
-                base = self._RS_prod(Sm=base, Sn=base, Cm=[[], []], Cn=[[], []])[0]
-        assert out is not None
-        return out
+        X22i = self._inv(X22)
+        S21 = -self._mm(X22i, X21)
+        X12_a = self._sl_a(X12)
+        S11 = X11 + self._mm(X12_a, S21)
+        S12 = self._mm(X12_a, X22i)
+        del X12_a
+        return self._power_smatrix([S11, S21, S12, X22i], n_sub)
+
+    def _uniform_layer_bdiag(self, thickness: float, eps: complex) -> List[Tuple[Tensor, Tensor, Tensor, Tensor]]:
+        """Exact O(N_h) 2x2 block-diagonal S-matrix of a homogeneous non-magnetic slab (zero dense inversions)."""
+        eps_t = torch.as_tensor(complex(eps), dtype=self._dtype, device=self._device)
+        kx, ky = self.Kx_norm_dn, self.Ky_norm_dn
+        kz = torch.sqrt(eps_t - kx ** 2 - ky ** 2)
+        kz = torch.where(torch.imag(kz) < 0, torch.conj(kz), kz)
+        ph = torch.exp(1j * self.omega * kz * float(thickness))
+
+        h = self._mode_v_bdiag(eps_t)
+        vf = self._vf_blocks()
+        vfi = _bdiag2_inv(vf[0], vf[1], vf[2], vf[3])
+        v = _bdiag2_mul(vfi, h)
+        one = torch.ones_like(kx)
+        zero = torch.zeros_like(kx)
+        a = (one + v[0], v[1], v[2], one + v[3])
+        b = ((one - v[0]) * ph, -v[1] * ph, -v[2] * ph, (one - v[3]) * ph)
+        up = _bdiag2_inv(a[0] + b[0], a[1] + b[1], a[2] + b[2], a[3] + b[3])
+        um = _bdiag2_inv(a[0] - b[0], a[1] - b[1], a[2] - b[2], a[3] - b[3])
+        cf_top = tuple(up[i] + um[i] for i in range(4))
+        cf_bot = tuple(up[i] - um[i] for i in range(4))
+        id_b = (one, zero, zero, one)
+        s11 = tuple(ph * cf_top[i] + cf_bot[i] for i in range(4))
+        s21 = tuple(cf_top[i] + ph * cf_bot[i] - id_b[i] for i in range(4))
+        return [s11, s21, s21, s11]  # type: ignore[list-item]
 
     def add_uniform_layer(self, thickness: float, eps: complex) -> None:
-        """Homogeneous layer (torcwa's analytic eigenmodes)."""
+        """Homogeneous layer (exact O(N_h) analytic block-diagonal S-matrix)."""
         t0 = time.perf_counter()
-        self.add_layer(float(thickness), eps=complex(eps), mu=1.0)
-        self._cascade_last()
+        sb = self._uniform_layer_bdiag(float(thickness), complex(eps))
+        if self._is_1d and self._S_acc is None:
+            s_tm = [torch.diag(sb[i][0]) for i in range(4)]
+            s_te = [torch.diag(sb[i][3]) for i in range(4)]
+            self._accumulate_1d(s_tm, s_te)
+        else:
+            self._lift_1d_acc()
+            self._accumulate([_bdiag2_to_dense(b) for b in sb])
         self.t_layers += time.perf_counter() - t0
 
     def _cascade_last(self) -> None:
@@ -569,6 +981,13 @@ class PixelRCWA(_RCWA_BASE):  # type: ignore[valid-type, misc]
                 lst.pop()
         self._accumulate(S)
 
+    def _accumulate_1d(self, s_tm: List[Tensor], s_te: List[Tensor]) -> None:
+        if self._S_acc_1d is None:
+            self._S_acc_1d = (s_tm, s_te)
+        else:
+            acc_tm, acc_te = self._S_acc_1d
+            self._S_acc_1d = (self._rs_prod_dense(acc_tm, s_tm)[0], self._rs_prod_dense(acc_te, s_te)[0])
+
     def _accumulate(self, S: List[Tensor]) -> None:
         if self._S_acc is None:
             self._S_acc = S
@@ -577,6 +996,20 @@ class PixelRCWA(_RCWA_BASE):  # type: ignore[valid-type, misc]
 
     def solve(self) -> None:
         """Global S-matrix ``self.S`` = input interface * layers * output interface."""
+        if self._is_1d and self._S_acc is None and self._S_acc_1d is not None:
+            s_tm, s_te = self._S_acc_1d
+            sin_tm = [torch.diag(self._Sin_bdiag[i][0]) for i in range(4)]
+            sin_te = [torch.diag(self._Sin_bdiag[i][3]) for i in range(4)]
+            sout_tm = [torch.diag(self._Sout_bdiag[i][0]) for i in range(4)]
+            sout_te = [torch.diag(self._Sout_bdiag[i][3]) for i in range(4)]
+            s_tm = self._rs_prod_dense(sin_tm, s_tm)[0]
+            s_tm = self._rs_prod_dense(s_tm, sout_tm)[0]
+            s_te = self._rs_prod_dense(sin_te, s_te)[0]
+            s_te = self._rs_prod_dense(s_te, sout_te)[0]
+            self.S = [_blkdiag_dense(s_tm[i], s_te[i]) for i in range(4)]
+            self.C = [[], []]
+            return
+
         n2 = 2 * self.order_N
         if self._S_acc is None:
             eye = torch.eye(n2, dtype=self._dtype, device=self._device)

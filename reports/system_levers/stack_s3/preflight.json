@@ -1,0 +1,9 @@
+{
+  "captured_keys": 8,
+  "peak_gpu_gb": 0.5699152946472168,
+  "max_context": 8192,
+  "source_sha256": {
+    "models/extract.py": "a94735f5dedca42982bedf9c1ac73f4d0b6fdc6f36adac6d23ffcf2821a7db91",
+    "scripts/preflight_stack_s3.py": "ac7826d5e1d640a682ecd8c3c24f453add28028f73ec0bb22e541b9008bf5aed"
+  }
+}

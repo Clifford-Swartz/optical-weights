@@ -1,0 +1,20 @@
+{
+  "candidate": "L1",
+  "bundle": "artifacts/candidate-l1/1b975b34d5f0",
+  "archive": "artifacts/candidate-l1/candidate-l1-1b975b34d5f0.zip",
+  "bytes": 34616566,
+  "sha256": "ceea8d9fbb8f74e8d97eac15201e6b429cfab5cc9da344990877b831f9570c5f",
+  "files": 18,
+  "primary_qualifies": true,
+  "receiver_option_qualifies": true,
+  "hardware_measurements": 0,
+  "source_sha256": {
+    "scripts/package_decoder_layer.py": "b1e012d6942b1065514f98816853dd423d544a04f190df4c9eb0812cc968cf24",
+    "reports/system_levers/layer_audit_os8.json": "a4e9f6b23925b9ac93f9f96abaa43c7c56e836bc10de4357aa7fc8452c675578",
+    "reports/system_levers/layer_receiver_variant.json": "e6413e035c91d85083d75528e25a5ca15cb92f318b485851de8070d01fa6624e",
+    "owc/candidate.py": "e70a4f4ac9afd7994f7fc82f34799b157b0a478dbd991db7cbca2cd9633094c8",
+    "owc/projection.py": "e9f37b524534b68bcf526b93984a9cd973b4f3f41956ee91af07398244870817",
+    "configs/decoder_layer_l1.json": "907c89583ecc5343c800bf2fadd3179a06532e037fc7aeaacb4068836dffe211",
+    "configs/candidate_c1.json": "05b55b90ca552241336c95770e0ab0d7dbd4138afbabbcdb55226a154bcd8176"
+  }
+}

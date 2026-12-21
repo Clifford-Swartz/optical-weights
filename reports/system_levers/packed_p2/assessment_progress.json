@@ -1,0 +1,95 @@
+{
+  "stage": "complete",
+  "actions": [
+    {
+      "stage": "coarse_matrix",
+      "command": [
+        "/root/venvs/owc/bin/python",
+        "/mnt/c/Users/Black Mamba/Desktop/Projects/Light/optical-weights/scripts/study_packed_layer.py",
+        "--oversample",
+        "4"
+      ],
+      "returncode": 0,
+      "seconds": 29.24610447883606
+    },
+    {
+      "stage": "coarse_validation",
+      "command": [
+        "/root/venvs/owc/bin/python",
+        "/mnt/c/Users/Black Mamba/Desktop/Projects/Light/optical-weights/scripts/check_packed_layer.py",
+        "--grid",
+        "4"
+      ],
+      "returncode": 0,
+      "seconds": 78.2122848033905
+    },
+    {
+      "stage": "reference_matrix",
+      "command": [
+        "/root/venvs/owc/bin/python",
+        "/mnt/c/Users/Black Mamba/Desktop/Projects/Light/optical-weights/scripts/study_packed_layer.py",
+        "--oversample",
+        "8"
+      ],
+      "returncode": 0,
+      "seconds": 138.01954650878906
+    },
+    {
+      "stage": "primary_runtime_replay",
+      "command": [
+        "/root/venvs/owc/bin/python",
+        "/mnt/c/Users/Black Mamba/Desktop/Projects/Light/optical-weights/scripts/study_packed_layer.py",
+        "--oversample",
+        "8",
+        "--options",
+        "primary",
+        "--replay"
+      ],
+      "returncode": 0,
+      "seconds": 26.951536893844604
+    },
+    {
+      "stage": "fixed_calibration_resolution",
+      "command": [
+        "/root/venvs/owc/bin/python",
+        "/mnt/c/Users/Black Mamba/Desktop/Projects/Light/optical-weights/scripts/study_packed_layer.py",
+        "--oversample",
+        "4",
+        "--factory-grid",
+        "8"
+      ],
+      "returncode": 0,
+      "seconds": 93.73295855522156
+    },
+    {
+      "stage": "reference_validation",
+      "command": [
+        "/root/venvs/owc/bin/python",
+        "/mnt/c/Users/Black Mamba/Desktop/Projects/Light/optical-weights/scripts/check_packed_layer.py",
+        "--grid",
+        "8",
+        "--spot"
+      ],
+      "returncode": 0,
+      "seconds": 116.44466662406921
+    },
+    {
+      "stage": "primary_model",
+      "command": [
+        "/root/venvs/owc/bin/python",
+        "/mnt/c/Users/Black Mamba/Desktop/Projects/Light/optical-weights/scripts/model_packed_lowmemory.py",
+        "--oversample",
+        "8",
+        "--model",
+        "--model-options",
+        "primary"
+      ],
+      "returncode": 0,
+      "seconds": 127.31739258766174
+    }
+  ],
+  "seconds": 15270.662291288376,
+  "updated_utc": "2026-11-16T11:01:09.912057+00:00",
+  "finished_modules": 54,
+  "primary_qualified": true
+}

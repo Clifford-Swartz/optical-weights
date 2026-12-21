@@ -1,0 +1,243 @@
+{
+  "evidence": "frozen_64x64_resolution_and_computational_window_control",
+  "rows": [
+    {
+      "oversample": 8,
+      "pad_factor": 2,
+      "grid_side": 1024,
+      "multiplier": 0.0,
+      "n": 1,
+      "median_error": 0.07004339589425156,
+      "p95_error": 0.07004339589425156,
+      "median_ratio": 0.730105960008032,
+      "p95_ratio": 0.730105960008032,
+      "fraction_matching_int4": 1.0,
+      "fraction_g2_screen": 1.0,
+      "eta_median": 0.0006990581071451437,
+      "device_ratios": [
+        0.730105960008032
+      ]
+    },
+    {
+      "oversample": 8,
+      "pad_factor": 2,
+      "grid_side": 1024,
+      "multiplier": 0.5,
+      "n": 8,
+      "median_error": 0.07752742985366043,
+      "p95_error": 0.07924674919566285,
+      "median_ratio": 0.808116709328588,
+      "p95_ratio": 0.826038246151963,
+      "fraction_matching_int4": 1.0,
+      "fraction_g2_screen": 1.0,
+      "eta_median": 0.0006721399597603851,
+      "device_ratios": [
+        0.8282145173026795,
+        0.8153292008144255,
+        0.8219965997292038,
+        0.795762116442415,
+        0.7648463320172235,
+        0.8014397231928,
+        0.799557597920903,
+        0.8147936954643761
+      ]
+    },
+    {
+      "oversample": 8,
+      "pad_factor": 2,
+      "grid_side": 1024,
+      "multiplier": 1.0,
+      "n": 8,
+      "median_error": 0.09631797862381433,
+      "p95_error": 0.10265195592480646,
+      "median_ratio": 1.00398230770168,
+      "p95_ratio": 1.0700052998620226,
+      "fraction_matching_int4": 0.5,
+      "fraction_g2_screen": 1.0,
+      "eta_median": 0.0006451986753621133,
+      "device_ratios": [
+        1.0729763628201001,
+        1.0231585928912732,
+        1.0644876115113073,
+        0.9777001723926316,
+        0.8949739734197978,
+        0.9878477488661657,
+        0.9990097045611176,
+        1.0089549108422429
+      ]
+    },
+    {
+      "oversample": 16,
+      "pad_factor": 2,
+      "grid_side": 2048,
+      "multiplier": 0.0,
+      "n": 1,
+      "median_error": 0.07014005682720233,
+      "p95_error": 0.07014005682720233,
+      "median_ratio": 0.731113517142381,
+      "p95_ratio": 0.731113517142381,
+      "fraction_matching_int4": 1.0,
+      "fraction_g2_screen": 1.0,
+      "eta_median": 0.0006945750889547461,
+      "device_ratios": [
+        0.731113517142381
+      ]
+    },
+    {
+      "oversample": 16,
+      "pad_factor": 2,
+      "grid_side": 2048,
+      "multiplier": 0.5,
+      "n": 8,
+      "median_error": 0.07777207181839033,
+      "p95_error": 0.0794604270920777,
+      "median_ratio": 0.8106667649653398,
+      "p95_ratio": 0.8282655440107075,
+      "fraction_matching_int4": 1.0,
+      "fraction_g2_screen": 1.0,
+      "eta_median": 0.0006807207462808452,
+      "device_ratios": [
+        0.8303284250910443,
+        0.8183308021364042,
+        0.824434479147225,
+        0.7987140405455492,
+        0.7675066965314561,
+        0.8036482402429599,
+        0.8033483296488554,
+        0.8176852896877197
+      ]
+    },
+    {
+      "oversample": 16,
+      "pad_factor": 2,
+      "grid_side": 2048,
+      "multiplier": 1.0,
+      "n": 8,
+      "median_error": 0.0966564637077865,
+      "p95_error": 0.10268372065656749,
+      "median_ratio": 1.007510548644695,
+      "p95_ratio": 1.0703364034540273,
+      "fraction_matching_int4": 0.375,
+      "fraction_g2_screen": 1.0,
+      "eta_median": 0.0006650694933675504,
+      "device_ratios": [
+        1.0730750839375622,
+        1.0266914213402798,
+        1.0652502825560335,
+        0.9805898589937877,
+        0.8980628594889316,
+        0.9896806359777282,
+        1.0037085036379443,
+        1.0113125936514455
+      ]
+    },
+    {
+      "oversample": 8,
+      "pad_factor": 4,
+      "grid_side": 2048,
+      "multiplier": 0.0,
+      "n": 1,
+      "median_error": 0.07043620472551555,
+      "p95_error": 0.07043620472551555,
+      "median_ratio": 0.7342004512186325,
+      "p95_ratio": 0.7342004512186325,
+      "fraction_matching_int4": 1.0,
+      "fraction_g2_screen": 1.0,
+      "eta_median": 0.0006982387812644674,
+      "device_ratios": [
+        0.7342004512186325
+      ]
+    },
+    {
+      "oversample": 8,
+      "pad_factor": 4,
+      "grid_side": 2048,
+      "multiplier": 0.5,
+      "n": 8,
+      "median_error": 0.07788500820252595,
+      "p95_error": 0.07960117596117673,
+      "median_ratio": 0.811843971268753,
+      "p95_ratio": 0.8297326571750768,
+      "fraction_matching_int4": 1.0,
+      "fraction_g2_screen": 1.0,
+      "eta_median": 0.0006714209916354491,
+      "device_ratios": [
+        0.8317542668805756,
+        0.8184050216945629,
+        0.8259782391505793,
+        0.799091442612541,
+        0.7688262078358705,
+        0.8052829208429428,
+        0.8024821831078811,
+        0.8194777185449491
+      ]
+    },
+    {
+      "oversample": 8,
+      "pad_factor": 4,
+      "grid_side": 2048,
+      "multiplier": 1.0,
+      "n": 8,
+      "median_error": 0.09659651476142167,
+      "p95_error": 0.10291425008686132,
+      "median_ratio": 1.0068856634220646,
+      "p95_ratio": 1.0727393553507185,
+      "fraction_matching_int4": 0.375,
+      "fraction_g2_screen": 1.0,
+      "eta_median": 0.0006445605521349187,
+      "device_ratios": [
+        1.0754178014380233,
+        1.0253916771623077,
+        1.067765098331438,
+        0.9799756593307333,
+        0.8985818698620169,
+        0.9907893476933473,
+        1.0004521066038055,
+        1.0133192202403238
+      ]
+    }
+  ],
+  "n": 64,
+  "specification": {
+    "configurations": [
+      [
+        8,
+        2
+      ],
+      [
+        16,
+        2
+      ],
+      [
+        8,
+        4
+      ]
+    ],
+    "seed": 0,
+    "draws": 8,
+    "multipliers": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "source_sha256": {
+      "scripts/check_construction_resolution.py": "ba68916b3a77d0a6ac047b77bbb301cd9b37a0a44b6ccbe4d9d3cebf9d3f4136",
+      "reports/system_levers/construction_confirm_64.json": "1cafbcad590bbf94fe6af01feab2e957bcc7675c5e83facb83b5b6e9917b9c68",
+      "runs/_construction_confirm/bf4cdf303b96/robust_s0/refine/ckpt.pt": "c59eaad432f838da24b23c364047882547b66dcc3e127ad72eb8315c8a10e482",
+      "owc/system.py": "9b2d6a94a7f48aa6b2cfb150c418e957afb25931a417b2a053e0fb83e880a6d6",
+      "owc/propagate.py": "2493d327e053924efba5ff6225bb75212102d4948424f18bff77413b39bf11c5",
+      "owc/noise.py": "cc138606e4e95b4579ad904f21f583e385d4bc571a44d4364746c66f8e3ad8b6",
+      "data/matrices/smollm2/L15_q_proj.pt": "8fd62cf985daf4837113f6f55099d60e9c9266618cedb9b931ea4cb08a06b9d5",
+      "data/acts/smollm2/L15_attn_in_train.pt": "0b800fc8c37628ed882eb0fe132192003b07ac00aa2c8ee1d3cf02da04900a27",
+      "data/acts/smollm2/L15_attn_in_eval.pt": "2bdc89a6f53abe633557f8f5fc452c20aa514974f2536213359c93cf25971701"
+    }
+  },
+  "caveats": [
+    "One robust compile seed; eight matched devices for a numerical control, not production statistics.",
+    "No retraining when grid resolution or computational padding changes.",
+    "Changing padding also changes the numerical band limit; nonconvergence requires resolving the propagation model.",
+    "Scalar thin-plate optics excludes thickness, polarization and multiple reflections."
+  ],
+  "seconds": 27.412893533706665,
+  "created_utc": "2026-11-15T13:09:39.989452+00:00"
+}

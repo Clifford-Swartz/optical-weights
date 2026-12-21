@@ -1,0 +1,87 @@
+{
+  "assembly": 2,
+  "case": "ed171e60ab9c",
+  "specification": {
+    "loss_db": 1
+  },
+  "result": {
+    "metrics": {
+      "full": {
+        "repeat_R": [
+          0.6677554105455572,
+          0.6695983092017862,
+          0.6683129577613259,
+          0.6689957754900766
+        ],
+        "median_R": 0.6686543666257012,
+        "passes": true,
+        "int4_relative_error": 0.10323322801242114,
+        "p95_vector_relative_error": 0.08082705923748877
+      },
+      "core": {
+        "repeat_R": [
+          0.8050558219658634,
+          0.8035651162123868,
+          0.8051979928749166,
+          0.8058228156868482
+        ],
+        "median_R": 0.80512690742039,
+        "passes": true,
+        "int4_relative_error": 0.10235836468308282,
+        "p95_vector_relative_error": 0.10640783516105212
+      }
+    },
+    "mean_clipped_fraction": 0.0,
+    "detected_signal_photons_per_mode": [
+      659.020450753283,
+      1133.2396888775959,
+      1268.214181927607,
+      107.9110152825704,
+      625.7464996005809,
+      1208.3633953062795,
+      1231.474445233956,
+      86.65143533680472,
+      659.6129095418734,
+      1121.6921954364566,
+      1293.8754307981978,
+      141.27314047073193,
+      629.0057475937177,
+      1263.057736390265,
+      1166.636014925381,
+      96.91495186078897
+    ],
+    "incident_signal_photons_per_read": [
+      60974484.682120204,
+      100960958.29121411,
+      107404791.14341302,
+      15252994.867988216,
+      60974484.682120204,
+      100960958.29121411,
+      107404791.14341302,
+      15252994.867988216,
+      60974484.682120204,
+      100960958.29121411,
+      107404791.14341302,
+      15252994.867988216,
+      60974484.682120204,
+      100960958.29121411,
+      107404791.14341302,
+      15252994.867988216
+    ],
+    "completion_time_tau_encoder": null,
+    "passes": true
+  },
+  "source_sha256": {
+    "scripts/study_source_routing.py": "c593d654a4fcddd7fb2b82b4b65423c2e8c12a8ea7423e50d05c043090a235fd",
+    "owc/source_routing.py": "905828360c893d516ff100a13a9ec526c36edcd76ddafc6e9cfc353e08098bef",
+    "configs/source_routing_r1.json": "7543b80cd492bd5c6870204fa84f2cebe89ef53a8965dc7916a6d500b8d87ce7",
+    "owc/baselines.py": "fa31ce1a3c7225114ca2ae3f50199840e80d7ad9a7f4a660d11f6fe3c6f00569",
+    "owc/levers.py": "b58d05b4c8e0b2eda69cf1cb0a945935b10b9da681e5145ce4d99993d34655ae",
+    "data/matrices/smollm2/L15_q_proj.pt": "8fd62cf985daf4837113f6f55099d60e9c9266618cedb9b931ea4cb08a06b9d5",
+    "data/acts/smollm2/L15_attn_in_train.pt": "0b800fc8c37628ed882eb0fe132192003b07ac00aa2c8ee1d3cf02da04900a27",
+    "data/acts/smollm2/L15_attn_in_eval.pt": "2bdc89a6f53abe633557f8f5fc452c20aa514974f2536213359c93cf25971701",
+    "reports/system_levers/module_m1/s4_a2_os8_p2_g1_nominal.json": "dc0f8e8fd0430906785ee872a065e3237c2acdbfffd031ae0a60f903c81485e8",
+    "runs/_shared_module/faa79bb64aa0/C.npy": "294b095ffa0648748c7e0c72419e559b04acdabf27fd031ed4023502e92c8852"
+  },
+  "created_utc": "2026-11-16T04:20:18.683954+00:00"
+}

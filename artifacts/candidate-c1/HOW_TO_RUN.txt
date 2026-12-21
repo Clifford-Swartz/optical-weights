@@ -1,0 +1,20 @@
+C1: frozen 64-channel optical block simulation
+
+Requires Python, NumPy and PyTorch. The demo runs on CPU and downloads no model.
+From this directory: python run.py
+Or: python run.py --input your_vectors.npy --output predictions.npy
+Input: a float array whose last dimension is 64. Output: the same leading dimensions and 64 channels.
+Use --seed to choose the dynamic-noise stream. The assembled device and factory calibration stay fixed.
+
+candidate.json specifies geometry, construction hypotheses, encoding, readout, calibration and audit.
+phase_levels_seed0.npy contains four 64x64 masks with integer levels 0 through 15.
+Seeds 1 and 2 are independent compilation replicas; the supplied assembled device is primary seed 0.
+assembled_device.npz contains its simulated complex transfer and static encoder gains.
+factory_calibration.json contains the frozen gain, ADC limit and photon normalization.
+runtime.py computes the signed optical field and noisy homodyne/ADC readout without target weights.
+target_matrix.npy and calibration_X.npy are reference/calibration artifacts, not runtime corrections.
+example_input.npy holds eight fresh validation vectors for a quick executable example.
+
+This is a scalar thin-plate simulation with assumed coherent signed-field encoding.
+Hardware bandwidth, switching, saturation, plate thickness and wall power are not established.
+The model integration in the report replaces one 64x64 tile of one projection; the rest is digital.

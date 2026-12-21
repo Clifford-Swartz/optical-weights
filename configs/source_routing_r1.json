@@ -1,0 +1,57 @@
+{
+  "id": "R1",
+  "scope": "Source and serial shared-bank routing sensitivity on all eight frozen M1 4x4 modules",
+  "assemblies": [0, 1, 2, 3, 4, 5, 6, 7],
+  "source_modes": 64,
+  "receiver_modes": 64,
+  "route_ports": 16,
+  "calibration": ["train", 2304, 4352],
+  "validation": ["validation", 1024, 2048],
+  "dynamic_repeats": 4,
+  "pooled_factory_detected_photons": 1000,
+  "input_bits": 8,
+  "adc_bits": 10,
+  "adc_range_rms": 16,
+  "base_reference_jitter_rad": 0.02,
+  "quadrature_read_noise": 0.25,
+  "power_policy": "One carrier alpha shared across all 16 routes of an assembly, fixed from the mean normalized training-mode power at zero routing loss. Fixed carrier before modulation, variable transmitted signal. Loss, residual errors and switching never renormalize photons.",
+  "calibration_policy": "Per-route scalar gain and physical ADC range fitted once on ideal steady source training vectors. Known steady insertion loss is compensated only by scalar electronic gain /sqrt(T). ADC ranges, carrier alpha and all other calibration stay frozen. Source residual errors, phase offsets, leakage and transitions are post-calibration perturbations.",
+  "scaled_source_control": "Vector-dependent carrier field s/s_ref with s_ref = pooled training RMS absmax. Same carrier alpha as fixed source, same mean unmodulated training carrier budget. Own training-only scalar/ADC calibration; requires an additional physical optical scaling implementation and peak power.",
+  "source_surrogate": "u=x/absmax(x), field codes q. t=sin(arcsin(sign(q)*abs(q)^gamma)+bias)*exp(i*(chirp*q+sign_phase*(q<0))). Residual per-channel amplitude redistribution preserves total carrier power; channel phase errors are shared-bank errors.",
+  "routing_surrogate": "Target coefficient sqrt(1-f), other 15 coefficients sqrt(f/15) at fixed seeded phases, all multiplied by sqrt(T). Full frozen C maps these coherent inputs to the selected receiver. Leakage is total unintended-route power fraction, not a per-neighbor percentage.",
+  "transition_surrogate": "Independent first-order complex-field encoder/router responses. Exact field and intensity integration over an exposure of 1 encoder time constant. Previous route is cyclic; changed vectors use the previous held-out vector and previous route input chunk. This is a sensitivity hypothesis, not a device timing model.",
+  "sweeps": {
+    "loss_db": [0, 0.5, 1, 2, 3, 6, 9, 12],
+    "phase_rad": [-0.4, -0.2, -0.1, -0.05, -0.025, 0, 0.025, 0.05, 0.1, 0.2, 0.4],
+    "additional_jitter_rad": [0, 0.01, 0.03, 0.05, 0.1, 0.2],
+    "amplitude_sigma": [0, 0.0025, 0.005, 0.01, 0.02, 0.05, 0.1],
+    "channel_phase_sigma": [0, 0.005, 0.01, 0.02, 0.05, 0.1],
+    "gamma": [0.9, 0.95, 1, 1.05, 1.1, 1.25],
+    "bias_rad": [-0.05, -0.02, -0.01, -0.005, -0.002, 0, 0.002, 0.005, 0.01, 0.02, 0.05],
+    "chirp_rad": [0, 0.025, 0.05, 0.1, 0.2, 0.4],
+    "sign_phase_rad": [0, 0.01, 0.025, 0.05, 0.1, 0.2, 0.4],
+    "leakage_power": [0, 0.001, 0.01, 0.03, 0.1, 0.3]
+  },
+  "coding_controls": [["field", 4], ["field", 6], ["field", 8], ["power", 8]],
+  "settling_starts_tau_encoder": [0, 0.25, 0.5, 1, 2, 3, 4, 6, 8, 12],
+  "settling_conditions": ["hold", "vector", "route", "both"],
+  "router_tau_over_encoder": [0.25, 1, 4],
+  "joint_profiles": [
+    {"id": "modest", "loss_db": 1, "phase_rad": 0.025, "additional_jitter_rad": 0.01, "leakage_power": 0.001, "source": {"amplitude_sigma": 0.0025, "channel_phase_sigma": 0.005, "bias_rad": 0.002, "chirp_rad": 0.025}},
+    {"id": "stressed", "loss_db": 3, "phase_rad": 0.05, "additional_jitter_rad": 0.03, "leakage_power": 0.01, "source": {"amplitude_sigma": 0.005, "channel_phase_sigma": 0.01, "bias_rad": 0.005, "chirp_rad": 0.05}}
+  ],
+  "gate": "Both full 256x256 patch and matched 128x128 core must have median R <=1 across four readout repeats in every one of eight sampled assemblies. Report sample median/p95/max; no yield guarantee, model-quality claim or independent new holdout claim.",
+  "sources": [
+    {"title": "Rogers et al., residual phase modulation of an intensity modulator", "url": "https://arxiv.org/abs/0910.5698", "use": "Motivates measuring complex field versus command; numerical coefficients here are declared hypotheses, not values taken from the paper."},
+    {"title": "Newport electro-optic modulator FAQs", "url": "https://www.newport.com/n/electro-optic-modulator-faqs/p/5511", "use": "Sin-squared intensity transfer motivates a sine field surrogate; no product is selected."}
+  ],
+  "boundaries": [
+    "No source, switch, spatial-mode overlap, thermal behavior, time constant, bandwidth or driver power has been measured.",
+    "Leakage stays within the 16 frozen module input-mode sets; extra output modes, polarization and mode-dependent steering aberrations are not modeled.",
+    "Reference jitter is quasi-static over one integration; fast within-exposure phase noise and phase-loop dynamics remain unmodeled.",
+    "Only known steady insertion loss receives electronic compensation; unknown post-calibration loss is a different amplitude-drift constraint.",
+    "Carrier energy excludes LO, insertion loss before the declared encoder plane, laser wall efficiency and electronics. It is not machine energy/token.",
+    "Transitions are in units of encoder tau; no conversion to ns, MHz or token speed without a qualified device response.",
+    "Reuse of M1 validation vectors makes this an exploratory sensitivity study, not a fresh independent acceptance test."
+  ]
+}

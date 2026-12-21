@@ -1,0 +1,167 @@
+{
+  "id": "C1",
+  "version": 1,
+  "role": "64-channel optical matrix block simulation",
+  "primary_compile_seed": 0,
+  "replicas": [
+    {
+      "compile_seed": 0,
+      "phase_mask": "artifacts/candidate-c1/phase_levels_seed0.npy",
+      "checkpoint": "runs/_construction_confirm/bf4cdf303b96/robust_s0/refine/ckpt.pt"
+    },
+    {
+      "compile_seed": 1,
+      "phase_mask": "artifacts/candidate-c1/phase_levels_seed1.npy",
+      "checkpoint": "runs/_construction_confirm/bf4cdf303b96/robust_s1/refine/ckpt.pt"
+    },
+    {
+      "compile_seed": 2,
+      "phase_mask": "artifacts/candidate-c1/phase_levels_seed2.npy",
+      "checkpoint": "runs/_construction_confirm/bf4cdf303b96/robust_s2/refine/ckpt.pt"
+    }
+  ],
+  "optics": {
+    "wavelength": 9.4e-07,
+    "pitch_wl": 16,
+    "P": 64,
+    "K": 4,
+    "oversample": 8,
+    "pad_factor": 2,
+    "d_rel": 1,
+    "d0_rel": null,
+    "dK_rel": null,
+    "band_limit": true,
+    "levels": 16,
+    "aperture": "opaque",
+    "encoding": "signed",
+    "in_arrangement": "square",
+    "pair_layout": "interleaved",
+    "in_fill": 0.5,
+    "out_fill": 0.5,
+    "out_arrangement": "square",
+    "ref_phase": 0.0,
+    "dtype": "complex64"
+  },
+  "nominal_construction_noise": {
+    "etch_sigma": 0.025,
+    "level_offset": 0.025,
+    "shift_px": 0.03125,
+    "rotation_mrad": 0.25,
+    "gap_rel": 7.8125e-05,
+    "wavelength_drift": 5e-11,
+    "edge_rounding": 0.025,
+    "enc_amp_sigma": 0.0,
+    "enc_phase_sigma": 0.0,
+    "ref_phase_sigma": 0.0,
+    "enc_bits": 0,
+    "photons": 0.0,
+    "read_noise": 0.0,
+    "adc_bits": 0,
+    "adc_clip": 4.0,
+    "ref_phase_jitter": 0.0,
+    "recalibrate": "scale",
+    "edge_model": "cell"
+  },
+  "off_spec_construction_noise": {
+    "etch_sigma": 0.05,
+    "level_offset": 0.05,
+    "shift_px": 0.0625,
+    "rotation_mrad": 0.5,
+    "gap_rel": 0.00015625,
+    "wavelength_drift": 1e-10,
+    "edge_rounding": 0.025,
+    "enc_amp_sigma": 0.0,
+    "enc_phase_sigma": 0.0,
+    "ref_phase_sigma": 0.0,
+    "enc_bits": 0,
+    "photons": 0.0,
+    "read_noise": 0.0,
+    "adc_bits": 0,
+    "adc_clip": 4.0,
+    "ref_phase_jitter": 0.0,
+    "recalibrate": "scale",
+    "edge_model": "cell"
+  },
+  "encoder": {
+    "kind": "coherent signed field",
+    "normalization": "per-vector absmax, physical field rescales",
+    "amplitude_sigma": 0.01,
+    "phase_sigma_rad": 0.02
+  },
+  "readout": {
+    "input_bits": 8,
+    "adc_bits": 8,
+    "adc_clip_rms": 8.0,
+    "photons": 1000.0,
+    "reference_jitter_rad": 0.02,
+    "read_noise": 0.25
+  },
+  "calibration": {
+    "vectors": [
+      "train",
+      2304,
+      2560
+    ],
+    "gain": "one scalar per assembled device",
+    "adc_range": "fixed 8x calibration RMS",
+    "policy": "frozen before audit inputs"
+  },
+  "audit": {
+    "fresh_vectors": 4096,
+    "exclude_previous_validation_positions": 2048,
+    "validation_sample_seed": 1,
+    "sequence_length": 512,
+    "devices_per_compile": 32,
+    "dynamic_repeats": 4,
+    "device_seed_start": 81000,
+    "encoder_seed_start": 83000,
+    "runtime_seed_start": 85000,
+    "acceptance": "median and descriptive p95 R <= 1 for every compile seed at the nominal operating point",
+    "negative_controls": [
+      "100 detected photons/output",
+      "0.10 rad reference jitter",
+      "full construction errors"
+    ]
+  },
+  "integration": {
+    "model": "SmolLM2-135M",
+    "layer": 15,
+    "projection": "q_proj",
+    "tile": [
+      0,
+      0,
+      64,
+      64
+    ],
+    "optical_weight_fraction": 0.012345679012345678,
+    "rest": "original digital complement"
+  },
+  "source_sha256": {
+    "scripts/candidate_c1.py": "cb4b50c41095d1125917898e016de05c73f9421354df94c064b8b84b0f7cdb72",
+    "owc/candidate.py": "e70a4f4ac9afd7994f7fc82f34799b157b0a478dbd991db7cbca2cd9633094c8",
+    "owc/noise.py": "cc138606e4e95b4579ad904f21f583e385d4bc571a44d4364746c66f8e3ad8b6",
+    "owc/system.py": "9b2d6a94a7f48aa6b2cfb150c418e957afb25931a417b2a053e0fb83e880a6d6",
+    "owc/config.py": "111bfe8530247acf2c3fea6482c928a9ffe5605ab6fdac081f3593348c1384b5",
+    "owc/propagate.py": "2493d327e053924efba5ff6225bb75212102d4948424f18bff77413b39bf11c5",
+    "owc/tolerances.py": "67178b5693e8d9c81de1da9f9ee45c89b02686b05b998869b06ac7b462fcf7e7",
+    "owc/levers.py": "b58d05b4c8e0b2eda69cf1cb0a945935b10b9da681e5145ce4d99993d34655ae",
+    "models/extract.py": "a94735f5dedca42982bedf9c1ac73f4d0b6fdc6f36adac6d23ffcf2821a7db91",
+    "reports/system_levers/construction_confirm_64.json": "1cafbcad590bbf94fe6af01feab2e957bcc7675c5e83facb83b5b6e9917b9c68",
+    "data/matrices/smollm2/L15_q_proj.pt": "8fd62cf985daf4837113f6f55099d60e9c9266618cedb9b931ea4cb08a06b9d5",
+    "data/acts/smollm2/L15_attn_in_train.pt": "0b800fc8c37628ed882eb0fe132192003b07ac00aa2c8ee1d3cf02da04900a27",
+    "data/acts/smollm2/L15_attn_in_eval.pt": "2bdc89a6f53abe633557f8f5fc452c20aa514974f2536213359c93cf25971701",
+    "runs/_construction_confirm/bf4cdf303b96/robust_s0/refine/ckpt.pt": "c59eaad432f838da24b23c364047882547b66dcc3e127ad72eb8315c8a10e482",
+    "artifacts/candidate-c1/phase_levels_seed0.npy": "119bf515dd9251b4c86c692ffa17c2cb533554d49f9a04810a8c85deed17afa7",
+    "runs/_construction_confirm/bf4cdf303b96/robust_s1/refine/ckpt.pt": "79ca4ecac095867e812f0b1222114e9a614306aede1756f65e88928e4dfeb2d2",
+    "artifacts/candidate-c1/phase_levels_seed1.npy": "d187d719cdd7c3c9faf10a9236f140c8bb99b3220afc416eb27f3dc12ea1dba9",
+    "runs/_construction_confirm/bf4cdf303b96/robust_s2/refine/ckpt.pt": "3bc10620acaeff1c86e07917d56d1500d1f8e217dd108a803ad632544b9a7be2",
+    "artifacts/candidate-c1/phase_levels_seed2.npy": "96f0e5ffb55303dec6c82c69ae244fcf70b9ad80f2a026a324ed9bffd6af24de",
+    "artifacts/candidate-c1/target_matrix.npy": "24124099d016285105265bfa06ccc41a231f040c65e303906a5b95a58ab61a1f",
+    "artifacts/candidate-c1/calibration_X.npy": "dba8041f1363c5bcb93369148d5c927e0440e707e7c8793f1d62390757e1f31e"
+  },
+  "assumptions": [
+    "Scalar thin-plate optics; thickness and polarization excluded.",
+    "Coherent signed-field encoder and physical normalization assumed.",
+    "No hardware bandwidth, settling, LO saturation or wall-power claim."
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "tiled",
+  "oversample": 4,
+  "pad_factor": 4,
+  "device": 0,
+  "int4_ratio": 0.5869550330972456,
+  "passes": true,
+  "no_retraining": true,
+  "same_device_seeds": true,
+  "hardware_measurements": 0
+}

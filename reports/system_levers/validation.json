@@ -1,0 +1,15 @@
+{
+  "physics_tests_passed": 93,
+  "physics_tests_failed": 0,
+  "widget_combinations_checked": 21600,
+  "external_runtime_assets": 0,
+  "hardware_measurements": 0,
+  "ui_validation": "Control logic executed in Node VM; native browser and phone rendering not verified.",
+  "physics_test_command": "scripts/wsl python -m pytest -q tests/test_sharing.py tests/test_levers.py tests/test_measurement.py tests/test_hybrid_input.py tests/test_buildability.py tests/test_tolerances.py tests/test_candidate.py tests/test_projection.py tests/test_edge_fast.py tests/test_batch_glass.py tests/test_analog_accum.py tests/test_layer_tiles.py tests/test_plate_layout.py tests/test_tile_array.py tests/test_shared_module.py tests/test_module_assay.py tests/test_source_routing.py tests/test_packed_layer.py tests/test_packed_runtime.py tests/test_streamed_module.py tests/test_separable_fft.py tests/test_stacked_layer.py tests/test_machine_budget.py",
+  "source_sha256": {
+    "widget": "0ac2cce069f8b3556e63b4c55f416bb6a227cc4806357b78c1af1eb97695e3f2",
+    "embedded_schedule": "de52045871835e6ca8aaa0d40645d318b9b459c0811c495dc393ff3415f1d463",
+    "physics_junit": "eb9dc1663f8414cd27d11cce904d95d8288ff8169f7b2a21e399d4a26d7b24b5"
+  },
+  "created_utc": "2026-11-17T04:01:13.369Z"
+}

@@ -1,0 +1,255 @@
+{
+  "assembly": 4,
+  "source_sha256": {
+    "scripts/study_source_routing.py": "c593d654a4fcddd7fb2b82b4b65423c2e8c12a8ea7423e50d05c043090a235fd",
+    "owc/source_routing.py": "905828360c893d516ff100a13a9ec526c36edcd76ddafc6e9cfc353e08098bef",
+    "configs/source_routing_r1.json": "7543b80cd492bd5c6870204fa84f2cebe89ef53a8965dc7916a6d500b8d87ce7",
+    "owc/baselines.py": "fa31ce1a3c7225114ca2ae3f50199840e80d7ad9a7f4a660d11f6fe3c6f00569",
+    "owc/levers.py": "b58d05b4c8e0b2eda69cf1cb0a945935b10b9da681e5145ce4d99993d34655ae",
+    "data/matrices/smollm2/L15_q_proj.pt": "8fd62cf985daf4837113f6f55099d60e9c9266618cedb9b931ea4cb08a06b9d5",
+    "data/acts/smollm2/L15_attn_in_train.pt": "0b800fc8c37628ed882eb0fe132192003b07ac00aa2c8ee1d3cf02da04900a27",
+    "data/acts/smollm2/L15_attn_in_eval.pt": "2bdc89a6f53abe633557f8f5fc452c20aa514974f2536213359c93cf25971701",
+    "reports/system_levers/module_m1/s4_a4_os8_p2_g1_nominal.json": "1bd30af835e18143cb5da1e8098c7ce570b416a4d3585dfe689afd1948f16f17",
+    "runs/_shared_module/6faae63bb9c3/C.npy": "1c57ce0d6fb854f138828d9fc7aad7016a237691ad0e064eb961142183db6854"
+  },
+  "fixed": {
+    "alpha": 4155.935897588612,
+    "records": [
+      {
+        "gain": -60.107792327231174,
+        "adc_limit": 0.10222611659578514,
+        "calibration_mode_power": 4.593726779224395e-05
+      },
+      {
+        "gain": -61.2230769151049,
+        "adc_limit": 0.14001120413460316,
+        "calibration_mode_power": 8.672987033597788e-05
+      },
+      {
+        "gain": -63.51430042538396,
+        "adc_limit": 0.14391551101287578,
+        "calibration_mode_power": 9.26100814276813e-05
+      },
+      {
+        "gain": -67.41959331271339,
+        "adc_limit": 0.04516274657767506,
+        "calibration_mode_power": 8.21566597326258e-06
+      },
+      {
+        "gain": 57.432368294989935,
+        "adc_limit": 0.10034854315512237,
+        "calibration_mode_power": 4.381291182844336e-05
+      },
+      {
+        "gain": 58.58515961978894,
+        "adc_limit": 0.14364613866226636,
+        "calibration_mode_power": 9.087573686806204e-05
+      },
+      {
+        "gain": -58.861905243766216,
+        "adc_limit": 0.14220731818254467,
+        "calibration_mode_power": 8.965558001693977e-05
+      },
+      {
+        "gain": -60.12684258004521,
+        "adc_limit": 0.03960428830843348,
+        "calibration_mode_power": 6.3827643574458065e-06
+      },
+      {
+        "gain": 59.01118592396321,
+        "adc_limit": 0.10177134723231666,
+        "calibration_mode_power": 4.525453495918869e-05
+      },
+      {
+        "gain": -59.774406843138834,
+        "adc_limit": 0.1370596640717618,
+        "calibration_mode_power": 8.382941158905559e-05
+      },
+      {
+        "gain": 64.66584046732012,
+        "adc_limit": 0.14450618174890803,
+        "calibration_mode_power": 9.28547927657257e-05
+      },
+      {
+        "gain": 67.0097730560147,
+        "adc_limit": 0.051026773766116765,
+        "calibration_mode_power": 1.0450226208160752e-05
+      },
+      {
+        "gain": 54.26212401576893,
+        "adc_limit": 0.09923078906995168,
+        "calibration_mode_power": 4.321173062026084e-05
+      },
+      {
+        "gain": 56.04656805267755,
+        "adc_limit": 0.14631083389697408,
+        "calibration_mode_power": 9.357134958798953e-05
+      },
+      {
+        "gain": 56.73559382570085,
+        "adc_limit": 0.13853147796776114,
+        "calibration_mode_power": 8.56685991862327e-05
+      },
+      {
+        "gain": -57.64802990286912,
+        "adc_limit": 0.04270720261679486,
+        "calibration_mode_power": 7.304826339789924e-06
+      }
+    ],
+    "photons_pooled_mean": 1000.0000000000001,
+    "route_detected_photons": [
+      793.4194481581056,
+      1497.9812506919282,
+      1599.5430993532937,
+      141.89936572278904,
+      756.7279900567462,
+      1569.5878414648073,
+      1548.513532477558,
+      110.24184975717948,
+      781.6274210377295,
+      1447.8850980692644,
+      1603.7697054211017,
+      180.49425030467745,
+      746.3445065505781,
+      1616.1459338260154,
+      1479.6511842677535,
+      126.16752284047415
+    ],
+    "state": {
+      "bits": 8,
+      "architecture": "fixed",
+      "quantization": "field",
+      "gamma": 1.0,
+      "bias_rad": 0.0,
+      "chirp_rad": 0.0,
+      "sign_phase_rad": 0.0,
+      "amplitude_sigma": 0.0,
+      "channel_phase_sigma": 0.0
+    },
+    "scale_reference": 3.0884736953105407,
+    "calibration_vectors": 2048,
+    "carrier_photons_per_exposure": 1105681865.9217508
+  },
+  "scaled": {
+    "alpha": 4155.935897588612,
+    "records": [
+      {
+        "gain": -60.107792327231174,
+        "adc_limit": 0.02809036903370191,
+        "calibration_mode_power": 3.3956056072480505e-06
+      },
+      {
+        "gain": -61.2230769151049,
+        "adc_limit": 0.02051863198583935,
+        "calibration_mode_power": 1.8575696893315095e-06
+      },
+      {
+        "gain": -63.51430042538396,
+        "adc_limit": 0.021335239590605168,
+        "calibration_mode_power": 2.0179559880976832e-06
+      },
+      {
+        "gain": -67.41959331271339,
+        "adc_limit": 0.08651401923210833,
+        "calibration_mode_power": 3.009363109798817e-05
+      },
+      {
+        "gain": 57.432368294989935,
+        "adc_limit": 0.027559716269631454,
+        "calibration_mode_power": 3.2417234056916366e-06
+      },
+      {
+        "gain": 58.58515961978895,
+        "adc_limit": 0.021202948630746912,
+        "calibration_mode_power": 1.970473040355818e-06
+      },
+      {
+        "gain": -58.861905243766216,
+        "adc_limit": 0.020687639318677637,
+        "calibration_mode_power": 1.8877014071860422e-06
+      },
+      {
+        "gain": -60.12684258004522,
+        "adc_limit": 0.07553380857772028,
+        "calibration_mode_power": 2.3170966661837446e-05
+      },
+      {
+        "gain": 59.01118592396321,
+        "adc_limit": 0.02799500842081489,
+        "calibration_mode_power": 3.3550747604840465e-06
+      },
+      {
+        "gain": -59.774406843138834,
+        "adc_limit": 0.020151558196854893,
+        "calibration_mode_power": 1.805170060558904e-06
+      },
+      {
+        "gain": 64.66584046732014,
+        "adc_limit": 0.021735184625703636,
+        "calibration_mode_power": 2.076006509651085e-06
+      },
+      {
+        "gain": 67.0097730560147,
+        "adc_limit": 0.09798718614301845,
+        "calibration_mode_power": 3.845123445254909e-05
+      },
+      {
+        "gain": 54.262124015768954,
+        "adc_limit": 0.027038159325507093,
+        "calibration_mode_power": 3.145161522799504e-06
+      },
+      {
+        "gain": 56.04656805267755,
+        "adc_limit": 0.022197604638979494,
+        "calibration_mode_power": 2.1331441407680907e-06
+      },
+      {
+        "gain": 56.73559382570085,
+        "adc_limit": 0.020330406330645864,
+        "calibration_mode_power": 1.8339852065392195e-06
+      },
+      {
+        "gain": -57.64802990286912,
+        "adc_limit": 0.08129820953718814,
+        "calibration_mode_power": 2.6419725114036238e-05
+      }
+    ],
+    "photons_pooled_mean": 158.52830493700748,
+    "route_detected_photons": [
+      58.64823174181456,
+      32.083578076305876,
+      34.85373866214429,
+      519.7712734424043,
+      55.99040864287836,
+      34.03362253410953,
+      32.604007176711264,
+      400.20437578634,
+      57.94819093359074,
+      31.17854200118541,
+      35.85637584519345,
+      664.1221536795535,
+      54.32261080640539,
+      36.84324576429582,
+      31.67623153130059,
+      456.31629236788626
+    ],
+    "state": {
+      "bits": 8,
+      "architecture": "scaled",
+      "quantization": "field",
+      "gamma": 1.0,
+      "bias_rad": 0.0,
+      "chirp_rad": 0.0,
+      "sign_phase_rad": 0.0,
+      "amplitude_sigma": 0.0,
+      "channel_phase_sigma": 0.0
+    },
+    "scale_reference": 3.0884736953105407,
+    "calibration_vectors": 2048,
+    "carrier_photons_per_exposure": 1105681865.9217508
+  },
+  "scale_reference": 3.0884736953105407,
+  "training_scale_peak_over_rms": 2.8934283633676343,
+  "training_scale_p99_over_rms": 2.5766317269228587,
+  "source_energy_joule_per_read_floor": 2.3366728153606965e-10
+}

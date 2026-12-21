@@ -1,0 +1,12 @@
+{
+  "stage": "complete",
+  "implementation": "host-staged exact propagation",
+  "grid": 8,
+  "jobs": 38,
+  "completed": 38,
+  "module": 53,
+  "seconds": 12595.539504051208,
+  "source": 15,
+  "module_seconds": 213.2144570350647,
+  "updated_utc": "2026-11-16T10:52:38.980510+00:00"
+}

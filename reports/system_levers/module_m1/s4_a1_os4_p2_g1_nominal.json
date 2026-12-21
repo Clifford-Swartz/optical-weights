@@ -1,0 +1,337 @@
+{
+  "evidence": "combined_shared_sheet_module",
+  "experiment_key": "64b037caaa1a",
+  "specification": {
+    "side": 4,
+    "assembly": 1,
+    "optics": {
+      "wavelength": 9.4e-07,
+      "pitch_wl": 16,
+      "P": 64,
+      "K": 4,
+      "oversample": 4,
+      "pad_factor": 2,
+      "d_rel": 1,
+      "d0_rel": null,
+      "dK_rel": null,
+      "band_limit": true,
+      "levels": 16,
+      "aperture": "opaque",
+      "encoding": "signed",
+      "in_arrangement": "square",
+      "pair_layout": "interleaved",
+      "in_fill": 0.5,
+      "out_fill": 0.5,
+      "out_arrangement": "square",
+      "ref_phase": 0.0,
+      "dtype": "complex64"
+    },
+    "geometry_scale": 1.0,
+    "condition": "nominal",
+    "tile_ids": [
+      0,
+      1,
+      2,
+      3,
+      9,
+      10,
+      11,
+      12,
+      18,
+      19,
+      20,
+      21,
+      27,
+      28,
+      29,
+      30
+    ],
+    "gap_phase_pixels": 64,
+    "common_seed": 222000,
+    "source_sha256": {
+      "scripts/study_shared_module.py": "2371165ea29a13755e787eb4c9135d0e75b5a7dc6ea2a930e78d1d11f2fed2d6",
+      "owc/shared_module.py": "2c25995f96825b54610ad4667df9670807fa6560dea0f6a985a4c02cb5a322c0",
+      "owc/module_assay.py": "b6b5707194aea5fa2d20288729dde3156ccbede94be57de685c0f2f60e190028",
+      "owc/candidate.py": "e70a4f4ac9afd7994f7fc82f34799b157b0a478dbd991db7cbca2cd9633094c8",
+      "owc/projection.py": "e9f37b524534b68bcf526b93984a9cd973b4f3f41956ee91af07398244870817",
+      "owc/system.py": "9b2d6a94a7f48aa6b2cfb150c418e957afb25931a417b2a053e0fb83e880a6d6",
+      "owc/config.py": "111bfe8530247acf2c3fea6482c928a9ffe5605ab6fdac081f3593348c1384b5",
+      "owc/noise.py": "cc138606e4e95b4579ad904f21f583e385d4bc571a44d4364746c66f8e3ad8b6",
+      "owc/encode.py": "fb4d3ff9a873e6e92f8951e49ab1cf435dfd535831fa35503e8ef03facf5bddf",
+      "owc/detect.py": "060330e3e737345221504cb6af0ead6ad1e36131dd0a63c5117ab091b6400747",
+      "owc/propagate.py": "2493d327e053924efba5ff6225bb75212102d4948424f18bff77413b39bf11c5",
+      "owc/utils.py": "f2399a2be901a98e123c074b9422ffb51f4071776fd76ff991e4da6e0391348a",
+      "owc/baselines.py": "fa31ce1a3c7225114ca2ae3f50199840e80d7ad9a7f4a660d11f6fe3c6f00569",
+      "owc/levers.py": "b58d05b4c8e0b2eda69cf1cb0a945935b10b9da681e5145ce4d99993d34655ae",
+      "configs/candidate_c1.json": "05b55b90ca552241336c95770e0ab0d7dbd4138afbabbcdb55226a154bcd8176",
+      "configs/module_m1.json": "df5474536996d5edc240d3e3a096d5adcbd91eb5363c5226af73a68fc8a1b2aa",
+      "runs/_projection_tiles/d10bf9d53dca/all_phases.npy": "f27ee1f9c727892d90abb457f23c16a05fb1d703dce57a57542685ee85351767",
+      "data/matrices/smollm2/L15_q_proj.pt": "8fd62cf985daf4837113f6f55099d60e9c9266618cedb9b931ea4cb08a06b9d5",
+      "data/acts/smollm2/L15_attn_in_train.pt": "0b800fc8c37628ed882eb0fe132192003b07ac00aa2c8ee1d3cf02da04900a27",
+      "data/acts/smollm2/L15_attn_in_eval.pt": "2bdc89a6f53abe633557f8f5fc452c20aa514974f2536213359c93cf25971701"
+    }
+  },
+  "complete": true,
+  "selected_sources": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "completed_sources": 16,
+  "seconds": 60.34821081161499,
+  "seconds_per_new_source": 2.4574250876903534,
+  "peak_gpu_gb": 1.3445067405700684,
+  "rows": {
+    "full": {
+      "int4_error": 0.10323322801242114,
+      "dynamic_repeat_ratios": [
+        0.5459752717240636,
+        0.5454032893493235,
+        0.5448452079776295,
+        0.5461215474464081
+      ],
+      "median_ratio": 0.5456892805366935,
+      "passes": true
+    },
+    "matched_core": {
+      "int4_error": 0.10235836468308282,
+      "dynamic_repeat_ratios": [
+        0.8115218903240288,
+        0.8113265353486271,
+        0.8119807002331237,
+        0.8113919388465954
+      ],
+      "median_ratio": 0.8114569145853121,
+      "passes": true
+    },
+    "top_right": {
+      "int4_error": 0.12924238039986644,
+      "dynamic_repeat_ratios": [
+        0.4603949025136246,
+        0.46031855108830044,
+        0.4600264776603362,
+        0.46000569907918276
+      ],
+      "median_ratio": 0.46017251437431833,
+      "passes": true
+    },
+    "bottom_left": {
+      "int4_error": 0.10450921105160377,
+      "dynamic_repeat_ratios": [
+        0.8366895508437109,
+        0.8379395123566434,
+        0.8371809617785775,
+        0.8358901633633032
+      ],
+      "median_ratio": 0.8369352563111442,
+      "passes": true
+    },
+    "bottom_right": {
+      "int4_error": 0.1024723482233335,
+      "dynamic_repeat_ratios": [
+        0.5535052136927867,
+        0.5528232181005219,
+        0.5525138556197926,
+        0.5541902940379869
+      ],
+      "median_ratio": 0.5531642158966543,
+      "passes": true
+    }
+  },
+  "reference_controls": [
+    {
+      "reference_path_change_nm": 10,
+      "metrics": {
+        "full": {
+          "int4_error": 0.10323322801242114,
+          "dynamic_repeat_ratios": [
+            0.5447719391168173,
+            0.5440228555734965,
+            0.5445256403498921,
+            0.5452150730854378
+          ],
+          "median_ratio": 0.5446487897333547,
+          "passes": true
+        },
+        "matched_core": {
+          "int4_error": 0.10235836468308282,
+          "dynamic_repeat_ratios": [
+            0.8057232737925044,
+            0.8048520043106853,
+            0.805147480279253,
+            0.8048333877914059
+          ],
+          "median_ratio": 0.8049997422949691,
+          "passes": true
+        },
+        "top_right": {
+          "int4_error": 0.12924238039986644,
+          "dynamic_repeat_ratios": [
+            0.4607312456224819,
+            0.4600718181246385,
+            0.4607527852822552,
+            0.46018608169371994
+          ],
+          "median_ratio": 0.46045866365810095,
+          "passes": true
+        },
+        "bottom_left": {
+          "int4_error": 0.10450921105160377,
+          "dynamic_repeat_ratios": [
+            0.8254402532223739,
+            0.8266901677692391,
+            0.8259650162589377,
+            0.8246389227824262
+          ],
+          "median_ratio": 0.8257026347406557,
+          "passes": true
+        },
+        "bottom_right": {
+          "int4_error": 0.1024723482233335,
+          "dynamic_repeat_ratios": [
+            0.5523812905212199,
+            0.5521637401014011,
+            0.55252843782624,
+            0.5536856753253623
+          ],
+          "median_ratio": 0.5524548641737299,
+          "passes": true
+        }
+      }
+    },
+    {
+      "reference_path_change_nm": 100,
+      "metrics": {
+        "full": {
+          "int4_error": 0.10323322801242114,
+          "dynamic_repeat_ratios": [
+            1.9360790075664027,
+            1.9363925558845714,
+            1.93602725148713,
+            1.939325593167386
+          ],
+          "median_ratio": 1.936235781725487,
+          "passes": false
+        },
+        "matched_core": {
+          "int4_error": 0.10235836468308282,
+          "dynamic_repeat_ratios": [
+            2.718499724134103,
+            2.7195575467223536,
+            2.7170159088691137,
+            2.7161998166302674
+          ],
+          "median_ratio": 2.7177578165016083,
+          "passes": false
+        },
+        "top_right": {
+          "int4_error": 0.12924238039986644,
+          "dynamic_repeat_ratios": [
+            1.5771541706804872,
+            1.577728053770568,
+            1.5799157652252973,
+            1.5812676192489352
+          ],
+          "median_ratio": 1.5788219094979326,
+          "passes": false
+        },
+        "bottom_left": {
+          "int4_error": 0.10450921105160377,
+          "dynamic_repeat_ratios": [
+            2.6781148017476175,
+            2.6827759980612966,
+            2.6800877461715946,
+            2.6809947998454264
+          ],
+          "median_ratio": 2.6805412730085107,
+          "passes": false
+        },
+        "bottom_right": {
+          "int4_error": 0.1024723482233335,
+          "dynamic_repeat_ratios": [
+            1.8430624226234567,
+            1.8414048087727302,
+            1.8397874401404615,
+            1.8457044352477188
+          ],
+          "median_ratio": 1.8422336156980934,
+          "passes": false
+        }
+      }
+    }
+  ],
+  "hardware_measurements": 0,
+  "calibration_policy": "Factory training calibration at this static assembled state; frozen on validation",
+  "calibration_file": "runs/_shared_module/64b037caaa1a/factory_calibration.json",
+  "neighbor_mode_power_fraction": 0.0038255057297647,
+  "maximum_transfer_singular_value": 0.07375586032867432,
+  "shared_shift_phase_pixels": [
+    [
+      0.028109811405238133,
+      0.010496155225524495
+    ],
+    [
+      -0.023941055133953136,
+      -0.005395692652709401
+    ],
+    [
+      0.023584332088572482,
+      -0.007259880732817685
+    ],
+    [
+      -0.012691991652559416,
+      0.030575931785327963
+    ]
+  ],
+  "shared_rotation_rad": [
+    -0.00012293791339864008,
+    -0.00015444517543876724,
+    4.799102984728426e-05,
+    -0.00024617548017514266
+  ],
+  "physical_gaps_m": [
+    0.015400930668452235,
+    0.01540019013604135,
+    0.015400551403528612,
+    0.0154008077686231,
+    0.015401446492607673
+  ],
+  "wavelength_m": 9.399915597313362e-07,
+  "source_sha256": {
+    "scripts/study_shared_module.py": "2371165ea29a13755e787eb4c9135d0e75b5a7dc6ea2a930e78d1d11f2fed2d6",
+    "owc/shared_module.py": "2c25995f96825b54610ad4667df9670807fa6560dea0f6a985a4c02cb5a322c0",
+    "owc/module_assay.py": "b6b5707194aea5fa2d20288729dde3156ccbede94be57de685c0f2f60e190028",
+    "owc/candidate.py": "e70a4f4ac9afd7994f7fc82f34799b157b0a478dbd991db7cbca2cd9633094c8",
+    "owc/projection.py": "e9f37b524534b68bcf526b93984a9cd973b4f3f41956ee91af07398244870817",
+    "owc/system.py": "9b2d6a94a7f48aa6b2cfb150c418e957afb25931a417b2a053e0fb83e880a6d6",
+    "owc/config.py": "111bfe8530247acf2c3fea6482c928a9ffe5605ab6fdac081f3593348c1384b5",
+    "owc/noise.py": "cc138606e4e95b4579ad904f21f583e385d4bc571a44d4364746c66f8e3ad8b6",
+    "owc/encode.py": "fb4d3ff9a873e6e92f8951e49ab1cf435dfd535831fa35503e8ef03facf5bddf",
+    "owc/detect.py": "060330e3e737345221504cb6af0ead6ad1e36131dd0a63c5117ab091b6400747",
+    "owc/propagate.py": "2493d327e053924efba5ff6225bb75212102d4948424f18bff77413b39bf11c5",
+    "owc/utils.py": "f2399a2be901a98e123c074b9422ffb51f4071776fd76ff991e4da6e0391348a",
+    "owc/baselines.py": "fa31ce1a3c7225114ca2ae3f50199840e80d7ad9a7f4a660d11f6fe3c6f00569",
+    "owc/levers.py": "b58d05b4c8e0b2eda69cf1cb0a945935b10b9da681e5145ce4d99993d34655ae",
+    "configs/candidate_c1.json": "05b55b90ca552241336c95770e0ab0d7dbd4138afbabbcdb55226a154bcd8176",
+    "configs/module_m1.json": "df5474536996d5edc240d3e3a096d5adcbd91eb5363c5226af73a68fc8a1b2aa",
+    "runs/_projection_tiles/d10bf9d53dca/all_phases.npy": "f27ee1f9c727892d90abb457f23c16a05fb1d703dce57a57542685ee85351767",
+    "data/matrices/smollm2/L15_q_proj.pt": "8fd62cf985daf4837113f6f55099d60e9c9266618cedb9b931ea4cb08a06b9d5",
+    "data/acts/smollm2/L15_attn_in_train.pt": "0b800fc8c37628ed882eb0fe132192003b07ac00aa2c8ee1d3cf02da04900a27",
+    "data/acts/smollm2/L15_attn_in_eval.pt": "2bdc89a6f53abe633557f8f5fc452c20aa514974f2536213359c93cf25971701",
+    "runs/_shared_module/64b037caaa1a/C.npy": "d79ab09f65ae035265eba6c52443e13a2090fe0e449503084d80621eeebcc54e",
+    "runs/_shared_module/64b037caaa1a/factory_calibration.json": "4f91f2e6371f0f66e053dfbe370a0bb50f23f73b02064edce01bd80a46a80ff9"
+  }
+}

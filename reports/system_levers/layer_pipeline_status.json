@@ -1,0 +1,13 @@
+{
+  "experiment_key": "1b975b34d5f0",
+  "stage": "complete",
+  "completed": [
+    "audit_decoder_layer.py --oversample 4",
+    "audit_decoder_layer.py --oversample 8",
+    "study_decoder_receiver_variant.py",
+    "check_decoder_study.py"
+  ],
+  "source_sha256": "8ebaf6aa94465469aec582e61808fc0900f83a23999cfeef0c2250d75a254fea",
+  "elapsed_seconds": 7886.550291061401,
+  "completed_new_tiles": 783
+}

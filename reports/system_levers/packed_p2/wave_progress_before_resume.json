@@ -1,0 +1,282 @@
+{
+  "stage": "running",
+  "jobs": 108,
+  "completed": 67,
+  "completed_modules": [
+    {
+      "module": 0,
+      "grid": 4
+    },
+    {
+      "module": 1,
+      "grid": 4
+    },
+    {
+      "module": 2,
+      "grid": 4
+    },
+    {
+      "module": 3,
+      "grid": 4
+    },
+    {
+      "module": 4,
+      "grid": 4
+    },
+    {
+      "module": 5,
+      "grid": 4
+    },
+    {
+      "module": 6,
+      "grid": 4
+    },
+    {
+      "module": 7,
+      "grid": 4
+    },
+    {
+      "module": 8,
+      "grid": 4
+    },
+    {
+      "module": 9,
+      "grid": 4
+    },
+    {
+      "module": 10,
+      "grid": 4
+    },
+    {
+      "module": 11,
+      "grid": 4
+    },
+    {
+      "module": 12,
+      "grid": 4
+    },
+    {
+      "module": 13,
+      "grid": 4
+    },
+    {
+      "module": 14,
+      "grid": 4
+    },
+    {
+      "module": 15,
+      "grid": 4
+    },
+    {
+      "module": 16,
+      "grid": 4
+    },
+    {
+      "module": 17,
+      "grid": 4
+    },
+    {
+      "module": 18,
+      "grid": 4
+    },
+    {
+      "module": 19,
+      "grid": 4
+    },
+    {
+      "module": 20,
+      "grid": 4
+    },
+    {
+      "module": 21,
+      "grid": 4
+    },
+    {
+      "module": 22,
+      "grid": 4
+    },
+    {
+      "module": 23,
+      "grid": 4
+    },
+    {
+      "module": 24,
+      "grid": 4
+    },
+    {
+      "module": 25,
+      "grid": 4
+    },
+    {
+      "module": 26,
+      "grid": 4
+    },
+    {
+      "module": 27,
+      "grid": 4
+    },
+    {
+      "module": 28,
+      "grid": 4
+    },
+    {
+      "module": 29,
+      "grid": 4
+    },
+    {
+      "module": 30,
+      "grid": 4
+    },
+    {
+      "module": 31,
+      "grid": 4
+    },
+    {
+      "module": 32,
+      "grid": 4
+    },
+    {
+      "module": 33,
+      "grid": 4
+    },
+    {
+      "module": 34,
+      "grid": 4
+    },
+    {
+      "module": 35,
+      "grid": 4
+    },
+    {
+      "module": 36,
+      "grid": 4
+    },
+    {
+      "module": 37,
+      "grid": 4
+    },
+    {
+      "module": 38,
+      "grid": 4
+    },
+    {
+      "module": 39,
+      "grid": 4
+    },
+    {
+      "module": 40,
+      "grid": 4
+    },
+    {
+      "module": 41,
+      "grid": 4
+    },
+    {
+      "module": 42,
+      "grid": 4
+    },
+    {
+      "module": 43,
+      "grid": 4
+    },
+    {
+      "module": 44,
+      "grid": 4
+    },
+    {
+      "module": 45,
+      "grid": 4
+    },
+    {
+      "module": 46,
+      "grid": 4
+    },
+    {
+      "module": 47,
+      "grid": 4
+    },
+    {
+      "module": 48,
+      "grid": 4
+    },
+    {
+      "module": 49,
+      "grid": 4
+    },
+    {
+      "module": 50,
+      "grid": 4
+    },
+    {
+      "module": 51,
+      "grid": 4
+    },
+    {
+      "module": 52,
+      "grid": 4
+    },
+    {
+      "module": 53,
+      "grid": 4
+    },
+    {
+      "module": 0,
+      "grid": 8
+    },
+    {
+      "module": 1,
+      "grid": 8
+    },
+    {
+      "module": 2,
+      "grid": 8
+    },
+    {
+      "module": 3,
+      "grid": 8
+    },
+    {
+      "module": 4,
+      "grid": 8
+    },
+    {
+      "module": 5,
+      "grid": 8
+    },
+    {
+      "module": 6,
+      "grid": 8
+    },
+    {
+      "module": 7,
+      "grid": 8
+    },
+    {
+      "module": 8,
+      "grid": 8
+    },
+    {
+      "module": 9,
+      "grid": 8
+    },
+    {
+      "module": 10,
+      "grid": 8
+    },
+    {
+      "module": 11,
+      "grid": 8
+    },
+    {
+      "module": 12,
+      "grid": 8
+    }
+  ],
+  "chunk": 2,
+  "module": 13,
+  "oversample": 8,
+  "seconds": 4635.966237545013,
+  "updated_utc": "2026-11-16T06:11:27.663917+00:00",
+  "source": 14,
+  "module_seconds": 575.2256727218628
+}

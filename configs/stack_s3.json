@@ -1,0 +1,15 @@
+{
+  "id": "S3",
+  "model": "smollm2",
+  "decoder_layers": [14, 15, 16],
+  "physical_bank_order": [15, 14, 16],
+  "new_layers": [14, 16],
+  "scope": "Three genuine weight-specific optical decoder layers; every other layer and attention/nonlinearities remain digital",
+  "compiler": {"steps_os2": 1500, "steps_os4": 300, "batch_os2": 16, "batch_os4": 8, "group": 8, "training_rows": [0, 2048], "unused_tuning_rows": [2048, 2304], "calibration_rows": [2304, 4352], "seed": 171000},
+  "capture": {"train_rows": 4352, "eval_rows": 2048, "sequence_length": 512, "seed": 0, "window_batch": 2},
+  "construction": {"source": "C1 nominal", "global_process_seed": 116000, "global_tile_seed": "116000 + unique global tile id", "global_pose_seed": "620000 + unique global module id, except P2 module0 seed116000", "grids": [4, 8], "module_side": 4, "gap_phase_pixels": 64, "plates_per_module": 4},
+  "runtime": {"source": "Frozen P2 modest timed runtime", "physical_input_modes": 64, "physical_receiver_modes": 64, "global_shared_banks": true, "input_bits": 8, "adc_bits": 10, "pooled_photons": 1000, "factory": "One carrier and common ADC range calibrated over all2592 routes on training inputs only; per-route digital gains. No adaptation after layer swaps.", "input_and_output_router": "162-module hierarchical selectors, including coherent leakage into preceding physical module even when it belongs to another decoder layer", "projection_reset_tau": 32},
+  "assessment": {"matrix_rows": [1024, 2048], "matrix_repeats": 4, "model_subsets": [[14], [15], [16], [14, 15], [14, 16], [15, 16], [14, 15, 16]], "model_sequence_length": 1024, "model_batch": 2, "model_repeats": 3, "model_predicted_tokens": 303831, "model_windows": 297, "primary_gate": "All21 full projection medians R<=1 AND each of seven layer subsets matches its own INT4 subset in all three PPL repetitions", "common_phase_offsets_rad": [-0.05, -0.025, -0.01, 0.01, 0.025, 0.05], "phase_scope": "Additional constant shared reference-phase offset across all selected layers and routes; sensitivity hypotheses, not measured drift statistics or acceptance retuning", "finer": "Reuse P2 grid12 fields for modules0 and25; additionally select the largest raw grid4-to8 transfer change in each new layer. Freeze factory8 and rerun primary matrix and seven model subsets at this selected mixed resolution."},
+  "diagnostic_banks": "Also assess one independent64-mode input/receiver bank per layer with its own training-only carrier/ADC calibration and54-module routers. Three banks cost three times the channels; this alternative never replaces the global one-bank primary gate.",
+  "boundaries": ["One assembly and one small pretrained model; no manufacturing yield claim", "Reused WikiText-2 test protocol is exploratory, not an independent new holdout", "Flat thin scalar masks and first-order source/router responses remain assumptions", "No qualified hardware clock, wall power, component price or purchases", "P2 artifacts and its source files remain immutable", "Continue sharing the GPU; do not pause or alter other applications"]
+}

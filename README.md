@@ -1,208 +1,176 @@
-# optical-weights
+# `optical-weights` (`owc`)
 
-Stage 1 of the hardwired optical-inference project: a PyTorch simulation that compiles **pretrained LLM
-weight matrices into stacks of passive etched phase plates**, driven by a coherent input array and read by
-homodyne detectors. It answers one question: *can such optics reproduce a pretrained weight matrix as
-accurately as INT4 quantisation, robustly under fabrication and detector noise?* It also produces the numbers
-the full-scale cost tally needs: pixels per weight, plates per matrix, phase levels, optical efficiency and fab
-tolerance.
+<p align="center">
+  <strong>Hardwired Optical Weight Compiler &amp; Wave-Optics Inference Simulator</strong><br/>
+  Compiling Pretrained Transformer Projections into Etched Fused-Silica Phase-Plate Stacks — Band-Limited Angular Spectrum · Rigorous 2-D RCWA Maxwell Checks · Construction-Tolerance QAT · Sunlight Étendue &amp; Homodyne Shot-Noise Radiometry · GDSII Lithography Export · Bare-Metal RDNA3 (<code>gfx1100</code>) HIP C++ Accelerators
+</p>
 
-* Plan: `../stage1-simulation-plan.md` (section numbers like §8.1 refer to it).
-* Binding conventions and module APIs: [`DESIGN.md`](DESIGN.md).
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.11%2B%20%7C%20PyTorch%202.x-3b82f6?style=flat-square" alt="Python / PyTorch"/>
+  <img src="https://img.shields.io/badge/Wave%20Optics-Angular%20Spectrum%20%2B%202D%20RCWA-10b981?style=flat-square" alt="Wave Optics"/>
+  <img src="https://img.shields.io/badge/HIP%20Kernels-RDNA3%20gfx1100%20%2B%20CUDA%2FCPU%20Fallback-f97316?style=flat-square" alt="GPU Acceleration"/>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MITNC--1.0-8b5cf6?style=flat-square" alt="MITNC-1.0 License"/></a>
+</p>
 
-## Gates to Stage 2
+![Light Through the Plates — Interactive Wave-Optics Bench](docs/hero_plates.png)
 
-| Gate | Criterion | Where it is measured |
-|---|---|---|
-| G1 | SmolLM2-135M `q_proj` (576x576): compiled error <= INT4-RTN (g128) error | any run on that matrix with quantised phases (`configs/capacity_smollm_q.yaml`) |
-| G2 | same under Monte Carlo fab + detector noise: median <= 1.5x INT4 | `configs/noise_g2.yaml` (the `G2-corner` run) |
-| G3 | one full layer optical: perplexity increase <= INT4-RTN increase | `models.swap`, results in `reports/g3_*.json` |
-| G4 | bench emulation (SLM + DMD + camera) within 2x of glass | `configs/bench_mode.yaml` |
+---
 
-The runner flags every run (`metrics.json -> gates`), and the morning report turns the flags into a
-pass / fail / not-run table with evidence.
+## 1. What Question Does This Repository Answer?
 
-## Layout
+Can a stack of **passive etched dielectric phase plates** ($\lambda = 940\text{ nm}$), illuminated by a coherent signed input field and read out by homodyne reference-beam detectors, execute **pretrained** LLM linear projections ($y = W x$) at **`<= INT4` quantization error** — and **stay there** under realistic nanofabrication etch errors, sub-pixel plate misalignment, edge rounding, inter-tile wave crosstalk, and photon shot / ADC noise?
 
-```
-owc/                  optical weight compiler
-  config.py           RunConfig dataclasses (matrix, optics, compile, noise, bench), overrides, config hash
-  metrics.py utils.py shared errors / equivalent bits / Monte Carlo summaries; device, seeding, provenance
-  propagate.py encode.py detect.py system.py      band-limited angular spectrum, encoder, homodyne detector,
-                                                  plate stack and effective matrix (architecture A)
-  compile.py tiling.py archs/                     QAT phase training, tiling, architectures B/C/D
-  baselines.py matrices.py noise.py bench.py      INT-k RTN/GPTQ, matrix loading, §7 noise models, bench mode
-  rigorous/           RCWA spot checks of the scalar model (§8.3)
-  transfer.py         rebuild a compiled device from its state on any field grid; transfer check
-  g3.py               G3: a decoder layer's linears as optics (from run dirs), perplexity vs INT4-RTN
-  runner.py           YAML sweep -> one directory per run (resume, caches, plots, gates)
-  queue.py            overnight queue of sweeps (configs/queue/)
-  report.py           morning summary (reports/<date>_summary.md)
-  export_gds.py       phase maps -> binary-weighted multi-level GDSII masks + 16-bit PNGs
-models/               HF matrix/activation extraction, layer swap + perplexity (G3)
-configs/*.yaml        one file = one sweep (see below); configs/queue/ = pending sweeps
-runs/<sweep>/<hash>/  one directory per run (gitignored)
-reports/              summaries, benchmark notes, G3 results
-data/                 caches: baselines, activations, tokens (gitignored)
-scripts/wsl, wsl.ps1  run a command in WSL with the venv; overnight.sh / overnight.ps1 nightly driver
-tests/                pytest suite
-```
+Every study in `optical-weights` (`owc`) is designed to measure the physical limits honestly rather than hide them:
+- **Exact scalar diffraction + rigorous vector Maxwell cross-checks:** Band-limited angular-spectrum propagation ([Matsushima & Shimobaba 2009](owc/propagate.py)) with fine-grid transfer verification (`oversample` $4 \to 8 \to 16$), cross-checked against 2-D vector **Rigorous Coupled-Wave Analysis (RCWA)** in [`owc/rigorous/`](owc/rigorous/).
+- **Passivity & photon budget tracked explicitly:** A passive plate stack has singular values $\sigma_{\max}(T) \le 1$, forcing singular-value spread in $W$ into rejected modes (low optical efficiency $\eta$). Every run logs $\eta$, $\eta_{\text{signal}}$, and $\eta_{\text{plane}}$, setting the real laser / photon energy floor.
+- **Full SHA-256 provenance & zero unmeasured hardware claims:** All results in this repository are software wave-optics simulations (`hardware_measurements = 0` is recorded explicitly in every study manifest alongside input/script SHA-256 digests). Hardware switching speed, modulator wall-plug efficiency, and thick-wafer packaging remain Stage 2/3 bench measurements.
 
-## Running things
+* **Stage 1 Engineering Plan:** [`stage1-simulation-plan.md`](stage1-simulation-plan.md)
+* **Binding Physical Conventions & Module Contract:** [`DESIGN.md`](DESIGN.md)
 
-All Python runs inside WSL (Ubuntu-24.04, venv `/root/venvs/owc`, torch 2.9.1 + ROCm 6.4; the RX 7900 XTX is
-`cuda`). Windows Python has no ROCm torch. From Git Bash at the repo root:
+---
+
+## 2. Quickstart (30 Seconds on CPU — No Model Download Required)
+
+### A. Run Frozen `Candidate C1` (`64×64` Compiled Etched-Glass Block)
+[`artifacts/candidate-c1/`](artifacts/candidate-c1/) ships a self-contained, frozen 4-plate $64 \times 64$ fused-silica tile (`L = 16` quantized phase levels, `pitch = 16λ = 15.04 µm`, factory-calibrated single-scalar gain, 8-bit encoder/ADC + 1,000-photon homodyne shot/jitter readout) compiled from `SmolLM2-135M` Layer 15 `q_proj`:
 
 ```bash
-scripts/wsl python -m pytest -q                       # all tests (append: 2>&1 | tr -d '\r')
-scripts/wsl python -m pytest -q -m "not slow"         # skip the long ones
-scripts/wsl python -m pytest -q tests/test_runner.py tests/test_gds.py
+python artifacts/candidate-c1/run.py
 ```
 
-From PowerShell: `.\scripts\wsl.ps1 python -m pytest -q`. The GPU may be shared: keep ad-hoc jobs small.
-
-### Sweeps
-
+Or run your own `(..., 64)` vectors through the noisy assembled optical transfer:
 ```bash
-scripts/wsl python -m owc.runner configs/smoke.yaml             # end-to-end check, < 5 min
-scripts/wsl python -m owc.runner configs/capacity_synth.yaml --dry-run   # list runs, status, time estimate
-scripts/wsl python -m owc.runner configs/a.yaml configs/b.yaml --max-runs 3
-scripts/wsl python -m owc.runner configs/precision.yaml --only 6ca293 --force   # recompute one config
+python artifacts/candidate-c1/run.py --input artifacts/candidate-c1/example_input.npy --output /tmp/preds.npy --seed 42
 ```
 
-A sweep file is a base `RunConfig` plus overrides:
+### B. Interactive Wave-Optics Visualizers (Zero Build Step)
+Open either standalone HTML bench directly in a browser:
+- **[`viz/light-through-the-plates.html`](viz/light-through-the-plates.html)** — Live in-browser 2-D FFT angular-spectrum simulator propagating $940\text{ nm}$ light through 3 compiled `SmolLM2` etched phase plates onto 16 homodyne detectors, with real-time sliders for etch-depth noise, lateral misalignment, wavelength drift, and photon shot noise.
+- **[`viz/optical-box-budget.html`](viz/optical-box-budget.html)** — Physical module geometry, gap scaling, and photon/power budget explorer.
 
-```yaml
-name: capacity_synth            # -> runs/capacity_synth/<config hash>/
-order: listed                   # or "cost": cheapest estimated runs first
-base:  {matrix: {source: synthetic, m: 256, n: 256}, optics: {levels: 16}, compile: {steps: 1000}}
-sweep: {matrix.kind: [gaussian, orthogonal]}          # cartesian product
-zip:   {optics.P: [192, 768], compile.batch: [32, 16]} # zipped (equal lengths), crossed with sweep
-runs:  [{optics.K: 2}, {name: wide, optics.K: 8}]      # explicit list, crossed with sweep x zip
-```
-
-Runs = `sweep x zip x runs`. Overrides may be dotted keys or nested dicts (nested dicts merge into the base
-section). YAML `940e-9` is read as a float; values are type-checked against the dataclasses, so typos fail at
-expansion (`--dry-run`), not mid-run. The run directory name is `owc.config.config_hash` of the resolved config
-(name/notes excluded); identical configs in two sweeps are computed once and copied.
-
-Each run directory (DESIGN §5): `config.yaml`, `provenance.json` (source hash, git commit, torch, device),
-`metrics.json` (errors in both metrics, equivalent bits, eta/eta_signal/eta_plane, free phases per weight,
-baselines, transfer check, Monte Carlo and bench summaries, gate flags), `history.parquet`, `mc.parquet`,
-`phases.npy` (continuous), `levels.npy` (quantised), `C_opt.npy` (complex effective matrix for `owc.g3`;
-`C_tiles.npz` with per-tile matrices and gains for tiled runs), `system.pt` (the compiled system's state, from
-which `owc.transfer.load_run` rebuilds the device), `scale.json`, `layout.json`, `plots/*.png`, `plates/*.png`
-(16-bit phase maps), `gds/` (if `export_gds`), `log.txt`, and `DONE`. Lifecycle:
-
-* `DONE` runs are skipped; `--force` recomputes.
-* `ckpt.pt` (written by the compiler) is resumed; `compiled.pt` (written by the runner after compiling) lets a
-  run that failed or was killed later (Monte Carlo, bench, GDS) skip the compile.
-* `ERROR` holds the traceback; the run is retried on the next invocation (`ERROR.prev` keeps the old one).
-* `LOCK` stops two processes from running the same config; a lock of a dead process is taken over.
-* Runs differing only in evaluation settings (noise without `compile.noise_train`, `mc_draws`, `bench`,
-  `export_gds`) share one compile through `runs/_cache/compiled/`; compiles longer than 10 min are kept there
-  for later sweeps (`--keep-compile-min`). Any source change invalidates the cache; deleting it is always safe.
-* Baseline tables (INT2-8 RTN, GPTQ) are cached per matrix in `data/baselines/`.
-
-### Field grid: refinement and transfer check
-
-At `optics.oversample: 2` a plate pixel is 2 x 2 field samples, so the grid's Nyquist frequency equals
-`1/pitch` and the light that sharp pixel edges diffract beyond it is aliased back into the band. Plates trained
-there lose about 2x in accuracy on a converged grid (a 32 x 32 Gaussian at P = 64, K = 4: 0.0365 at oversample 2,
-0.0748 at oversample 8), which is the size of the INT4 error itself. Two mechanisms keep the numbers honest:
-
-* `compile.refine_oversample: 4`, `compile.refine_steps: N` (and `refine_batch`): after the main compile, N
-  quantised steps on the oversample-4 grid (owc/compile.py "Grid refinement"; 10 % of the steps recovers the
-  converged accuracy, at ~3x less cost than training at oversample 4). The G1-relevant configs use it.
-* `check_oversample` (RunConfig; default auto = 4 when the final grid is coarser): the runner re-evaluates the
-  finished plates on a finer grid (`owc.transfer`), records `matrix_err_fine` / `act_err_fine`, and the G1
-  flag then requires both grids to meet INT4. `python -m owc.transfer RUN_DIR --oversample 4 8` repeats it.
-  Refined (oversample-4) plates are within ~5 % of a converged grid; confirm a marginal G1 pass with
-  `--oversample 8` (~2-3 min at P = 576).
-
-Architecture D is exempt: its lenses are DFTs of the grid (focal length `n dx^2 / lambda`), so another
-oversample is another device. Pipeline-check sweeps (a name containing `smoke`) never count as gate evidence.
-
-### Configs
-
-| File | What (plan §) | Runs | Estimate |
-|---|---|---|---|
-| `smoke.yaml` | archs A/B/C/D, tiling, 4-draw noise MC, GDS export on a 32x32 matrix | 5 | < 1 min |
-| `capacity_synth.yaml` | §8.1 week 2: 256x256 gaussian/orthogonal/lowrank/heavytail, K 1-8, fppw 0.25-16 | 100 | ~2.7 h |
-| `capacity_smollm_q.yaml` | §8.1 week 3 (G1): q_proj L15, activation vs matrix objective, K 2/4/8, P 192-768 | 30 | ~7.4 h |
-| `precision.yaml` | §8.2: phase levels 4-32; ADC bits x photons | 13 | ~1.4 h |
-| `pitch.yaml` | §8.3 scalar part: pitch 4, 2, 1, 1/2 lambda | 4 | ~1.3 h |
-| `geometry.yaml` | §8.4: gaps, hex lattices, pair sign encoding, fills (q_proj 256 block) | 16 | ~0.5 h |
-| `tiles.yaml` | §8.5: tiles 128-2048 at matched budget, Llama-3.2-1B q_proj + synthetic | 10 | ~4.9 h |
-| `noise_g2.yaml` | §7 / G2: one-at-a-time severity sweeps for every source + realistic corner, 32 draws | 58 | ~14 h |
-| `archs.yaml` | §4: A/B/C/D at matched pixel budgets | 10 | ~2 h |
-| `bench_mode.yaml` | G4: SLM 8 um + DMD + camera emulation | 5 | ~15 min |
-| `g3_layer.yaml` | G3: all 7 linears of SmolLM2 layer 15 at the G1 design point (gate/up/down tiled) | 7 | ~3.7 h |
-| `g3_smoke.yaml` | G3 plumbing check: the same 7 linears with tiny optics (not gate evidence) | 7 | ~1 min |
-
-Estimates come from a cost model built on measured step times (owc/runner.py `_PROP_MEASURED`: seconds per
-propagation of one field, n = 256-9216, RX 7900 XTX; a training step of arch A costs `2 (K+1) B` of them) plus
-the measured evaluation, Monte Carlo and bench costs; `--dry-run` prints them per run together with the
-estimated peak GPU memory (`estimate_memory_gb`, measured `(B (2 + K/4) + 6) n^2 8` bytes). The G1 design point
-(q_proj, A, K=4, P=576, L=16, activation objective, 2000 steps + 200 oversample-4 refinement steps) is shared by
-the capacity, archs, pitch, precision, noise and G3 sweeps, so it is compiled once. Gradient checkpointing is
-off everywhere: in owc each plate already keeps only its plate-sized crop, so it saves no memory and costs 39 %.
-
-### Reports
-
+### C. Run the Physics & Compiler Test Suite
 ```bash
-scripts/wsl python -m owc.report                 # -> reports/<YYYY-MM-DD>_summary.md, .csv, *.png
+pip install -e .
+pytest -q -m "not slow"
 ```
 
-### G3 (one layer optical)
+---
 
+## 3. Physical Model
+
+```text
+input encoder ──d0──► plate 1 ──d1──► plate 2 ── … ──► plate K ──dK──► detector plane
+(signed/pair field)   diag(e^{iφ₁})   diag(e^{iφ₂})    diag(e^{iφ_K})  (+ homodyne ref r_k)
+```
+
+For input vector $x \in \mathbb{R}^N$ encoded onto non-overlapping unit-energy macro-pixels $u_0 = E(x)$ (either coherent signed amplitude or glass-mode $\pi$-step dual-rail $z = [\text{ReLU}(x), \text{ReLU}(-x)]$), propagation through $K$ quantized phase plates ($L$ discrete etch levels $\Delta\phi = 2\pi / L$) obeys:
+
+$$u_k = \operatorname{diag}\!\left(e^{i \phi_{k,\text{fab}}}\right) \mathcal{H}(d_{k-1})\, u_{k-1}, \qquad u_{\text{out}} = \mathcal{H}(d_K)\, u_K$$
+
+$$\mathcal{H}(d)\, u = \mathcal{F}^{-1}\!\left\{\mathcal{F}\{u\} \cdot \exp\!\left(i 2\pi d \left[\sqrt{\lambda^{-2} - f_x^2 - f_y^2} - \lambda^{-1}\right]\right)\right\}, \qquad y_k = \operatorname{Re}\!\left(\sum_{p \in \Omega_k} u_{\text{out}}[p]\, r_k^*[p]\right)$$
+
+Because $\mathcal{H}$ and $\operatorname{diag}(e^{i\phi_k})$ are linear in the complex field, the stack implements an exact passive linear operator $y = s \, W_{\text{opt}} x$ ($\|C_{\text{opt}}\|_2 \le 1$, scalar detector gain $s$). Phase masks are compiled against real captured Transformer activations (`L = E_x \|s W_opt x - W x\|^2 / E_x \|W x\|^2`) using straight-through quantization annealing, fabrication-noise injection (`DeviceDraw`), and fine-grid oversample refinement.
+
+---
+
+## 4. Key Empirical Findings
+
+### 4.1 Monolithic Untiled Plates Pass Noise-Free (`G1`), Fail Under Joint Fab Tolerances (`G2`)
+On `SmolLM2-135M` Layer 15 (`576×576` & `1536×576` projections, $K = 4$ plates, $L = 16$ etch levels, $\le 4\text{–}5.3$ phase pixels per weight; [`reports/2026-11-06_summary.md`](reports/2026-11-06_summary.md)):
+- **Noise-free (`G1` / noise-free `G3` — PASS):** `q_proj` achieves relative activation error **`0.0490`** vs `INT4-RTN (g128)` **`0.0891`** (`0.551× INT4`, **4.83 equivalent bits**). Replacing **all 7 linear projections** of Layer 15 simultaneously with noise-free compiled optics shifts WikiText-2 perplexity by **`+0.0371`** (17.4632 → 17.5003) vs **`+0.1068`** for `INT4-RTN` ([`reports/g3_smollm2_L15.json`](reports/g3_smollm2_L15.json)).
+- **Joint realistic fabrication + receiver corner (`G2` — FAIL on untiled `576×576`):** Applying simultaneous etch error ($\sigma = 0.05\text{ rad}$), level offset ($0.05\text{ rad}$), lateral shift ($0.25\text{ px}$), rotation ($0.5\text{ mrad}$), gap tolerance ($0.5\%$), $10\%$ pixel edge rounding, 8-bit encoder/ADC, $10^3$ photons, and $0.02\text{ rad}$ reference jitter degrades untiled `576×576` median error to **`8.54× INT4`** ($\Delta\text{PPL} = +3.64$). Sensitivity sweeps isolate the three dominant killers on large monolithic plates: **pixel edge rounding**, **axial gap tolerance (`gap_rel`)**, and **sub-pixel lateral shift (`shift_px`)**.
+
+![Single-Source Fabrication & Readout Noise Tolerance Curves](reports/2026-11-06_noise.png)
+
+### 4.2 Rigorous Vector Maxwell (2-D RCWA) Pixel-Pitch Crossover (`§8.3`)
+Spot-checking scalar Thin-Element Approximation (`TEA`) plates against full vector **2-D RCWA** ([`reports/rigorous_pitch.md`](reports/rigorous_pitch.md), [`rigorous_pitch_tio2.md`](reports/rigorous_pitch_tio2.md), [`rigorous_pitch_silicon.md`](reports/rigorous_pitch_silicon.md)):
+- Sub-wavelength and near-wavelength pitches (`0.5λ`, `1λ`, `2λ`, `4λ`) **fail `G1` across fused silica ($n = 1.4507$), $\text{TiO}_2$ ($n = 2.4$), and silicon ($n = 3.6$)** when compiled under scalar `TEA` due to inter-step waveguide coupling, reflection, and polarization cross-coupling inside the $2.08\lambda$ relief depth.
+- In fused silica, the scalar-to-rigorous `G1` crossover occurs at **`8λ` (`7.52 µm` at `940 nm`, marginal)** and is cleanly satisfied at **`16λ` (`15.04 µm`)**, which sets the baseline feature pitch for all construction-aware tiled modules below.
+
+### 4.3 Construction-Aware Tiled Glass Progression (`C1 → L1 → M1 → R1 → P2`)
+Breaking projections into **$64 \times 64$ tiles** (`K = 4, P = 64, L = 16, pitch = 16λ = 15.04 µm`, compiled directly with Gauss-Legendre subpixel edge-rounding and construction-noise QAT + frozen 1-scalar-per-tile factory calibration) resolves the `G2`/`G3` failure completely ([`reports/system_levers/`](reports/system_levers/)):
+
+| Study | Scope | Weights / Tiles | Key Result vs `INT4-RTN (g128)` (`R = err / err_INT4`) | Verdict |
+| :--- | :--- | :--- | :--- | :--- |
+| **`C1`** ([`candidate_c1_audit.json`](reports/system_levers/candidate_c1_audit.json)) | Frozen `64×64` `q_proj` tile, 3 seeds × 32 physical assemblies, 4,096 fresh tokens | `4,096` (`1` tile) | `100%` of assemblies beat `INT4` (`median R = 0.881`, `p95 R = 0.906`); tile $\Delta\text{PPL} = -5.1\times 10^{-6}$ | **PASS** |
+| **Full Projection** ([`projection_full_audit.json`](reports/system_levers/projection_full_audit.json)) | Full `576×576` `q_proj`: Monolithic `576` vs Tiled `81 × (64×64)` + noisy I/O | `331,776` (`81` tiles) | Monolithic fails (`R = 1.029`); **Tiled `64` passes (`R = 0.582`, $\Delta\text{PPL} = +0.0017$ vs `INT4` $+0.0079$)**; pre-ADC analog sum cuts ADCs $9\times$ | **PASS (Tiled)** |
+| **`L1` Decoder Layer** ([`layer_audit_os8.json`](reports/system_levers/layer_audit_os8.json)) | All **7 projections** of Layer 15 (`q/k/v/o/gate/up/down`) at `oversample=8` + noisy 8-bit/10-bit I/O | `3,538,944` (`864` tiles) | All 7 projections pass (`R = 0.584–0.986`); full noisy layer **$\Delta\text{PPL} = +0.0495$ (8b ADC) / $+0.0363$ (10b ADC)** vs `INT4` **`+0.1068`** | **PASS** |
+| **`M1` Shared Sheet** ([`module_m1_summary.json`](reports/system_levers/module_m1_summary.json)) | $2\times 2$ and $4\times 4$ tiles etched on **shared rigid glass sheets** + joint-wave inter-tile crosstalk | `16` tiles / module | All 8 sampled rigid assemblies pass (`4×4` `full median R = 0.524`, `core p95 R = 0.897`); crosstalk $<0.51\%$ | **PASS** |
+| **`R1` Source Routing** ([`source_routing_r1_joint_summary.json`](reports/system_levers/source_routing_r1_joint_summary.json)) | Shared-source fan-out, quantized field/phase encoding, loss & drift across 208 assessments | `8` assemblies × `26` cases | Zero classification flips between `oversample=8` and `oversample=12` (`max ΔR = 0.031`) | **PASS** |
+| **`P2` Packed Layer** ([`packed_p2/summary.json`](reports/system_levers/packed_p2/summary.json)) | **Complete 864-tile Layer 15 packed onto 54 shared $4\times 4$ glass modules**, 1 source & 1 receiver bank | `3,538,944` (`54` modules) | **All 7 projections pass under joint wave crosstalk + timed receiver noise** (`worst R = 0.956` on `down_proj`; **$\Delta\text{PPL} = +0.067$ vs `INT4` $+0.1068$**) | **JOINT PASS** |
+| **`S3` & `B1` Budget** ([`machine_budget_b1.json`](reports/system_levers/machine_budget_b1.json)) | 3-layer stack (`2,592` tiles / `10.6M` weights, `162` shared $4\times 4$ modules) & 30-layer physical box geometry | `10,616,832` (`162` modules) | At `scale=1` (`15.04 µm` pitch), each $4\times 4$ module is **$6.74\text{ mm}$ wide** with **$77.0\text{ mm}$** 5-gap flight path (`1.78 µJ/layer` optical signal carrier floor) | **COMPLETE** |
+
+### 4.4 Sunlight Étendue & Single-Mode Homodyne Radiometry
+Can passive sunlight replace the coherent laser source? [`owc/solar_noise.py`](owc/solar_noise.py) and [`owc/source_covariance.py`](owc/source_covariance.py) evaluate analytical angular mutual coherence and ASTM G173-03 direct-normal solar radiometry ([`reports/source_acceptance/CONFIRMATION.md`](reports/source_acceptance/CONFIRMATION.md), [`reports/sunlight_noise/README.md`](reports/sunlight_noise/README.md)):
+- **Mean accuracy survives broad light, photon rate per reference mode does not:** Projecting the reference arm onto a single uniform spatial mode preserves ensemble-mean matrix accuracy across the full $4.65\text{ mrad}$ solar disk + $2\text{ nm}$ spectral band (`6.83%` error vs `9.01%` `INT4` target), **but** radiance conservation (étendue $A\Omega \ge \lambda^2$) caps the solar power coupled into that single spatial reference mode at **~$2.6\text{ nW}$** regardless of collector diameter.
+- With the passive uniform-beam input mask, matching `INT4-RTN` SNR requires **~92–113 s** of solar integration per $576\times 576$ MVM (or **~69 ms** under an idealized lossless single-mode beam shaper), versus **`152 µs` (`114 ns` lossless)** with a **`1 mW` narrowband laser**.
+
+<p align="center">
+  <img src="reports/sunlight_noise/photon_budget.png" width="49%" alt="Solar vs Laser Homodyne Photon Budget"/>
+  <img src="reports/source_acceptance/confirmed_acceptance.png" width="49%" alt="Spectral and Solar-Disk Angular Acceptance"/>
+</p>
+
+---
+
+## 5. Bare-Metal AMD RDNA3 (`gfx1100`) HIP C++ Accelerators
+
+All modules run out-of-the-box on **any PyTorch CPU, CUDA, or ROCm device**. On AMD Radeon RX 7900 XTX (`gfx1100`), two optional zero-dependency HIP C++ extensions eliminate memory-bandwidth and `complex128` eigensolver bottlenecks while remaining bitwise-faithful to the frozen reference physics:
+
+1. **Wave-Optics & Poisson-Folded Propagation Kernel ([`owc/csrc/fast_optics_gfx1100.cu`](owc/csrc/fast_optics_gfx1100.cu) / [`owc/fast_optics.py`](owc/fast_optics.py)):**
+   - `FastNarrowEdges`: Register-resident 1-D edge + 2-D corner Gauss-Legendre subpixel quadrature with a zero-atomic deterministic $3\times 3$ adjoint gather (eliminating 33.5M/step 6-D complex intermediate tensors during construction-aware QAT).
+   - `FastStreamedModule`: Exploits gap-0 translation invariance (`1` canonical FFT pair instead of `1,024`) and **Poisson-summation lattice-folded `IFFT2`** at gap $K$ (`112×112` instead of `7168×7168` on $4\times 4$ `SharedPlateModule` — a **`4,096×` smaller inverse FFT**) with zero synchronous PCIe host stalls.
+   - Build on ROCm (`gfx1100`): `bash owc/csrc/build_fast_optics_gfx1100.sh`
+2. **15-Prime Ozaki-II INT8-WMMA `FP64` & `complex128` RCWA Solver ([`owc/rigorous/csrc/ozaki2_gfx1100.cu`](owc/rigorous/csrc/ozaki2_gfx1100.cu) / [`owc/rigorous/ozaki_gfx1100.py`](owc/rigorous/ozaki_gfx1100.py)):**
+   - Consumer GPUs have nerfed native FP64 throughput, starving rigorous 2-D RCWA Fourier-mode `complex128` `ZGEMM` and matrix-inversion (`ZINV`) steps.
+   - Decomposes `FP64`/`complex128` matrices into **15 coprime modular INT8 slices**, executes Wave32 RDNA3 **INT8 WMMA** tensor instructions, and reconstructs exact double-precision products via 128-bit Chinese Remainder Theorem (`CRT`) arithmetic directly on the active PyTorch HIP stream.
+   - Build on ROCm (`gfx1100`): `bash owc/rigorous/csrc/build_ozaki2_gfx1100.sh`
+
+---
+
+## 6. Repository Layout & Sweep Workflows
+
+```text
+optical-weights/
+├── artifacts/candidate-c1/   # Self-contained 64x64 compiled 4-plate artifact + zero-download CPU runner
+├── configs/                  # Reproducible YAML sweeps (G1-G4) & JSON study specs (C1, L1, M1, R1, P2, S3)
+├── models/                   # HuggingFace matrix/activation extraction, OpticalLinear layer swap & WikiText-2 PPL
+├── owc/                      # Core Optical Weight Compiler package
+│   ├── propagate.py          # Band-limited angular spectrum, transfer cache & unitary adjoint
+│   ├── encode.py detect.py   # Coherent signed & pi-step dual-rail macro-pixel encoders; homodyne readout
+│   ├── system.py compile.py  # PlateStack, DeviceDraw fab/alignment model, STE QAT & oversample refinement
+│   ├── archs/                # A: Multi-plate diffractive, B: SVD split, C: Low-rank+digital, D: 4f Fourier
+│   ├── shared_module.py      # Shared 2x2 / 4x4 glass sheet packing, rigid transforms & joint-wave crosstalk
+│   ├── packed_layer.py       # Full 864-tile P2 packed decoder layer & 3-layer S3 stack orchestration
+│   ├── solar_noise.py        # ASTM G173-03 radiometry, étendue & mode-selective homodyne shot/thermal noise
+│   ├── export_gds.py         # log2(L) binary-weighted lithography etch masks (GDSII via gdstk + 16-bit PNG)
+│   ├── csrc/                 # Bare-metal gfx1100 HIP C++ subpixel edge & fast-optics kernel
+│   └── rigorous/             # 2-D RCWA + multislice Maxwell checks & 15-prime Ozaki-II INT8-WMMA FP64/ZINV
+├── reports/                  # Study summaries, RCWA pitch tables, sunlight noise proofs & G3 perplexity JSONs
+├── scripts/                  # Study drivers, audit/verification scripts & ROCm FFT benchmarks
+├── tests/                    # 90+ physics unit tests (unitarity, reciprocity, linearity, RCWA, GDS roundtrip)
+└── viz/                      # Standalone interactive HTML wave-propagation & geometry visualizers
+```
+
+### Running Parameter Sweeps & Lithography Mask Export
 ```bash
-scripts/wsl python -m owc.runner configs/g3_layer.yaml                  # compile the 7 linears of layer 15
-scripts/wsl python -m owc.g3 --layer 15 --sweep g3_layer                # noise-free -> reports/g3_smollm2_L15.json
-scripts/wsl python -m owc.g3 --layer 15 --sweep g3_layer --noise g2_corner --draws 4 --per-projection
+# Quick end-to-end smoke check (architectures A/B/C/D, tiling, Monte Carlo noise, GDSII export)
+python -m owc.runner configs/smoke.yaml
+
+# Dry-run cost & VRAM estimator for a full sweep
+python -m owc.runner configs/capacity_smollm_q.yaml --dry-run
+
+# Verify finished phase plates on finer oversample grids (4x and 8x)
+python -m owc.transfer runs/<sweep>/<run_hash> --oversample 4 8
+
+# Regenerate Markdown + CSV + PNG summary tables across completed runs
+python -m owc.report
 ```
 
-`owc.g3` picks the best finished run per projection (lowest converged-grid error), builds
-`models.swap.OpticalLinear` layers from the per-tile complex effective matrices, gains and encodings (arch C's
-digital residual stays digital), optionally adds noise (static device draws on the rebuilt systems, input DAC,
-homodyne shot/read noise and ADC per tile, per-tile gain recalibration on cached training activations), and
-measures WikiText-2 perplexity against the INT4-RTN delta of `reports/g3_baselines.json`. `--smoke` writes to
-`runs/_g3/` instead (never gate evidence).
+`owc.export_gds.export_plate_gds` exports each $L$-level quantized plate into $\log_2 L$ binary-weighted lithography etch masks (`1 nm` precision GDSII with corner alignment crosses and JSON depth/material sidecar) ready for fused-silica reactive-ion etching.
 
-The summary covers run status per sweep, the gate table, the best result per matrix, capacity curves
-(error vs free phases per weight `K P^2/(m n)` with INT4-RTN / INT3-RTN / GPTQ-INT4 reference lines) and the
-capacity knee, architectures, precision, pitch, geometry, tile size, noise tolerances, bench mode, efficiency,
-the §14 cost-tally feedback table (capacity knee, smallest valid pitch, phase levels needed, eta + photon
-threshold -> optical energy per MVM, plate count, fab tolerances passing G2), errors, and a rule-based
-**proposed next sweep** with a YAML snippet to review. Every chart has a table twin in the Markdown and the
-CSV.
+---
 
-### Overnight queue
+## License
 
-```bash
-scripts/wsl python -m owc.queue add configs/smoke.yaml configs/capacity_synth.yaml   # validate + enqueue
-scripts/wsl python -m owc.queue status
-scripts/wsl python -m owc.queue run --max-hours 8          # then writes the report
-scripts/overnight.sh 8                                    # same, logging to runs/overnight_<time>.log
-```
-
-Sweeps wait in `configs/queue/` and run in file-name order (`add` prefixes a timestamp; name a file
-`00_*.yaml` to jump the queue). Each sweep runs in its own runner process. A sweep whose runs are all DONE or
-ERROR moves to `configs/queue/done/`; unparseable files move to `configs/queue/failed/`. No new run starts after
-`--max-hours`; killing the queue is safe, and the next `run` resumes where it stopped.
-
-To run it every night, register a Windows Task Scheduler job that calls `scripts/overnight.ps1`. Its header
-holds the exact `Register-ScheduledTask` commands. Nothing is registered automatically. The job must run
-under your own account so it can see the WSL distribution.
-
-## GDS export (Stage 3 handoff)
-
-`owc.export_gds.export_plate_gds(levels, L, pitch, path, wavelength, n_material=1.4507)` writes one plate as
-`log2 L` binary-weighted etch masks (1 um units, 1 nm precision): GDS layer `j+1` holds the pixels etched by
-`2^j lambda / ((n-1) L)` in step `j`. The level map is encoded through the etch index `e = L-1-l`, so the
-remaining relief is `l lambda/((n-1)L)` and the transmitted phase is `2 pi l / L` plus one global constant under
-the `exp(-i w t)` convention of DESIGN §1. Etching depth proportional to `l` would make the conjugate plate.
-Pixel runs are merged into rectangles. The top cell carries corner alignment crosses on every layer and a
-label, and a JSON sidecar records depths, material, wavelength, pitch, polygon counts and the orientation
-convention. `read_plate_gds` reads a file back to the level map. `export_phase_png` writes 16-bit grayscale
-(`level * 65535 // (L-1)`).
+Released under the **[MIT + NO CLAUDE License (`MITNC-1.0`)](./LICENSE)** — Copyright (c) 2026 Clifford Swartz.

@@ -53,6 +53,8 @@ p { margin: 0; max-width: 72ch; }
 .tile .sub { font-size: 12px; color: var(--muted); }
 .ctx { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; }
 .ctx input { width: 100%; accent-color: var(--accent); }
+.ctx select { width: 100%; min-width: 0; padding: 5px 8px; border: 1px solid var(--rule); border-radius: 6px; background: var(--panel); color: var(--ink); font: inherit; }
+.cmp3 td:first-child { color: var(--muted); }
 .rail { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); max-height: calc(100vh - 24px); overflow-y: auto; }
 @media (max-width: 980px) { .rail { position: static; max-height: none; } }
 .group { display: grid; gap: 10px; padding-top: 6px; border-top: 1px solid var(--rule); }
@@ -75,22 +77,27 @@ tr.total td { font-weight: 600; border-bottom: 2px solid var(--ink); }
 .note { font-size: 12.5px; color: var(--muted); }
 .tag { font-family: var(--mono); font-size: 11px; padding: 1px 6px; border-radius: 4px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; }
 .tag.risk { border-color: var(--bad); color: var(--bad); }
-button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 </style>
 
 <div class="wrap">
 <header style="display:grid;gap:10px">
   <span class="eyebrow">Optical weight compiler · system budget · one user at a time</span>
   <h1>Optical box budget</h1>
-  <p class="lede">What a glass-weights box running MiMo-V2.6-Pro (1.02 trillion weights, 41 billion used per token) would cost to build and burn per token, across every context length from 1 thousand to 1 million tokens. The glass does the weight math almost for free; this page counts everything around it. Every number is an estimate from the sliders on the right, which hold rough published component figures, not quotes.</p>
+  <p class="lede">What a box with the model's weights frozen into optical plates would cost to build and burn per token, up to the 1 million tokens of context that agent work needs. The plates do the weight math. Chips handle attention over the stored context. Pick a target below; DeepSeek V4 is built to read far less memory per token, and that is what makes long context practical here. Every figure is an estimate.</p>
 </header>
 
 <div class="main">
 <div class="col">
   <section class="panel">
     <div class="ctx">
+      <label for="target" class="eyebrow" style="color:var(--ink)">Model</label>
+      <select id="target"><option value="v4pro" selected>DeepSeek V4-Pro</option><option value="v4flash">DeepSeek V4 Flash</option><option value="mimo">MiMo-V2.6-Pro</option></select>
+      <span class="mono" id="target-v"></span>
+    </div>
+    <div class="ctx">
       <label for="ctx" class="eyebrow" style="color:var(--ink)">Context</label>
-      <input id="ctx" type="range" min="0" max="10" step="1" value="5" aria-describedby="ctx-v">
+      <input id="ctx" type="range" min="0" max="10" step="1" value="10" aria-describedby="ctx-v">
       <span class="mono" id="ctx-v"></span>
     </div>
     <div class="tiles">
@@ -102,15 +109,21 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
   </section>
 
   <section class="panel">
+    <h2>The three targets side by side</h2>
+    <p class="note">Same assumptions as the sliders, one user at a time, nonstop use unless stated. Token value uses output tokens only, at the listed API rate, so cached input is left out. A real H200 server batches many users, so its total output is far above these one-user speeds.</p>
+    <div style="overflow-x:auto"><table class="cmp3" id="targets"></table></div>
+  </section>
+
+  <section class="panel">
     <h2>Energy per token across context length</h2>
-    <p class="note">Stacked: where each token's energy goes. Dashed lines: the same model on a Mac Studio (M3 Ultra, 512 GB) and on an 8 × H200 GPU server, both one user at a time. The vertical line is the context selected above.</p>
+    <p class="note">Stacked: where each token's energy goes. Dashed lines: the same model on a Mac Studio (M3 Ultra, 512 GB), where it fits, and on an 8 × H200 GPU server, both one user at a time. The vertical line is the context selected above.</p>
     <div class="legend" id="legend"></div>
     <div class="chart" id="ch-e"></div>
   </section>
 
   <section class="panel">
     <h2>Speed across context length</h2>
-    <p class="note">Tokens per second for one user while generating (reading the prompt is a separate, faster phase). Long contexts slow every machine down, because each new token has to look back over the whole stored context.</p>
+    <p class="note">Tokens per second for one user while generating (reading the prompt is a separate, faster phase). Long contexts slow every machine down, because each new token has to look back over the stored context. Compressed attention reduces that look-back but does not remove it.</p>
     <div class="chart" id="ch-s"></div>
   </section>
 
@@ -124,7 +137,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
   <section class="panel">
     <h2>Compared with what you can buy</h2>
     <div style="overflow-x:auto"><table id="cmp"></table></div>
-    <p class="note">The Mac and GPU rows are bandwidth-limited estimates for one user (the machine reads the weights it needs, plus the stored context, for every token), not measurements. The Mac needs the model squeezed to about 3.5 bits per weight to fit in 512 GB. Mac Studio price and bandwidth from Apple; the H200 server price is a rough estimate.</p>
+    <p class="note">The Mac and GPU rows are bandwidth-limited estimates for one user, not measurements: the machine reads the active weights plus the stored context for every token. MiMo on the Mac is squeezed to about 3.5 bits per weight to fit in 512 GB; V4-Pro does not fit. H200 specs are NVIDIA's. The server price is a 2026 street estimate.</p>
   </section>
 
   <section class="panel">
@@ -145,9 +158,18 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 const $ = (id) => document.getElementById(id);
 const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 
-/* ---------- the model: MiMo-V2.6-Pro config.json ---------- */
-const A = { L: 70, global: 10, swa: 60, window: 128, d: 6144, heads: 128, kvHeads: 8, qkDim: 192, vDim: 128,
-  experts: 384, topk: 8, expInter: 2048, denseLayers: 1, denseInter: 16384, vocab: 152576, tile: 576 };
+/* ---------- targets: each model's published config.json ---------- */
+const TARGETS = {
+  v4pro: { name: "DeepSeek V4-Pro", kind: "ds", L: 61, csa: 30, hca: 31, swa: 0, m: 4, mh: 128, window: 128, d: 7168, heads: 128, headDim: 512,
+    qLora: 1536, oLora: 1024, oGroups: 16, idxHeads: 64, idxDim: 128, attTopk: 1024, experts: 384, shared: 1, topk: 6, expInter: 3072,
+    denseLayers: 0, vocab: 129280, tile: 576, stagesPerLayer: 6, outPrice: 3.48 },
+  v4flash: { name: "DeepSeek V4 Flash", kind: "ds", L: 43, csa: 21, hca: 20, swa: 2, m: 4, mh: 128, window: 128, d: 4096, heads: 64, headDim: 512,
+    qLora: 1024, oLora: 1024, oGroups: 8, idxHeads: 64, idxDim: 128, attTopk: 512, experts: 256, shared: 1, topk: 6, expInter: 2048,
+    denseLayers: 0, vocab: 129280, tile: 576, stagesPerLayer: 6, outPrice: 0.28 },
+  mimo: { name: "MiMo-V2.6-Pro", kind: "mimo", L: 70, global: 10, swa: 60, window: 128, d: 6144, heads: 128, kvHeads: 8, qkDim: 192, vDim: 128,
+    experts: 384, topk: 8, expInter: 2048, denseLayers: 1, denseInter: 16384, vocab: 152576, tile: 576, stagesPerLayer: 4, outPrice: 0.87 },
+};
+let A = TARGETS.v4pro;
 const E_PH = 6.626e-34 * 2.998e8 / 940e-9;   // photon energy at 940 nm, J
 
 /* ---------- assumptions (slider definitions) ---------- */
@@ -156,22 +178,23 @@ const K = [
     ["eta", "Light reaching the detectors (η)", [1e-4, 3e-4, 1e-3, 3e-3, 1e-2, 3e-2, 1e-1], 0, (v) => v.toExponential(0), "Today's compiled plates: 1e-4. Not yet optimised."],
     ["nph", "Photons per detection", [100, 300, 1000, 3000, 10000], 2, (v) => v.toLocaleString()],
     ["wp", "Laser wall-plug efficiency", [0.05, 0.1, 0.2, 0.3, 0.4], 2, (v) => Math.round(v * 100) + " %"],
-    ["pitch", "Glass pixel pitch", [0.47, 0.94, 1.88, 3.76, 7.52], 2, (v) => v + " µm"],
+    ["pitch", "Plate pixel pitch", [0.47, 0.94, 1.88, 3.76, 7.52], 3, (v) => v + " µm", "3.76 µm (4λ) is the size G2 and G3 tested."],
     ["ppw", "Etched pixels per weight", [1, 2, 4, 8], 2, (v) => v],
   ]],
   ["Chips between the glass", [
     ["eadc", "Light → numbers (detector + amp + ADC)", [0.5, 1, 2, 4, 8], 2, (v) => v + " pJ", "8-bit ADC at 1.25 GS/s: 1.4 pJ (22 nm, published)."],
     ["edac", "Numbers → light (DAC + modulator)", [0.3, 0.5, 1, 2, 4], 2, (v) => v + " pJ"],
-    ["route", "Steer light to the 8 active experts", [0, 1], 1, (v) => (v ? "yes" : "no: converters on all 384"), "Without steering, every expert needs its own converters."],
+    ["route", "Steer light to the active experts", [0, 1], 1, (v) => (v ? "yes" : "no: converters on all 384"), "Without steering, every expert needs its own converters."],
     ["stage", "Time per glass stage", [2, 5, 10, 20, 50], 2, (v) => v + " ns"],
   ]],
   ["Attention memory and math", [
+    ["eng", "Attention engine", [0, 1], 0, (v) => (v ? "one H200 card" : "custom chip"), "Custom uses the sliders below and needs its own chip design. One H200 card costs about $32k, has 4.8 TB/s memory, is assumed to sustain 500 TMAC/s, and adds about 20 µs per layer for each round trip over its bus."],
     ["kvb", "Stored context precision", [0.5, 1, 2], 1, (v) => ({ 0.5: "4-bit", 1: "8-bit", 2: "16-bit" })[v]],
     ["pjb", "Main memory energy", [2, 3, 4, 6, 8], 2, (v) => v + " pJ/bit", "Published HBM estimates: roughly 3–7 pJ/bit."],
     ["bw", "Main memory bandwidth", [0.4, 0.8, 1.6, 3.2, 6.4, 12.8], 3, (v) => v + " TB/s", "One HBM3E stack ≈ 1.2 TB/s."],
     ["sram", "On-chip memory", [64, 128, 256, 512, 1024], 2, (v) => v + " MB"],
     ["pjmac", "Attention chip energy per multiply", [0.1, 0.2, 0.5, 1], 1, (v) => v + " pJ"],
-    ["tmac", "Attention chip speed", [10, 25, 50, 100, 250, 500], 2, (v) => v + " TMAC/s"],
+    ["tmac", "Attention chip speed", [10, 25, 50, 100, 250, 500], 4, (v) => v + " TMAC/s"],
   ]],
   ["Standing power", [
     ["lockw", "Power per phase lock", [0.01, 0.05, 0.1, 0.5], 1, (v) => v * 1000 + " mW"],
@@ -179,7 +202,7 @@ const K = [
     ["base", "Controller, cooling, misc.", [20, 50, 100, 200], 1, (v) => v + " W"],
   ]],
   ["Build costs", [
-    ["proc", "Plate process", [0, 1, 2], 1, (v) => ["etched glass, 4 masks", "DMD-printed polymer", "DMD print + 1 etch into glass"][v], "DMD printing writes millions of pixels per flash; etched glass is written pixel by pixel."],
+    ["proc", "Plate process", [0, 1, 2], 2, (v) => ["etched glass, 4 masks", "DMD-printed polymer", "DMD print + 1 etch into glass"][v], "DMD printing writes millions of pixels per flash; etched glass is written pixel by pixel."],
     ["pxcost", "Glass patterning, per million pixels per etch step", [0.02, 0.07, 0.2, 0.7], 1, (v) => "$" + v, "Maskless laser writing + etch on fused silica, rough."],
     ["chipmm", "Converter silicon per channel", [0.002, 0.005, 0.01, 0.02], 1, (v) => v + " mm²"],
     ["dpermm", "Packaged silicon cost", [0.1, 0.2, 0.5, 1], 1, (v) => "$" + v + "/mm²"],
@@ -206,9 +229,34 @@ K.forEach(([g, items]) => {
 const CTX = [1024, 2048, 4096, 8192, 16384, 32768, 65536, 131072, 262144, 524288, 1048576];
 const ctxLabel = (t) => (t >= 1048576 ? "1M" : t >= 1024 ? Math.round(t / 1024) + "k" : t);
 $("ctx").addEventListener("input", render);
+$("target").addEventListener("change", (e) => { A = TARGETS[e.target.value]; render(); });
 
 /* ---------- context-independent counts ---------- */
+function countsDS(routed) {
+  const d = A.d, h = A.heads * A.headDim, kv = A.headDim, idx = A.idxHeads * A.idxDim, ql = A.qLora, ol = A.oLora, g = A.oGroups, x = A.expInter;
+  const act = A.topk + A.shared, all = A.experts + A.shared, physX = routed ? act : all;
+  let dac = 0, adc = 0, macs = 0, tileDet = 0, physDac = 0, physAdc = 0;
+  const mat = (inn, out, n = 1) => { macs += n * inn * out; tileDet += n * out * Math.ceil(inn / A.tile); };
+  for (let l = 0; l < A.L; l++) {
+    const ix = l < A.csa ? idx : 0;                     // the indexer sits on CSA layers only
+    dac += d; adc += ql + kv; mat(d, ql + kv);          // query latent and key/value
+    dac += ql; adc += h + ix; mat(ql, h + ix);          // query heads and indexer heads
+    dac += h; adc += ol * g; mat(h / g, ol, g);         // grouped output, first half
+    dac += ol * g; adc += d; mat(ol * g, d);            // grouped output, second half
+    dac += d; adc += act * 2 * x; mat(d, 2 * x, act);   // experts in
+    dac += act * x; adc += d; mat(x, d, act);           // experts out
+    physDac += 2 * d + ql + h + ol * g + physX * x;
+    physAdc += ql + kv + h + ix + ol * g + 2 * d + physX * 2 * x;
+  }
+  dac += d; adc += A.vocab; mat(d, A.vocab); physDac += d; physAdc += A.vocab;
+  const attnW = A.L * (d * (ql + kv) + ql * h + ol * h + ol * g * d) + A.csa * ql * idx + 2 * d * A.vocab;
+  const exp1 = 3 * d * x * A.L;                         // one expert slot across all layers
+  return { dac, adc, macs, tileDet, physDac, physAdc, routerMacs: A.L * d * A.experts,
+    weights: attnW + all * exp1, active: attnW + act * exp1,
+    activeBytes: attnW + act * exp1 * 0.5, macBytes: attnW + act * exp1 * 0.5, fileBytes: attnW + all * exp1 * 0.5 };   // experts ship as FP4
+}
 function counts(routed) {
+  if (A.kind === "ds") return countsDS(routed);
   const d = A.d, q = A.heads * A.qkDim, kv = A.kvHeads * (A.qkDim + A.vDim), o = A.heads * A.vDim;
   const act = routed ? A.topk : A.experts;
   let dac = 0, adc = 0, macs = 0, tileDet = 0, physDac = 0, physAdc = 0;
@@ -224,7 +272,29 @@ function counts(routed) {
   dac += d; adc += A.vocab; mat(d, A.vocab); physDac += d; physAdc += A.vocab;
   const routerMacs = (A.L - A.denseLayers) * d * A.experts;
   const weights = A.L * d * (q + kv) + A.L * o * d + A.denseLayers * 3 * d * A.denseInter + (A.L - A.denseLayers) * A.experts * 3 * d * A.expInter + d * A.vocab;
-  return { dac, adc, macs, tileDet, physDac, physAdc, routerMacs, weights };
+  return { dac, adc, macs, tileDet, physDac, physAdc, routerMacs, weights, active: 41e9, activeBytes: 41e9, macBytes: 41e9 * 0.45, fileBytes: 446e9 };
+}
+
+/* ---------- attention engine and attention work per token ---------- */
+function engine() {
+  return S.eng ? { name: "One H200 card", bw: 4.8, tmac: 500, pj: 1.2, fp4: 1, idle: 120, layerLat: 20e-6 }
+    : { name: "Custom attention chip", bw: S.bw, tmac: S.tmac, pj: S.pjmac, fp4: 0.25, idle: 0, layerLat: 0 };
+}
+function attention(T, c, eng) {
+  const w = Math.min(T, A.window);
+  if (A.kind === "mimo") {       // global layers see the whole context, sliding-window layers the last 128 tokens
+    const perPos = A.heads * (A.qkDim + A.vDim), kvPerPos = A.kvHeads * (A.qkDim + A.vDim) * S.kvb;
+    const read = A.global * kvPerPos * T + A.swa * kvPerPos * w;
+    return { macs: A.global * perPos * T + A.swa * perPos * w + c.routerMacs, read, store: read };
+  }
+  // V4: CSA merges every m tokens and attends to the top k; HCA merges every mh tokens and attends to all of them.
+  // Each entry is 448 FP8 bytes plus 64 BF16 dimensions. The FP4 indexer scores every CSA entry.
+  const ent = 576 * S.kvb, entMac = A.heads * (2 * A.headDim - 64), idxEnt = A.idxDim / 2;
+  const E = T / A.m, EH = T / A.mh, k = Math.min(A.attTopk, E);
+  const idxMacs = A.csa * E * A.idxHeads * A.idxDim;
+  const macs = entMac * (A.csa * (k + w) + A.hca * (EH + w) + A.swa * w) + idxMacs * eng.fp4 + c.routerMacs;
+  const read = A.csa * E * idxEnt + ent * (A.csa * (k + w) + A.hca * (EH + w) + A.swa * w);
+  return { macs, read, store: A.csa * E * (ent + idxEnt) + A.hca * EH * ent + A.L * w * ent };
 }
 
 /* ---------- per-token model at context T ---------- */
@@ -233,37 +303,68 @@ function model(T) {
   // optics + converters (independent of context)
   const eConv = (c.dac * S.edac + c.adc * S.eadc) * 1e-12;
   const eLaser = c.tileDet * E_PH * (S.nph / S.eta + 100 * S.nph) / S.wp;     // signal + reference beam (100x signal photons)
-  // attention: global layers see the whole context, sliding-window layers the last 128 tokens
-  const w = Math.min(T, A.window), perPos = A.heads * (A.qkDim + A.vDim);
-  const attMacs = A.global * perPos * T + A.swa * perPos * w + c.routerMacs;
-  const kvPerPos = A.kvHeads * (A.qkDim + A.vDim) * S.kvb;                    // bytes per layer per position
-  const kvBytes = A.global * kvPerPos * T + A.swa * kvPerPos * w;              // read per token
-  const sramB = S.sram * 1e6, inSram = Math.min(kvBytes, sramB), inDram = kvBytes - inSram;
-  const eAttMath = attMacs * S.pjmac * 1e-12;
+  const eng = engine(), at = attention(T, c, eng);
+  const sramB = S.sram * 1e6, inSram = Math.min(at.read, sramB), inDram = at.read - inSram;
+  const eAttMath = at.macs * eng.pj * 1e-12;
   const eMem = inDram * 8 * S.pjb * 1e-12 + inSram * 0.5e-12;
-  // time per token: glass stages + digital glue, then attention (memory or math, whichever is slower)
-  const stages = A.L * 4 + 1;
-  const tGlass = stages * S.stage * 1e-9 + A.L * 60e-9;
-  const tAtt = Math.max(inDram / (S.bw * 1e12) + inSram / 20e12, attMacs / (S.tmac * 1e12));
+  // time per token: plate stages + digital glue, then attention (memory or math, whichever is slower)
+  const stages = A.L * A.stagesPerLayer + 1;
+  const tGlass = stages * S.stage * 1e-9 + A.L * (60e-9 + eng.layerLat);
+  const tMem = inDram / (eng.bw * 1e12) + inSram / 20e12, tMath = at.macs / (eng.tmac * 1e12);
+  const tAtt = Math.max(tMem, tMath);
   const t = tGlass + tAtt, tps = 1 / t;
   const tiles = Math.ceil(c.weights / (A.tile * A.tile));
-  const pStatic = Math.ceil(tiles / S.tpl) * S.lockw + S.base;
+  const pStatic = Math.ceil(tiles / S.tpl) * S.lockw + S.base + eng.idle;
   const eStatic = pStatic * t;
   const eTot = eConv + eLaser + eAttMath + eMem + eStatic;
-  return { T, c, cp, eConv, eLaser, eAttMath, eMem, eStatic, eTot, tps, pStatic, power: eTot * tps, tiles, kvStore: A.global * kvPerPos * T + A.swa * kvPerPos * w };
+  return { T, c, cp, eng, eConv, eLaser, eAttMath, eMem, eStatic, eTot, tps, pStatic, power: eTot * tps, tiles, kvStore: at.store, kvRead: at.read, attMacs: at.macs, limit: A.L * eng.layerLat > tAtt ? "bus to the card" : tMem > tMath ? "memory" : "attention math" };
 }
 
 /* ---------- reference machines (bandwidth-limited, one user) ---------- */
+function refRead(T) { const c = counts(true); return { c, kv: attention(T, c, { fp4: 1 }).read }; }
 function mac(T) {
-  const kv = A.global * A.kvHeads * (A.qkDim + A.vDim) * 1 * T;
-  const bytes = 41e9 * 0.45 + kv, t = bytes / (0.6 * 819e9);
+  const { c, kv } = refRead(T);
+  if (c.fileBytes > 512e9) return { tps: NaN, e: NaN };   // does not fit
+  const t = (c.macBytes + kv) / (0.6 * 819e9);
   return { tps: 1 / t, e: 200 * t };
 }
 function gpu(T) {
-  const kv = A.global * A.kvHeads * (A.qkDim + A.vDim) * 1 * T;
-  const bytes = 41e9 + kv, t = bytes / (0.15 * 8 * 4.8e12);
+  const { c, kv } = refRead(T);
+  const t = (c.activeBytes + kv) / (0.15 * 8 * 4.8e12);
   return { tps: 1 / t, e: 10000 * t };
 }
+
+/* ---------- build cost of one box ---------- */
+function buildCost(m, T) {
+  const c = m.c, cp = m.cp;
+  const etchSteps = 4;                                  // 16 levels = 4 binary etch steps
+  const pixels = c.weights * S.ppw;
+  const glassArea = pixels * (S.pitch * 1e-6) ** 2;   // m^2 summed over all plates
+  const wafers = Math.ceil(glassArea / 4 / 0.0707);    // 4 plates per stack share one footprint
+  const printH = pixels / 2e7 / 3600;                 // DMD printer: ~20 M pixels/s including stage moves
+  const area = `${glassArea.toFixed(glassArea < 10 ? 1 : 0)} m² of plates (${fmtN(pixels)} pixels)`;
+  const plateRow = [
+    ["Etched glass plates", `${area}, 4 etch steps, about ${wafers.toLocaleString()} 300 mm wafer stacks`, pixels / 1e6 * etchSteps * S.pxcost + wafers * 4 * 150],
+    ["DMD-printed polymer plates", `${area}, ${printH.toFixed(0)} h of printing, polymer on display glass`, printH * 50 + glassArea * 150 + glassArea * 100],
+    ["DMD-printed, etched into glass", `${area}, ${printH.toFixed(0)} h of printing + 1 etch per plate on fused silica`, printH * 50 + wafers * 4 * (150 + 200)],
+  ][S.proc];
+  const stacks = Math.max(Math.ceil(m.eng.bw / 1.2), Math.ceil(m.kvStore / 1e9 / 36));
+  const attRow = S.eng ? ["Attention engine", `one H200 card (141 GB, 4.8 TB/s), ${(m.kvStore / 1e9).toFixed(1)} GB stored context at ${ctxLabel(T)}`, 32000, ""]
+    : ["Attention chip + memory", `${S.tmac} mm² at about 1 TMAC/s per mm², ${stacks} HBM3E stacks at $500, ${(m.kvStore / 1e9).toFixed(1)} GB stored context at ${ctxLabel(T)}`, S.tmac * 1 + stacks * 500 + 3000, ""];
+  const rows = [
+    [plateRow[0], plateRow[1], plateRow[2], ""],
+    ["Align and bond the stacks", `${wafers.toLocaleString()} stacks of 4 plates${S.proc ? ", alignment marks printed with the plates" : ""}. No active 100 nm alignment included`, wafers * (S.proc ? S.stackc / 3 : S.stackc), ""],
+    ["Converter chips", `${fmtN(cp.physDac + cp.physAdc)} channels ${S.route ? "(shared via light steering)" : "(one set per expert)"}`, (cp.physDac + cp.physAdc) * S.chipmm * S.dpermm, ""],
+    ["Fast light modulators", `${fmtN(S.route ? c.dac : cp.physDac)} channels`, (S.route ? c.dac : cp.physDac) * S.modc, "risk"],
+    ["Detector arrays", `${fmtN(cp.physAdc)} pixels, image-sensor class`, cp.physAdc * 0.0005, ""],
+    ["Light steering to experts", S.route ? `${A.L - A.denseLayers} switch fabrics, one per expert layer` : "not used", S.route ? (A.L - A.denseLayers) * 1000 : 0, S.route ? "risk" : ""],
+    ["Lasers and reference beams", "under a watt of light at full speed", 5000, ""],
+    attRow,
+    ["Enclosure, control, power", "", 15000, ""],
+  ];
+  return { rows, pixels, total: rows.reduce((a, r) => a + r[2], 0) };
+}
+function withTarget(key, fn) { const save = A; A = TARGETS[key]; try { return fn(); } finally { A = save; } }
 
 /* ---------- formatting ---------- */
 function fmtE(j) { return j >= 1 ? j.toFixed(2) + " J" : j >= 1e-3 ? (j * 1e3).toFixed(j >= 1e-2 ? 1 : 2) + " mJ" : (j * 1e6).toFixed(1) + " µJ"; }
@@ -294,11 +395,12 @@ function render() {
 
   // tiles
   $("t-e").textContent = fmtE(m.eTot);
-  $("t-e2").textContent = `Mac ≈ ${fmtE(mc[sel].e)}, GPUs ≈ ${fmtE(gp[sel].e)}`;
+  $("t-e2").textContent = (Number.isFinite(mc[sel].e) ? `Mac ≈ ${fmtE(mc[sel].e)}, ` : "") + `GPUs ≈ ${fmtE(gp[sel].e)}`;
   $("t-s").textContent = Math.round(m.tps).toLocaleString() + " tok/s";
-  $("t-s2").textContent = `Mac ≈ ${Math.round(mc[sel].tps)}, GPUs ≈ ${Math.round(gp[sel].tps)}`;
+  $("t-s2").textContent = (Number.isFinite(mc[sel].tps) ? `Mac ≈ ${Math.round(mc[sel].tps)}, ` : "") + `GPUs ≈ ${Math.round(gp[sel].tps)}`;
   $("t-p").textContent = fmtW(m.power);
   $("t-p2").textContent = `of which ${fmtW(m.pStatic)} standing`;
+  $("target-v").textContent = `${(m.c.weights / 1e12).toFixed(2)} T weights, ${(m.c.active / 1e9).toFixed(0)} B active`;
 
   // energy chart
   const W = 760, H = 300, l = 72, r = 16, t = 12, b = 40;
@@ -312,7 +414,7 @@ function render() {
     s += `<polygon points="${pts.join(" ")}" fill="${css(col)}" opacity="0.85"/>`;
     base = top;
   });
-  const dline = (arr, col) => `<polyline fill="none" stroke="${col}" stroke-width="2" stroke-dasharray="6 4" points="${arr.map((v, i) => `${ax.lx(i)},${ax.ly(v)}`).join(" ")}"/>`;
+  const dline = (arr, col) => !arr.every(Number.isFinite) ? "" : `<polyline fill="none" stroke="${col}" stroke-width="2" stroke-dasharray="6 4" points="${arr.map((v, i) => `${ax.lx(i)},${ax.ly(v)}`).join(" ")}"/>`;
   s += dline(mc.map((x) => x.e), css("--ref")) + dline(gp.map((x) => x.e), css("--bad"));
   s += `<line x1="${ax.lx(sel)}" x2="${ax.lx(sel)}" y1="${t}" y2="${H - b}" stroke="${css("--ink")}" stroke-width="1"/>`;
   $("ch-e").innerHTML = s + "</svg>";
@@ -320,56 +422,52 @@ function render() {
   // speed chart
   ax = axes(W, 260, l, r, t, b, 1, 1e5, (v) => v >= 1000 ? v / 1000 + "k" : v);
   s = `<svg viewBox="0 0 ${W} 260" width="100%" role="img" aria-label="Tokens per second against context length">` + ax.s;
-  const line = (arr, col, dash, lab) => { const p = arr.map((v, i) => `${ax.lx(i)},${ax.ly(v)}`); return `<polyline fill="none" stroke="${col}" stroke-width="${dash ? 2 : 3}" ${dash ? 'stroke-dasharray="6 4"' : ""} points="${p.join(" ")}"/><text x="${ax.lx(0) + 4}" y="${ax.ly(arr[0]) - 6}" style="fill:${col}">${lab}</text>`; };
+  const line = (arr, col, dash, lab) => { if (!arr.every(Number.isFinite)) return ""; const p = arr.map((v, i) => `${ax.lx(i)},${ax.ly(v)}`); return `<polyline fill="none" stroke="${col}" stroke-width="${dash ? 2 : 3}" ${dash ? 'stroke-dasharray="6 4"' : ""} points="${p.join(" ")}"/><text x="${ax.lx(0) + 4}" y="${ax.ly(arr[0]) - 6}" style="fill:${col}">${lab}</text>`; };
   s += line(ms.map((x) => x.tps), css("--accent"), false, "optical box") + line(mc.map((x) => x.tps), css("--ref"), true, "Mac Studio") + line(gp.map((x) => x.tps), css("--bad"), true, "8 × H200");
   s += `<line x1="${ax.lx(sel)}" x2="${ax.lx(sel)}" y1="${t}" y2="${260 - b}" stroke="${css("--ink")}"/>`;
   $("ch-s").innerHTML = s + "</svg>";
 
   // costs
   const c = m.c, cp = m.cp;
-  const etchSteps = 4;                                  // 16 levels = 4 binary etch steps
-  const pixels = c.weights * S.ppw;
-  const glassArea = pixels * (S.pitch * 1e-6) ** 2;   // m^2 summed over all plates
-  const wafers = Math.ceil(glassArea / 4 / 0.0707);    // 4 plates per stack share one footprint
-  const printH = pixels / 2e7 / 3600;                 // DMD printer: ~20 M pixels/s including stage moves
-  const area = `${glassArea.toFixed(glassArea < 10 ? 1 : 0)} m² of plates (${fmtN(pixels)} pixels)`;
-  const plateRow = [
-    ["Etched glass plates", `${area}, 4 etch steps, about ${wafers.toLocaleString()} 300 mm wafer stacks`, pixels / 1e6 * etchSteps * S.pxcost + wafers * 4 * 150],
-    ["DMD-printed polymer plates", `${area}, ${printH.toFixed(0)} h of printing, polymer on display glass`, printH * 50 + glassArea * 150 + glassArea * 100],
-    ["DMD-printed, etched into glass", `${area}, ${printH.toFixed(0)} h of printing + 1 etch per plate on fused silica`, printH * 50 + wafers * 4 * (150 + 200)],
-  ][S.proc];
-  const rows = [
-    [plateRow[0], plateRow[1], plateRow[2], ""],
-    ["Align and bond the stacks", `${wafers.toLocaleString()} stacks of 4 plates${S.proc ? ", alignment marks printed with the plates" : ""}`, wafers * (S.proc ? S.stackc / 3 : S.stackc), ""],
-    ["Converter chips", `${fmtN(cp.physDac + cp.physAdc)} channels ${S.route ? "(shared via light steering)" : "(one set per expert)"}`, (cp.physDac + cp.physAdc) * S.chipmm * S.dpermm, ""],
-    ["Fast light modulators", `${fmtN(S.route ? c.dac : cp.physDac)} channels`, (S.route ? c.dac : cp.physDac) * S.modc, "risk"],
-    ["Detector arrays", `${fmtN(cp.physAdc)} pixels, image-sensor class`, cp.physAdc * 0.0005, ""],
-    ["Light steering to experts", S.route ? `${A.L - A.denseLayers} switch fabrics, one per expert layer` : "not used", S.route ? (A.L - A.denseLayers) * 1000 : 0, S.route ? "risk" : ""],
-    ["Lasers and reference beams", "under a watt of light at full speed", 5000, ""],
-    ["Attention chip + memory", `${(m.kvStore / 1e9).toFixed(m.kvStore < 1e9 ? 2 : 1)} GB stored context at ${ctxLabel(T)}, ${S.bw} TB/s`, 3000 + Math.max(16, m.kvStore / 1e9 * 1.5) * 15 + S.bw * 1500, ""],
-    ["Enclosure, control, power", "", 15000, ""],
-  ];
-  const total = rows.reduce((a, r) => a + r[2], 0);
+  const { rows, total } = buildCost(m, T);
   $("t-c").textContent = fmtUSD(total);
   $("cost").innerHTML = `<tr><th>Part</th><th>What it is</th><th class="num">Estimate</th></tr>` +
     rows.map(([a, b2, v, tag]) => `<tr><td>${a}${tag ? ` <span class="tag risk">doesn't exist yet</span>` : ""}</td><td class="note">${b2}</td><td class="num">${fmtUSD(v)}</td></tr>`).join("") +
     `<tr class="total"><td>Per box</td><td></td><td class="num">${fmtUSD(total)}</td></tr>`;
   $("nre").innerHTML = `<tr><th>One-off development</th><th class="num">Rough range</th></tr>` +
-    [["DMD greyscale plate printer (lab-built; reused for every model)", "$60k–$150k"], ["Custom converter + modulator-driver chip (design, masks, bring-up)", "$10M–$40M"], ["GHz free-space modulator arrays (no product exists)", "$5M–$30M"], ["Fast light steering between experts", "$2M–$10M"], ["Glass process development, packaging, alignment tooling", "$2M–$10M"]]
+    [["DMD greyscale plate printer (lab-built; reused for every model)", "$60k–$150k"], ["Custom converter + modulator-driver chip (design, masks, bring-up)", "$10M–$40M"], ["Custom attention chip, 5–7 nm (none needed with an off-the-shelf H200)", "$20M–$120M"], ["GHz free-space modulator arrays (no product exists)", "$5M–$30M"], ["Fast light steering between experts", "$2M–$10M"], ["Glass process development, packaging, alignment tooling", "$2M–$10M"]]
       .map(([a, b2]) => `<tr><td>${a}</td><td class="num">${b2}</td></tr>`).join("");
 
   // comparison
   $("cmp").innerHTML = `<tr><th>At ${ctxLabel(T)} context, one user</th><th class="num">Hardware</th><th class="num">Speed</th><th class="num">Energy / token</th><th class="num">Power</th></tr>` +
-    [["Optical box (this page)", fmtUSD(total), m.tps, m.eTot, m.power], ["Mac Studio M3 Ultra 512 GB", "$9.5k", mc[sel].tps, mc[sel].e, 200], ["8 × H200 server", "~$300k", gp[sel].tps, gp[sel].e, 10000]]
-      .map(([a, cost, tps, e, p]) => `<tr><td>${a}</td><td class="num">${cost}</td><td class="num">${Math.round(tps).toLocaleString()} tok/s</td><td class="num">${fmtE(e)}</td><td class="num">${fmtW(p)}</td></tr>`).join("");
+    [["Optical box (this page)", fmtUSD(total), m.tps, m.eTot, m.power], ["Mac Studio M3 Ultra 512 GB", "$9.5k", mc[sel].tps, mc[sel].e, 200], ["8 × H200 server", "~$350k", gp[sel].tps, gp[sel].e, 10000]]
+      .map(([a, cost, tps, e, p]) => `<tr><td>${a}</td><td class="num">${cost}</td><td class="num">${Number.isFinite(tps) ? Math.round(tps).toLocaleString() + " tok/s" : "does not fit"}</td><td class="num">${Number.isFinite(e) ? fmtE(e) : "n/a"}</td><td class="num">${Number.isFinite(e) ? fmtW(p) : "n/a"}</td></tr>`).join("");
+
+  // three targets
+  const r3 = ["v4pro", "v4flash", "mimo"].map((k) => withTarget(k, () => {
+    const m256 = model(262144), m1 = model(1048576), g256 = gpu(262144), g1 = gpu(1048576), cost = buildCost(m1, 1048576).total;
+    const year = m1.tps * 31536000 / 1e6 * A.outPrice;
+    return { name: A.name, w: m1.c.weights, a: m1.c.active, price: A.outPrice, cost, m256, m1, g256, g1, year, read: m1.kvRead, limit: m1.limit };
+  }));
+  const yrs = (y) => (y >= 100 ? "100+ years" : y.toFixed(y < 10 ? 1 : 0) + " years");
+  const row3 = (lab, f) => `<tr><td>${lab}</td>${r3.map((r) => `<td class="num">${f(r)}</td>`).join("")}</tr>`;
+  $("targets").innerHTML = `<tr><th></th>${r3.map((r) => `<th class="num">${r.name}</th>`).join("")}</tr>` +
+    row3("Weights, total", (r) => (r.w / 1e12).toFixed(2) + " T") + row3("Weights used per token", (r) => (r.a / 1e9).toFixed(0) + " B") +
+    row3("API output price", (r) => "$" + r.price.toFixed(2) + "/M") + row3("Box hardware", (r) => fmtUSD(r.cost)) +
+    row3("Memory read per token at 1M", (r) => (r.read / 1e9).toFixed(r.read < 1e9 ? 2 : 1) + " GB") +
+    row3("Speed at 256k, box", (r) => Math.round(r.m256.tps).toLocaleString() + " tok/s") + row3("Speed at 256k, 8 × H200", (r) => Math.round(r.g256.tps) + " tok/s") +
+    row3("Speed at 1M, box", (r) => Math.round(r.m1.tps).toLocaleString() + " tok/s") + row3("Speed at 1M, 8 × H200", (r) => Math.round(r.g1.tps) + " tok/s") +
+    row3("What limits it at 1M", (r) => r.limit) +
+    row3("Energy per token at 1M, box", (r) => fmtE(r.m1.eTot)) + row3("Energy per token at 1M, 8 × H200", (r) => fmtE(r.g1.e)) +
+    row3("Tokens' worth per year at 1M, nonstop", (r) => fmtUSD(r.year)) + row3("Payback at 1M, nonstop", (r) => yrs(r.cost / r.year)) + row3("Payback at 1M, 25% use", (r) => yrs(r.cost / r.year * 4));
 
   // what it says
   const parts = PARTS.map(([k, n]) => [n, m[k]]).sort((a, b2) => b2[1] - a[1]);
   const lines = [
     `At ${ctxLabel(T)} context the biggest cost per token is <b>${parts[0][0].toLowerCase()}</b> (${fmtE(parts[0][1])} of ${fmtE(m.eTot)}), then ${parts[1][0].toLowerCase()} (${fmtE(parts[1][1])}).`,
-    `The weight math itself (${fmtN(c.macs)} multiply-adds through glass) costs ${fmtE(m.eConv + m.eLaser)} including the chips around it: ${((m.eConv + m.eLaser) / c.macs * 1e15).toFixed(1)} femtojoules per multiply-add.`,
+    `The weight math itself (${fmtN(c.macs)} multiply-adds through the plates) costs ${fmtE(m.eConv + m.eLaser)} including the chips around it: ${((m.eConv + m.eLaser) / c.macs * 1e15).toFixed(1)} femtojoules per multiply-add.`,
     `Per token the chips do ${fmtN(c.dac)} numbers-to-light and ${fmtN(c.adc)} light-to-numbers conversions. ${S.route ? "With light steering, about " + fmtN(cp.physDac + cp.physAdc) + " physical channels cover the whole model." : "Without light steering the box needs " + fmtN(cp.physDac + cp.physAdc) + " channels, mostly idle."}`,
-    `Stored context at ${ctxLabel(T)}: ${(m.kvStore / 1e9).toFixed(2)} GB, all read again for every new token. That read is the same wall GPUs hit; glass doesn't remove it.`,
+    `Stored context at ${ctxLabel(T)}: ${(m.kvStore / 1e9).toFixed(2)} GB, with ${(m.kvRead / 1e9).toFixed(2)} GB read for each new token. At this setting ${m.limit} sets the speed. Plates can't help with that part.`,
   ];
   $("says").innerHTML = lines.map((x) => `<p>${x}</p>`).join("");
 }

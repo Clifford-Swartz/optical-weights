@@ -1,0 +1,39 @@
+{
+  "module": 1,
+  "rows": [
+    {
+      "chunk": 1,
+      "seconds": 9.858582496643066,
+      "peak_gpu_gb": 5.331875324249268,
+      "relative_field_difference": 0.0
+    },
+    {
+      "chunk": 2,
+      "seconds": 9.274588584899902,
+      "peak_gpu_gb": 5.9083147048950195,
+      "relative_field_difference": 0.0
+    },
+    {
+      "chunk": 4,
+      "seconds": 9.278841018676758,
+      "peak_gpu_gb": 7.827595233917236,
+      "relative_field_difference": 0.0
+    }
+  ],
+  "source_sha256": {
+    "owc/noise.py": "cc138606e4e95b4579ad904f21f583e385d4bc571a44d4364746c66f8e3ad8b6",
+    "owc/config.py": "111bfe8530247acf2c3fea6482c928a9ffe5605ab6fdac081f3593348c1384b5",
+    "scripts/propagate_packed_layer.py": "1390d19850540c33f138f3b648b4a3f609459e63cee688b9936575a89413a4bd",
+    "reports/system_levers/layer_inventory.json": "a61710d89ca5aad77de4eec47cc0d8def68f958cbd4c3a376dfd50c9dff902fc",
+    "owc/encode.py": "fb4d3ff9a873e6e92f8951e49ab1cf435dfd535831fa35503e8ef03facf5bddf",
+    "configs/candidate_c1.json": "05b55b90ca552241336c95770e0ab0d7dbd4138afbabbcdb55226a154bcd8176",
+    "owc/shared_module.py": "2c25995f96825b54610ad4667df9670807fa6560dea0f6a985a4c02cb5a322c0",
+    "owc/propagate.py": "2493d327e053924efba5ff6225bb75212102d4948424f18bff77413b39bf11c5",
+    "owc/utils.py": "f2399a2be901a98e123c074b9422ffb51f4071776fd76ff991e4da6e0391348a",
+    "owc/system.py": "9b2d6a94a7f48aa6b2cfb150c418e957afb25931a417b2a053e0fb83e880a6d6",
+    "owc/packed_layer.py": "d70d2a18cec6fd57cf6ef181dfc8074f94f3207b7d4e1dfe9ac8927e8bc5bc49",
+    "runs/_projection_tiles/d10bf9d53dca/all_phases.npy": "f27ee1f9c727892d90abb457f23c16a05fb1d703dce57a57542685ee85351767",
+    "configs/packed_layer_p2.json": "ff170e5bf003f55ca409e8620fdf11d85222f1c53e878e8168d3d4ce77e40f51",
+    "owc/detect.py": "060330e3e737345221504cb6af0ead6ad1e36131dd0a63c5117ab091b6400747"
+  }
+}

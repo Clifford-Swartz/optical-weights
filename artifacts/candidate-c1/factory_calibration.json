@@ -1,0 +1,16 @@
+{
+  "gain": 60.526559156489164,
+  "adc_limit": 0.04265589167765058,
+  "photon_alpha": 5651.704686458255,
+  "mode_power": 3.130697295481769e-05,
+  "eta_mode": 0.0006589218775973536,
+  "vectors": 256,
+  "settings": {
+    "input_bits": 8,
+    "adc_bits": 8,
+    "adc_clip_rms": 8.0,
+    "photons": 1000.0,
+    "reference_jitter_rad": 0.02,
+    "read_noise": 0.25
+  }
+}

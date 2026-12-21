@@ -1,0 +1,11 @@
+{
+  "kind": "mono",
+  "oversample": 4,
+  "pad_factor": 4,
+  "device": 0,
+  "int4_ratio": 1.0268880219778138,
+  "passes": false,
+  "no_retraining": true,
+  "same_device_seeds": true,
+  "hardware_measurements": 0
+}

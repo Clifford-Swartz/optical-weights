@@ -1,0 +1,142 @@
+{
+  "evidence": "known_edge_process_only_training_control",
+  "experiment_key": "69e14fe8ede0",
+  "specification": {
+    "comparison_key": "bf4cdf303b96",
+    "seeds": [
+      0
+    ],
+    "n": 64,
+    "budget": {
+      "steps": 3000,
+      "refine_steps": 600
+    },
+    "source_sha256": {
+      "scripts/control_process_compensation.py": "54542be0cbd97e5fe1ca6f96ff9a270ef28ac0b153e11d55a5418f40d6db1354",
+      "owc/compile.py": "c02c9cd4a88bf34121b9c4ed71ecb1a1c1eae247a501fe8b3ecfe7200c9638dc",
+      "owc/tolerances.py": "67178b5693e8d9c81de1da9f9ee45c89b02686b05b998869b06ac7b462fcf7e7",
+      "reports/system_levers/construction_confirm_64.json": "1cafbcad590bbf94fe6af01feab2e957bcc7675c5e83facb83b5b6e9917b9c68",
+      "data/matrices/smollm2/L15_q_proj.pt": "8fd62cf985daf4837113f6f55099d60e9c9266618cedb9b931ea4cb08a06b9d5",
+      "data/acts/smollm2/L15_attn_in_train.pt": "0b800fc8c37628ed882eb0fe132192003b07ac00aa2c8ee1d3cf02da04900a27",
+      "data/acts/smollm2/L15_attn_in_eval.pt": "2bdc89a6f53abe633557f8f5fc452c20aa514974f2536213359c93cf25971701"
+    }
+  },
+  "rows": [
+    {
+      "seed": 0,
+      "policy": "Known edge process only",
+      "evaluations": [
+        {
+          "oversample": 4,
+          "multiplier": 0.0,
+          "n": 1,
+          "median_error": 0.07408630821864329,
+          "p95_error": 0.07408630821864329,
+          "median_ratio": 0.7722477543362903,
+          "p95_ratio": 0.7722477543362903,
+          "fraction_matching_int4": 1.0,
+          "fraction_g2_screen": 1.0,
+          "frozen_gain_median_ratio": 0.7722477543362903,
+          "eta_median": 0.0005803131083750211
+        },
+        {
+          "oversample": 4,
+          "multiplier": 0.5,
+          "n": 16,
+          "median_error": 0.08636044344964111,
+          "p95_error": 0.08912133246261555,
+          "median_ratio": 0.9001887139611725,
+          "p95_ratio": 0.9289671804755119,
+          "fraction_matching_int4": 1.0,
+          "fraction_g2_screen": 1.0,
+          "frozen_gain_median_ratio": 0.9933638684127221,
+          "eta_median": 0.0005330215479182021
+        },
+        {
+          "oversample": 4,
+          "multiplier": 1.0,
+          "n": 16,
+          "median_error": 0.1155411633618193,
+          "p95_error": 0.1268194807403074,
+          "median_ratio": 1.2043575403466282,
+          "p95_ratio": 1.321918469992704,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 1.0,
+          "frozen_gain_median_ratio": 1.451454904656866,
+          "eta_median": 0.0004904565686295105
+        },
+        {
+          "oversample": 4,
+          "multiplier": 2.0,
+          "n": 16,
+          "median_error": 0.1978065667986008,
+          "p95_error": 0.23222073625163725,
+          "median_ratio": 2.061861100601461,
+          "p95_ratio": 2.420581432555702,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 0.0,
+          "frozen_gain_median_ratio": 2.52641746480116,
+          "eta_median": 0.0004178184129923787
+        },
+        {
+          "oversample": 8,
+          "multiplier": 0.0,
+          "n": 1,
+          "median_error": 0.07445326122049147,
+          "p95_error": 0.07445326122049147,
+          "median_ratio": 0.776072734125915,
+          "p95_ratio": 0.776072734125915,
+          "fraction_matching_int4": 1.0,
+          "fraction_g2_screen": 1.0,
+          "frozen_gain_median_ratio": 0.776072734125915,
+          "eta_median": 0.0005444549508302235
+        },
+        {
+          "oversample": 8,
+          "multiplier": 0.5,
+          "n": 16,
+          "median_error": 0.08714548096257904,
+          "p95_error": 0.09002741843476679,
+          "median_ratio": 0.9083716491217007,
+          "p95_ratio": 0.938411879152687,
+          "fraction_matching_int4": 1.0,
+          "fraction_g2_screen": 1.0,
+          "frozen_gain_median_ratio": 0.9295810966473356,
+          "eta_median": 0.0005214797720393769
+        },
+        {
+          "oversample": 8,
+          "multiplier": 1.0,
+          "n": 16,
+          "median_error": 0.1166610735126971,
+          "p95_error": 0.1280179323096544,
+          "median_ratio": 1.2160310616742325,
+          "p95_ratio": 1.3344106774648008,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 1.0,
+          "frozen_gain_median_ratio": 1.275489398394297,
+          "eta_median": 0.0005003907834397237
+        },
+        {
+          "oversample": 8,
+          "multiplier": 2.0,
+          "n": 16,
+          "median_error": 0.19795420335111996,
+          "p95_error": 0.23288660531962194,
+          "median_ratio": 2.0634000083818886,
+          "p95_ratio": 2.4275222007596677,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 0.0,
+          "frozen_gain_median_ratio": 2.1997268777661,
+          "eta_median": 0.0004600767120502815
+        }
+      ]
+    }
+  ],
+  "caveats": [
+    "A single matched compile seed is a diagnostic control, not an independent replication study.",
+    "No encoder, detector or photon errors in this control."
+  ],
+  "seconds": 206.84203600883484,
+  "created_utc": "2026-11-15T13:13:21.607927+00:00"
+}

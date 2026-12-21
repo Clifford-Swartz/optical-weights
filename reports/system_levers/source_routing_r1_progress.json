@@ -1,0 +1,20 @@
+{
+  "stage": "complete",
+  "cases_per_assembly": 169,
+  "assemblies": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "completed": 1352,
+  "total": 1352,
+  "assembly": 7,
+  "case": "8b65556a3221",
+  "seconds": 348.96052980422974,
+  "updated_utc": "2026-11-16T04:30:57.847017+00:00"
+}

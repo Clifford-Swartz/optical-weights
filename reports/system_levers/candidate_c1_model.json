@@ -1,0 +1,38 @@
+{
+  "candidate": "C1",
+  "evidence": "one_optical_tile_language_model_integration",
+  "rows": [
+    {
+      "name": "Original",
+      "ppl": 17.463197575068815,
+      "delta_ppl": 0.0,
+      "predicted_tokens": 303831,
+      "windows": 297
+    },
+    {
+      "name": "INT4 same tile",
+      "ppl": 17.463482717203902,
+      "delta_ppl": 0.00028514213508756825,
+      "predicted_tokens": 303831,
+      "windows": 297
+    },
+    {
+      "name": "C1 optical tile",
+      "ppl": 17.463192435950795,
+      "delta_ppl": -5.139118020025535e-06,
+      "predicted_tokens": 303831,
+      "windows": 297
+    }
+  ],
+  "optical_tile": [
+    0,
+    0,
+    64,
+    64
+  ],
+  "optical_fraction_of_q_proj": 0.012345679012345678,
+  "remaining_weights": "Original model; digital complement",
+  "caveat": "This checks one optical tile in one projection, not a fully optical projection or layer.",
+  "seconds": 32.907466411590576,
+  "config_sha256": "05b55b90ca552241336c95770e0ab0d7dbd4138afbabbcdb55226a154bcd8176"
+}

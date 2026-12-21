@@ -1,0 +1,130 @@
+{
+  "evidence": "joint_wave_2x2_array_training_tune_control",
+  "specification": {
+    "oversample": 4,
+    "gap_phase_pixels": 64,
+    "pad_factor": 2,
+    "tile_ids": [
+      0,
+      1,
+      9,
+      10
+    ],
+    "edge_sigma_phase_pixels": 0.025,
+    "other_construction_errors": false,
+    "shared_free_space_planes": true,
+    "optics": {
+      "wavelength": 9.4e-07,
+      "pitch_wl": 16,
+      "P": 64,
+      "K": 4,
+      "oversample": 4,
+      "pad_factor": 2,
+      "d_rel": 1,
+      "d0_rel": null,
+      "dK_rel": null,
+      "band_limit": true,
+      "levels": 16,
+      "aperture": "opaque",
+      "encoding": "signed",
+      "in_arrangement": "square",
+      "pair_layout": "interleaved",
+      "in_fill": 0.5,
+      "out_fill": 0.5,
+      "out_arrangement": "square",
+      "ref_phase": 0.0,
+      "dtype": "complex64"
+    },
+    "source_sha256": {
+      "scripts/study_joint_tile_array.py": "d25f88d8830fa8ad56ffcf229389d9a2183691d997dc55f338d6aa5f48d13844",
+      "owc/tile_array.py": "a0a938982621971265dd0857ff4d0d7854d2fe4bf991c35cef0b0ad6cae52530",
+      "owc/config.py": "111bfe8530247acf2c3fea6482c928a9ffe5605ab6fdac081f3593348c1384b5",
+      "owc/system.py": "9b2d6a94a7f48aa6b2cfb150c418e957afb25931a417b2a053e0fb83e880a6d6",
+      "owc/propagate.py": "2493d327e053924efba5ff6225bb75212102d4948424f18bff77413b39bf11c5",
+      "owc/encode.py": "fb4d3ff9a873e6e92f8951e49ab1cf435dfd535831fa35503e8ef03facf5bddf",
+      "owc/detect.py": "060330e3e737345221504cb6af0ead6ad1e36131dd0a63c5117ab091b6400747",
+      "owc/noise.py": "cc138606e4e95b4579ad904f21f583e385d4bc571a44d4364746c66f8e3ad8b6",
+      "owc/candidate.py": "e70a4f4ac9afd7994f7fc82f34799b157b0a478dbd991db7cbca2cd9633094c8",
+      "owc/baselines.py": "fa31ce1a3c7225114ca2ae3f50199840e80d7ad9a7f4a660d11f6fe3c6f00569",
+      "owc/levers.py": "b58d05b4c8e0b2eda69cf1cb0a945935b10b9da681e5145ce4d99993d34655ae",
+      "runs/_projection_tiles/d10bf9d53dca/all_phases.npy": "f27ee1f9c727892d90abb457f23c16a05fb1d703dce57a57542685ee85351767",
+      "configs/candidate_c1.json": "05b55b90ca552241336c95770e0ab0d7dbd4138afbabbcdb55226a154bcd8176",
+      "reports/system_levers/projection_tiled_compiled.json": "c026e65ac40d6b58570c063a9b06ef5fe8b5531a7e2e1c4e0da163854489f131"
+    }
+  },
+  "experiment_key": "850cdcc0f0e8",
+  "physical_gap_mm": 0.96256,
+  "tile_centre_pitch_mm": 1.92512,
+  "optical_gaps_mm": [
+    15.40096,
+    15.40096,
+    15.40096,
+    15.40096,
+    15.40096
+  ],
+  "rows": [
+    {
+      "tile_id": 0,
+      "int4_error": 0.10662078049949514,
+      "alone_same_window_ratio": 0.6744772035597213,
+      "joint_array_ratio": 0.6840711936375566,
+      "diagonal_complex_change_fraction": 0.01882646419107914
+    },
+    {
+      "tile_id": 1,
+      "int4_error": 0.1006467572503959,
+      "alone_same_window_ratio": 0.8022297511376699,
+      "joint_array_ratio": 0.8161061901355314,
+      "diagonal_complex_change_fraction": 0.018788861110806465
+    },
+    {
+      "tile_id": 9,
+      "int4_error": 0.11138069417160062,
+      "alone_same_window_ratio": 0.6168407732495077,
+      "joint_array_ratio": 0.6289985137116606,
+      "diagonal_complex_change_fraction": 0.019224131479859352
+    },
+    {
+      "tile_id": 10,
+      "int4_error": 0.10448413693905817,
+      "alone_same_window_ratio": 0.7457423642035291,
+      "joint_array_ratio": 0.751178136718275,
+      "diagonal_complex_change_fraction": 0.01840233989059925
+    }
+  ],
+  "hardware_measurements": 0,
+  "caveats": [
+    "Only four existing q_proj masks; not a full decoder or model test.",
+    "No inter-plane baffles; opaque gaps exist only in the four mask planes.",
+    "Local edge-cell profiles are retained; touching-region boundary etch physics is not solved.",
+    "No random fabrication, alignment or detector errors in this isolation control.",
+    "Leakage power uses equally energized orthonormal input modes; it is not a parallel-broadcast model error.",
+    "Serial scores accept only the active tile receiver; parallel operation requires all off-diagonal blocks."
+  ],
+  "off_diagonal_mode_power_over_diagonal_mode_power": 0.003215731354430318,
+  "maximum_transfer_singular_value": 0.0735536441206932,
+  "seconds": 19.917550086975098,
+  "source_sha256": {
+    "configs/candidate_c1.json": "05b55b90ca552241336c95770e0ab0d7dbd4138afbabbcdb55226a154bcd8176",
+    "data/matrices/smollm2/L15_q_proj.pt": "8fd62cf985daf4837113f6f55099d60e9c9266618cedb9b931ea4cb08a06b9d5",
+    "data/acts/smollm2/L15_attn_in_train.pt": "0b800fc8c37628ed882eb0fe132192003b07ac00aa2c8ee1d3cf02da04900a27",
+    "owc/config.py": "111bfe8530247acf2c3fea6482c928a9ffe5605ab6fdac081f3593348c1384b5",
+    "owc/detect.py": "060330e3e737345221504cb6af0ead6ad1e36131dd0a63c5117ab091b6400747",
+    "runs/_joint_tile_array/850cdcc0f0e8/C_alone3.npy": "af332403b4254d7c0b4ee02bae420661cc4df08998b643b6dfc31adcb1478e26",
+    "owc/tile_array.py": "a0a938982621971265dd0857ff4d0d7854d2fe4bf991c35cef0b0ad6cae52530",
+    "owc/candidate.py": "e70a4f4ac9afd7994f7fc82f34799b157b0a478dbd991db7cbca2cd9633094c8",
+    "runs/_joint_tile_array/850cdcc0f0e8/C_alone2.npy": "4dde50316f2ce2a7d1caaca9177a885a1e5b81b123e324b13067deea4bacd161",
+    "owc/propagate.py": "2493d327e053924efba5ff6225bb75212102d4948424f18bff77413b39bf11c5",
+    "owc/system.py": "9b2d6a94a7f48aa6b2cfb150c418e957afb25931a417b2a053e0fb83e880a6d6",
+    "reports/system_levers/projection_tiled_compiled.json": "c026e65ac40d6b58570c063a9b06ef5fe8b5531a7e2e1c4e0da163854489f131",
+    "runs/_joint_tile_array/850cdcc0f0e8/C_joint.npy": "66af424433021aeb81124fbc51f298a48b9f293f58b7dd8ab8f1f05011480ce5",
+    "owc/noise.py": "cc138606e4e95b4579ad904f21f583e385d4bc571a44d4364746c66f8e3ad8b6",
+    "runs/_joint_tile_array/850cdcc0f0e8/C_alone1.npy": "480be344bd866440a7092d9dc658a2368a54331a4e57ae1df1bb730fd3e4ca18",
+    "owc/encode.py": "fb4d3ff9a873e6e92f8951e49ab1cf435dfd535831fa35503e8ef03facf5bddf",
+    "scripts/study_joint_tile_array.py": "d25f88d8830fa8ad56ffcf229389d9a2183691d997dc55f338d6aa5f48d13844",
+    "owc/levers.py": "b58d05b4c8e0b2eda69cf1cb0a945935b10b9da681e5145ce4d99993d34655ae",
+    "runs/_projection_tiles/d10bf9d53dca/all_phases.npy": "f27ee1f9c727892d90abb457f23c16a05fb1d703dce57a57542685ee85351767",
+    "runs/_joint_tile_array/850cdcc0f0e8/C_alone0.npy": "b781bde47924ab520340ddd7fb16beae30571441863f2fdc5c0760ad4084a7ad",
+    "owc/baselines.py": "fa31ce1a3c7225114ca2ae3f50199840e80d7ad9a7f4a660d11f6fe3c6f00569"
+  }
+}

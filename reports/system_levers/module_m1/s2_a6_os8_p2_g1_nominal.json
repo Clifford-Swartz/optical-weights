@@ -1,0 +1,214 @@
+{
+  "evidence": "combined_shared_sheet_module",
+  "experiment_key": "56d0204b4db0",
+  "specification": {
+    "side": 2,
+    "assembly": 6,
+    "optics": {
+      "wavelength": 9.4e-07,
+      "pitch_wl": 16,
+      "P": 64,
+      "K": 4,
+      "oversample": 8,
+      "pad_factor": 2,
+      "d_rel": 1,
+      "d0_rel": null,
+      "dK_rel": null,
+      "band_limit": true,
+      "levels": 16,
+      "aperture": "opaque",
+      "encoding": "signed",
+      "in_arrangement": "square",
+      "pair_layout": "interleaved",
+      "in_fill": 0.5,
+      "out_fill": 0.5,
+      "out_arrangement": "square",
+      "ref_phase": 0.0,
+      "dtype": "complex64"
+    },
+    "geometry_scale": 1.0,
+    "condition": "nominal",
+    "tile_ids": [
+      0,
+      1,
+      9,
+      10
+    ],
+    "gap_phase_pixels": 64,
+    "common_seed": 227000,
+    "source_sha256": {
+      "scripts/study_shared_module.py": "2371165ea29a13755e787eb4c9135d0e75b5a7dc6ea2a930e78d1d11f2fed2d6",
+      "owc/shared_module.py": "2c25995f96825b54610ad4667df9670807fa6560dea0f6a985a4c02cb5a322c0",
+      "owc/module_assay.py": "b6b5707194aea5fa2d20288729dde3156ccbede94be57de685c0f2f60e190028",
+      "owc/candidate.py": "e70a4f4ac9afd7994f7fc82f34799b157b0a478dbd991db7cbca2cd9633094c8",
+      "owc/projection.py": "e9f37b524534b68bcf526b93984a9cd973b4f3f41956ee91af07398244870817",
+      "owc/system.py": "9b2d6a94a7f48aa6b2cfb150c418e957afb25931a417b2a053e0fb83e880a6d6",
+      "owc/config.py": "111bfe8530247acf2c3fea6482c928a9ffe5605ab6fdac081f3593348c1384b5",
+      "owc/noise.py": "cc138606e4e95b4579ad904f21f583e385d4bc571a44d4364746c66f8e3ad8b6",
+      "owc/encode.py": "fb4d3ff9a873e6e92f8951e49ab1cf435dfd535831fa35503e8ef03facf5bddf",
+      "owc/detect.py": "060330e3e737345221504cb6af0ead6ad1e36131dd0a63c5117ab091b6400747",
+      "owc/propagate.py": "2493d327e053924efba5ff6225bb75212102d4948424f18bff77413b39bf11c5",
+      "owc/utils.py": "f2399a2be901a98e123c074b9422ffb51f4071776fd76ff991e4da6e0391348a",
+      "owc/baselines.py": "fa31ce1a3c7225114ca2ae3f50199840e80d7ad9a7f4a660d11f6fe3c6f00569",
+      "owc/levers.py": "b58d05b4c8e0b2eda69cf1cb0a945935b10b9da681e5145ce4d99993d34655ae",
+      "configs/candidate_c1.json": "05b55b90ca552241336c95770e0ab0d7dbd4138afbabbcdb55226a154bcd8176",
+      "configs/module_m1.json": "df5474536996d5edc240d3e3a096d5adcbd91eb5363c5226af73a68fc8a1b2aa",
+      "runs/_projection_tiles/d10bf9d53dca/all_phases.npy": "f27ee1f9c727892d90abb457f23c16a05fb1d703dce57a57542685ee85351767",
+      "data/matrices/smollm2/L15_q_proj.pt": "8fd62cf985daf4837113f6f55099d60e9c9266618cedb9b931ea4cb08a06b9d5",
+      "data/acts/smollm2/L15_attn_in_train.pt": "0b800fc8c37628ed882eb0fe132192003b07ac00aa2c8ee1d3cf02da04900a27",
+      "data/acts/smollm2/L15_attn_in_eval.pt": "2bdc89a6f53abe633557f8f5fc452c20aa514974f2536213359c93cf25971701"
+    }
+  },
+  "complete": true,
+  "selected_sources": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "completed_sources": 4,
+  "seconds": 98.53933310508728,
+  "seconds_per_new_source": 15.177806794643402,
+  "peak_gpu_gb": 1.0037899017333984,
+  "rows": {
+    "full": {
+      "int4_error": 0.10235836468308282,
+      "dynamic_repeat_ratios": [
+        0.7708306249639967,
+        0.7706110758189704,
+        0.7705923035993717,
+        0.7702390551892461
+      ],
+      "median_ratio": 0.770601689709171,
+      "passes": true
+    },
+    "matched_core": {
+      "int4_error": 0.10235836468308282,
+      "dynamic_repeat_ratios": [
+        0.7708306249639967,
+        0.7706110758189704,
+        0.7705923035993717,
+        0.7702390551892461
+      ],
+      "median_ratio": 0.770601689709171,
+      "passes": true
+    }
+  },
+  "reference_controls": [
+    {
+      "reference_path_change_nm": 10,
+      "metrics": {
+        "full": {
+          "int4_error": 0.10235836468308282,
+          "dynamic_repeat_ratios": [
+            0.8058208437211319,
+            0.8048721625388522,
+            0.8048755435725041,
+            0.8045105064250541
+          ],
+          "median_ratio": 0.8048738530556782,
+          "passes": true
+        },
+        "matched_core": {
+          "int4_error": 0.10235836468308282,
+          "dynamic_repeat_ratios": [
+            0.8058208437211319,
+            0.8048721625388522,
+            0.8048755435725041,
+            0.8045105064250541
+          ],
+          "median_ratio": 0.8048738530556782,
+          "passes": true
+        }
+      }
+    },
+    {
+      "reference_path_change_nm": 100,
+      "metrics": {
+        "full": {
+          "int4_error": 0.10235836468308282,
+          "dynamic_repeat_ratios": [
+            3.0382516278569383,
+            3.0331539211287537,
+            3.0345851364958403,
+            3.033204758937567
+          ],
+          "median_ratio": 3.0338949477167034,
+          "passes": false
+        },
+        "matched_core": {
+          "int4_error": 0.10235836468308282,
+          "dynamic_repeat_ratios": [
+            3.0382516278569383,
+            3.0331539211287537,
+            3.0345851364958403,
+            3.033204758937567
+          ],
+          "median_ratio": 3.0338949477167034,
+          "passes": false
+        }
+      }
+    }
+  ],
+  "hardware_measurements": 0,
+  "calibration_policy": "Factory training calibration at this static assembled state; frozen on validation",
+  "calibration_file": "runs/_shared_module/56d0204b4db0/factory_calibration.json",
+  "neighbor_mode_power_fraction": 0.0017644634936004877,
+  "maximum_transfer_singular_value": 0.07008705288171768,
+  "shared_shift_phase_pixels": [
+    [
+      -0.00011490773642253149,
+      -0.003964137888339138
+    ],
+    [
+      0.02207645820983478,
+      0.005086539191365834
+    ],
+    [
+      0.004260896267263559,
+      -0.015594617110692106
+    ],
+    [
+      0.02015850898986729,
+      -0.029010789873047928
+    ]
+  ],
+  "shared_rotation_rad": [
+    -4.6794652681784066e-05,
+    6.913037738119049e-05,
+    0.00012198045688939963,
+    0.000160738246237701
+  ],
+  "physical_gaps_m": [
+    0.015400664364037283,
+    0.015401238496665392,
+    0.01540063610264098,
+    0.015401954827228776,
+    0.015400140750391844
+  ],
+  "wavelength_m": 9.40032929539879e-07,
+  "source_sha256": {
+    "scripts/study_shared_module.py": "2371165ea29a13755e787eb4c9135d0e75b5a7dc6ea2a930e78d1d11f2fed2d6",
+    "owc/shared_module.py": "2c25995f96825b54610ad4667df9670807fa6560dea0f6a985a4c02cb5a322c0",
+    "owc/module_assay.py": "b6b5707194aea5fa2d20288729dde3156ccbede94be57de685c0f2f60e190028",
+    "owc/candidate.py": "e70a4f4ac9afd7994f7fc82f34799b157b0a478dbd991db7cbca2cd9633094c8",
+    "owc/projection.py": "e9f37b524534b68bcf526b93984a9cd973b4f3f41956ee91af07398244870817",
+    "owc/system.py": "9b2d6a94a7f48aa6b2cfb150c418e957afb25931a417b2a053e0fb83e880a6d6",
+    "owc/config.py": "111bfe8530247acf2c3fea6482c928a9ffe5605ab6fdac081f3593348c1384b5",
+    "owc/noise.py": "cc138606e4e95b4579ad904f21f583e385d4bc571a44d4364746c66f8e3ad8b6",
+    "owc/encode.py": "fb4d3ff9a873e6e92f8951e49ab1cf435dfd535831fa35503e8ef03facf5bddf",
+    "owc/detect.py": "060330e3e737345221504cb6af0ead6ad1e36131dd0a63c5117ab091b6400747",
+    "owc/propagate.py": "2493d327e053924efba5ff6225bb75212102d4948424f18bff77413b39bf11c5",
+    "owc/utils.py": "f2399a2be901a98e123c074b9422ffb51f4071776fd76ff991e4da6e0391348a",
+    "owc/baselines.py": "fa31ce1a3c7225114ca2ae3f50199840e80d7ad9a7f4a660d11f6fe3c6f00569",
+    "owc/levers.py": "b58d05b4c8e0b2eda69cf1cb0a945935b10b9da681e5145ce4d99993d34655ae",
+    "configs/candidate_c1.json": "05b55b90ca552241336c95770e0ab0d7dbd4138afbabbcdb55226a154bcd8176",
+    "configs/module_m1.json": "df5474536996d5edc240d3e3a096d5adcbd91eb5363c5226af73a68fc8a1b2aa",
+    "runs/_projection_tiles/d10bf9d53dca/all_phases.npy": "f27ee1f9c727892d90abb457f23c16a05fb1d703dce57a57542685ee85351767",
+    "data/matrices/smollm2/L15_q_proj.pt": "8fd62cf985daf4837113f6f55099d60e9c9266618cedb9b931ea4cb08a06b9d5",
+    "data/acts/smollm2/L15_attn_in_train.pt": "0b800fc8c37628ed882eb0fe132192003b07ac00aa2c8ee1d3cf02da04900a27",
+    "data/acts/smollm2/L15_attn_in_eval.pt": "2bdc89a6f53abe633557f8f5fc452c20aa514974f2536213359c93cf25971701",
+    "runs/_shared_module/56d0204b4db0/C.npy": "09abc81d1ecc0d39baa34e7e3ff715568c84453df7ba68264d6280f86942ca35",
+    "runs/_shared_module/56d0204b4db0/factory_calibration.json": "627f8a6f224e39962584171a94e02cd7f416c972149ca2ca0767321f5ce0c297"
+  }
+}

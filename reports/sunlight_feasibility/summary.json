@@ -1,0 +1,192 @@
+{
+  "schema": 1,
+  "model": "conditional balanced-homodyne budget; matched paths",
+  "run_dir": "runs/capacity_smollm_q/24e9d8efd1",
+  "wavelength_m": 9.4e-07,
+  "calibration": {
+    "outputs": 576,
+    "eta": 0.0001038962896107712,
+    "eta_signal": 9.259931211429959e-05,
+    "ideal_error": 0.04904456569593322,
+    "output_energy_ratio": 0.9975946305756975
+  },
+  "readout_defaults": {
+    "outputs": 576,
+    "eta": 0.0001038962896107712,
+    "eta_signal": 9.259931211429959e-05,
+    "ideal_error": 0.04904456569593322,
+    "output_energy_ratio": 0.9975946305756975,
+    "qe": 0.7,
+    "signal_transmission": 0.5,
+    "reference_transmission": 0.8,
+    "read_electrons": 0.0,
+    "signal_fraction": null
+  },
+  "optimized_signal_fraction": 0.9920061792585018,
+  "target_int4_rtn": 0.08908343930194505,
+  "gptq4_act": 0.04113822103961551,
+  "assumptions": {
+    "atmosphere": 0.5,
+    "optics": 0.5,
+    "coupling": 0.5,
+    "collector_diameter_m": 0.1,
+    "laser_w": 0.001
+  },
+  "cases": [
+    {
+      "label": "Sun 1 nm; read 0 e-",
+      "source": "sunlight",
+      "bandwidth_nm": 1.0,
+      "source_w": 6.820476435882749e-10,
+      "read_electrons": 0.0,
+      "target_time_s": 0.25233797397839264,
+      "collected_band_w": 0.0032988591420516408,
+      "selected_mode_ideal_w": 5.4563811487061994e-09,
+      "usable_w": 6.820476435882749e-10,
+      "accepted_etendue_m2_sr": 8.836e-13,
+      "available_etendue_m2_sr": 5.342134023404862e-07,
+      "spatial_mode_capacity": 604587.3724994186,
+      "single_mode_saturation_diameter_m": 0.00012860873422568307
+    },
+    {
+      "label": "Sun 1 nm; read 3 e-",
+      "source": "sunlight",
+      "bandwidth_nm": 1.0,
+      "source_w": 6.820476435882749e-10,
+      "read_electrons": 3.0,
+      "target_time_s": 0.25304784764010696,
+      "collected_band_w": 0.0032988591420516408,
+      "selected_mode_ideal_w": 5.4563811487061994e-09,
+      "usable_w": 6.820476435882749e-10,
+      "accepted_etendue_m2_sr": 8.836e-13,
+      "available_etendue_m2_sr": 5.342134023404862e-07,
+      "spatial_mode_capacity": 604587.3724994186,
+      "single_mode_saturation_diameter_m": 0.00012860873422568307
+    },
+    {
+      "label": "Sun 0.1 nm; read 0 e-",
+      "source": "sunlight",
+      "bandwidth_nm": 0.1,
+      "source_w": 6.82047643588275e-11,
+      "read_electrons": 0.0,
+      "target_time_s": 2.523379739783927,
+      "collected_band_w": 0.0003298859142051641,
+      "selected_mode_ideal_w": 5.4563811487062e-10,
+      "usable_w": 6.82047643588275e-11,
+      "accepted_etendue_m2_sr": 8.836e-13,
+      "available_etendue_m2_sr": 5.342134023404862e-07,
+      "spatial_mode_capacity": 604587.3724994186,
+      "single_mode_saturation_diameter_m": 0.00012860873422568307
+    },
+    {
+      "label": "Sun 0.1 nm; read 3 e-",
+      "source": "sunlight",
+      "bandwidth_nm": 0.1,
+      "source_w": 6.82047643588275e-11,
+      "read_electrons": 3.0,
+      "target_time_s": 2.53047847640107,
+      "collected_band_w": 0.0003298859142051641,
+      "selected_mode_ideal_w": 5.4563811487062e-10,
+      "usable_w": 6.82047643588275e-11,
+      "accepted_etendue_m2_sr": 8.836e-13,
+      "available_etendue_m2_sr": 5.342134023404862e-07,
+      "spatial_mode_capacity": 604587.3724994186,
+      "single_mode_saturation_diameter_m": 0.00012860873422568307
+    },
+    {
+      "label": "Sun 0.01 nm; read 0 e-",
+      "source": "sunlight",
+      "bandwidth_nm": 0.01,
+      "source_w": 6.82047643588275e-12,
+      "read_electrons": 0.0,
+      "target_time_s": 25.233797397839275,
+      "collected_band_w": 3.2988591420516405e-05,
+      "selected_mode_ideal_w": 5.4563811487062e-11,
+      "usable_w": 6.82047643588275e-12,
+      "accepted_etendue_m2_sr": 8.836e-13,
+      "available_etendue_m2_sr": 5.342134023404862e-07,
+      "spatial_mode_capacity": 604587.3724994186,
+      "single_mode_saturation_diameter_m": 0.00012860873422568307
+    },
+    {
+      "label": "Sun 0.01 nm; read 3 e-",
+      "source": "sunlight",
+      "bandwidth_nm": 0.01,
+      "source_w": 6.82047643588275e-12,
+      "read_electrons": 3.0,
+      "target_time_s": 25.304784764010705,
+      "collected_band_w": 3.2988591420516405e-05,
+      "selected_mode_ideal_w": 5.4563811487062e-11,
+      "usable_w": 6.82047643588275e-12,
+      "accepted_etendue_m2_sr": 8.836e-13,
+      "available_etendue_m2_sr": 5.342134023404862e-07,
+      "spatial_mode_capacity": 604587.3724994186,
+      "single_mode_saturation_diameter_m": 0.00012860873422568307
+    },
+    {
+      "label": "Laser 1 mW; read 0 e-",
+      "source": "laser",
+      "bandwidth_nm": null,
+      "source_w": 0.001,
+      "read_electrons": 0.0,
+      "target_time_s": 1.7210652017719188e-07
+    },
+    {
+      "label": "Laser 1 mW; read 3 e-",
+      "source": "laser",
+      "bandwidth_nm": null,
+      "source_w": 0.001,
+      "read_electrons": 3.0,
+      "target_time_s": 1.7259068783642388e-07
+    }
+  ],
+  "geometry": [
+    {
+      "pitch_um": 7.52,
+      "plate_width_mm": 4.331519999999999,
+      "unit_gap_m": 0.034652159999999994,
+      "total_free_path_m": 0.17326079999999996
+    },
+    {
+      "pitch_um": 25,
+      "plate_width_mm": 14.4,
+      "unit_gap_m": 0.38297872340425526,
+      "total_free_path_m": 1.9148936170212763
+    },
+    {
+      "pitch_um": 50,
+      "plate_width_mm": 28.8,
+      "unit_gap_m": 1.531914893617021,
+      "total_free_path_m": 7.659574468085105
+    },
+    {
+      "pitch_um": 100,
+      "plate_width_mm": 57.6,
+      "unit_gap_m": 6.127659574468084,
+      "total_free_path_m": 30.63829787234042
+    }
+  ],
+  "coherence": [
+    {
+      "bandwidth_nm": 1.0,
+      "opd_99_mm": 0.06899772773731366,
+      "visibility_at_1mm": 0.11310582898235338
+    },
+    {
+      "bandwidth_nm": 0.1,
+      "opd_99_mm": 0.6899774706380807,
+      "visibility_at_1mm": 0.9790640983611133
+    },
+    {
+      "bandwidth_nm": 0.01,
+      "opd_99_mm": 6.899774725649361,
+      "visibility_at_1mm": 0.9997893266357484
+    }
+  ],
+  "sha256": {
+    "runs/capacity_smollm_q/24e9d8efd1/metrics.json": "0ffda34e1260ffa507d368a7efa6f3b3e192e47b01cf2bd6baed0d33038df17f",
+    "runs/capacity_smollm_q/24e9d8efd1/C_opt.npy": "6057c44fea7e05d441f2472bb9dd46bcba0139f61d73dffca7a2a0e77f763c96",
+    "data/acts/smollm2/L15_attn_in_eval.pt": "2bdc89a6f53abe633557f8f5fc452c20aa514974f2536213359c93cf25971701",
+    "data/matrices/smollm2/L15_q_proj.pt": "8fd62cf985daf4837113f6f55099d60e9c9266618cedb9b931ea4cb08a06b9d5"
+  }
+}

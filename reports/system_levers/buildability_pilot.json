@@ -1,0 +1,1888 @@
+{
+  "evidence": "new_controlled_scalar_wave_pilot",
+  "experiment_key": "0a7817d815fd",
+  "specification": {
+    "preset": "pilot",
+    "n": 32,
+    "seeds": [
+      0
+    ],
+    "draws": 8,
+    "steps": 2000,
+    "refine_steps": 400,
+    "base": {
+      "wavelength": 9.4e-07,
+      "pitch_wl": 4.0,
+      "P": 32,
+      "K": 4,
+      "oversample": 2,
+      "pad_factor": 2,
+      "d_rel": 1.0,
+      "d0_rel": null,
+      "dK_rel": null,
+      "band_limit": true,
+      "levels": 16,
+      "aperture": "opaque",
+      "encoding": "signed",
+      "in_arrangement": "square",
+      "pair_layout": "interleaved",
+      "in_fill": 0.5,
+      "out_fill": 0.5,
+      "out_arrangement": "square",
+      "ref_phase": 0.0,
+      "dtype": "complex64"
+    },
+    "cases": [
+      {
+        "name": "original_clean",
+        "scale": 1.0,
+        "gap_strategy": "quadratic",
+        "noise_aware": false
+      },
+      {
+        "name": "original_noise_trained",
+        "scale": 1.0,
+        "gap_strategy": "quadratic",
+        "noise_aware": true
+      },
+      {
+        "name": "large_fixed_clean",
+        "scale": 4.0,
+        "gap_strategy": "fixed",
+        "noise_aware": false
+      },
+      {
+        "name": "large_fixed_noise_trained",
+        "scale": 4.0,
+        "gap_strategy": "fixed",
+        "noise_aware": true
+      },
+      {
+        "name": "large_quadratic_clean",
+        "scale": 4.0,
+        "gap_strategy": "quadratic",
+        "noise_aware": false
+      },
+      {
+        "name": "large_quadratic_noise_trained",
+        "scale": 4.0,
+        "gap_strategy": "quadratic",
+        "noise_aware": true
+      }
+    ],
+    "source_sha": "3155624ccbc4a926d42ddf92c3ca3e9d44797038ae4cb2c17a1cd96519f299bf",
+    "definitions_sha": "59bfe3498356d12625a1a1c5f0fd5946f2aae178c36251b1b5609ad84459558f",
+    "training_split": [
+      0,
+      2048
+    ],
+    "tuning_split": [
+      2048,
+      2304
+    ],
+    "calibration_split": [
+      2304,
+      2560
+    ],
+    "heldout_screen": [
+      "validation",
+      0,
+      1024
+    ],
+    "reserved_confirmation": [
+      "validation",
+      1024,
+      2048
+    ],
+    "severity": [
+      0.0,
+      0.25,
+      0.5,
+      1.0,
+      2.0
+    ]
+  },
+  "int4_error": 0.08699068002756676,
+  "rows": [
+    {
+      "condition": {
+        "name": "original_clean",
+        "scale": 1.0,
+        "gap_strategy": "quadratic",
+        "noise_aware": false
+      },
+      "seed": 0,
+      "geometry": {
+        "pitch_um": 3.76,
+        "plate_width_mm": 0.12032,
+        "total_gap_mm": 2.4064
+      },
+      "training_noise": {
+        "etch_sigma": 0.05,
+        "level_offset": 0.05,
+        "shift_px": 0.25,
+        "rotation_mrad": 0.5,
+        "gap_rel": 0.005,
+        "wavelength_drift": 1e-10,
+        "edge_rounding": 0.1,
+        "enc_amp_sigma": 0.0,
+        "enc_phase_sigma": 0.0,
+        "ref_phase_sigma": 0.0,
+        "enc_bits": 0,
+        "photons": 0.0,
+        "read_noise": 0.0,
+        "adc_bits": 0,
+        "adc_clip": 4.0,
+        "ref_phase_jitter": 0.0,
+        "recalibrate": "scale",
+        "edge_model": "cell"
+      },
+      "physical_training_profile": {
+        "shift_bound_um": 0.94,
+        "edge_sigma_um": 0.37600000000000006,
+        "gap_bound_um": 2.4064,
+        "etch_phase_sigma_rad": 0.05,
+        "level_offset_bound_rad": 0.05,
+        "rotation_bound_mrad": 0.5,
+        "wavelength_bound_nm": 0.1
+      },
+      "compile_seconds": 11.144352289000011,
+      "clean": {
+        "error": 0.07928193508786767,
+        "gain": 39.244858246082636,
+        "eta_mode": 0.0009925577897294546,
+        "int4_ratio": 0.9113842432631146
+      },
+      "noise": [
+        {
+          "family": "absolute",
+          "severity": 0.0,
+          "physical_profile": {
+            "shift_bound_um": 0.0,
+            "edge_sigma_um": 0.0,
+            "gap_bound_um": 0.0,
+            "etch_phase_sigma_rad": 0.0,
+            "level_offset_bound_rad": 0.0,
+            "rotation_bound_mrad": 0.0,
+            "wavelength_bound_nm": 0.0
+          },
+          "n": 8,
+          "median_error": 0.07928193508786767,
+          "p95_error": 0.07928193508786767,
+          "median_ratio": 0.9113842432631146,
+          "p95_ratio": 0.9113842432631146,
+          "fraction_matching_int4": 1.0,
+          "fraction_g2_screen": 1.0,
+          "frozen_gain_median_ratio": 0.9113842432631146,
+          "eta_median": 0.0009925577897294546,
+          "eta_p05": 0.0009925577897294546
+        },
+        {
+          "family": "absolute",
+          "severity": 0.25,
+          "physical_profile": {
+            "shift_bound_um": 0.235,
+            "edge_sigma_um": 0.09400000000000001,
+            "gap_bound_um": 0.6016,
+            "etch_phase_sigma_rad": 0.0125,
+            "level_offset_bound_rad": 0.0125,
+            "rotation_bound_mrad": 0.125,
+            "wavelength_bound_nm": 0.025
+          },
+          "n": 8,
+          "median_error": 0.144875560836416,
+          "p95_error": 0.15558441069025442,
+          "median_ratio": 1.6654147408723088,
+          "p95_ratio": 1.7885181566686312,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 0.25,
+          "frozen_gain_median_ratio": 2.3520834315085115,
+          "eta_median": 0.0006999349924552208,
+          "eta_p05": 0.0006774765267176639
+        },
+        {
+          "family": "absolute",
+          "severity": 0.5,
+          "physical_profile": {
+            "shift_bound_um": 0.47,
+            "edge_sigma_um": 0.18800000000000003,
+            "gap_bound_um": 1.2032,
+            "etch_phase_sigma_rad": 0.025,
+            "level_offset_bound_rad": 0.025,
+            "rotation_bound_mrad": 0.25,
+            "wavelength_bound_nm": 0.05
+          },
+          "n": 8,
+          "median_error": 0.2670911322200506,
+          "p95_error": 0.30187238557586443,
+          "median_ratio": 3.0703419278411346,
+          "p95_ratio": 3.470169281125324,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 0.0,
+          "frozen_gain_median_ratio": 4.066025105134743,
+          "eta_median": 0.0005408527075387538,
+          "eta_p05": 0.0004978813394627096
+        },
+        {
+          "family": "absolute",
+          "severity": 1.0,
+          "physical_profile": {
+            "shift_bound_um": 0.94,
+            "edge_sigma_um": 0.37600000000000006,
+            "gap_bound_um": 2.4064,
+            "etch_phase_sigma_rad": 0.05,
+            "level_offset_bound_rad": 0.05,
+            "rotation_bound_mrad": 0.5,
+            "wavelength_bound_nm": 0.1
+          },
+          "n": 8,
+          "median_error": 0.5662452321140706,
+          "p95_error": 0.6480422017901343,
+          "median_ratio": 6.509263198478634,
+          "p95_ratio": 7.44955898246541,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 0.0,
+          "frozen_gain_median_ratio": 6.994314949200556,
+          "eta_median": 0.0004263095463745886,
+          "eta_p05": 0.0003920368007453328
+        },
+        {
+          "family": "absolute",
+          "severity": 2.0,
+          "physical_profile": {
+            "shift_bound_um": 1.88,
+            "edge_sigma_um": 0.7520000000000001,
+            "gap_bound_um": 4.8128,
+            "etch_phase_sigma_rad": 0.1,
+            "level_offset_bound_rad": 0.1,
+            "rotation_bound_mrad": 1.0,
+            "wavelength_bound_nm": 0.2
+          },
+          "n": 8,
+          "median_error": 0.9456611625301072,
+          "p95_error": 0.98485153672547,
+          "median_ratio": 10.870833084997539,
+          "p95_ratio": 11.3213454178468,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 0.0,
+          "frozen_gain_median_ratio": 11.491780832398925,
+          "eta_median": 0.0007005407311813082,
+          "eta_p05": 0.0006034453637472672
+        },
+        {
+          "family": "relative",
+          "severity": 0.0,
+          "physical_profile": {
+            "shift_bound_um": 0.0,
+            "edge_sigma_um": 0.0,
+            "gap_bound_um": 0.0,
+            "etch_phase_sigma_rad": 0.0,
+            "level_offset_bound_rad": 0.0,
+            "rotation_bound_mrad": 0.0,
+            "wavelength_bound_nm": 0.0
+          },
+          "n": 8,
+          "median_error": 0.07928193508786767,
+          "p95_error": 0.07928193508786767,
+          "median_ratio": 0.9113842432631146,
+          "p95_ratio": 0.9113842432631146,
+          "fraction_matching_int4": 1.0,
+          "fraction_g2_screen": 1.0,
+          "frozen_gain_median_ratio": 0.9113842432631146,
+          "eta_median": 0.0009925577897294546,
+          "eta_p05": 0.0009925577897294546
+        },
+        {
+          "family": "relative",
+          "severity": 0.25,
+          "physical_profile": {
+            "shift_bound_um": 0.235,
+            "edge_sigma_um": 0.09400000000000001,
+            "gap_bound_um": 0.6016,
+            "etch_phase_sigma_rad": 0.0125,
+            "level_offset_bound_rad": 0.0125,
+            "rotation_bound_mrad": 0.125,
+            "wavelength_bound_nm": 0.025
+          },
+          "n": 8,
+          "median_error": 0.144875560836416,
+          "p95_error": 0.15558441069025442,
+          "median_ratio": 1.6654147408723088,
+          "p95_ratio": 1.7885181566686312,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 0.25,
+          "frozen_gain_median_ratio": 2.3520834315085115,
+          "eta_median": 0.0006999349924552208,
+          "eta_p05": 0.0006774765267176639
+        },
+        {
+          "family": "relative",
+          "severity": 0.5,
+          "physical_profile": {
+            "shift_bound_um": 0.47,
+            "edge_sigma_um": 0.18800000000000003,
+            "gap_bound_um": 1.2032,
+            "etch_phase_sigma_rad": 0.025,
+            "level_offset_bound_rad": 0.025,
+            "rotation_bound_mrad": 0.25,
+            "wavelength_bound_nm": 0.05
+          },
+          "n": 8,
+          "median_error": 0.2670911322200506,
+          "p95_error": 0.30187238557586443,
+          "median_ratio": 3.0703419278411346,
+          "p95_ratio": 3.470169281125324,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 0.0,
+          "frozen_gain_median_ratio": 4.066025105134743,
+          "eta_median": 0.0005408527075387538,
+          "eta_p05": 0.0004978813394627096
+        },
+        {
+          "family": "relative",
+          "severity": 1.0,
+          "physical_profile": {
+            "shift_bound_um": 0.94,
+            "edge_sigma_um": 0.37600000000000006,
+            "gap_bound_um": 2.4064,
+            "etch_phase_sigma_rad": 0.05,
+            "level_offset_bound_rad": 0.05,
+            "rotation_bound_mrad": 0.5,
+            "wavelength_bound_nm": 0.1
+          },
+          "n": 8,
+          "median_error": 0.5662452321140706,
+          "p95_error": 0.6480422017901343,
+          "median_ratio": 6.509263198478634,
+          "p95_ratio": 7.44955898246541,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 0.0,
+          "frozen_gain_median_ratio": 6.994314949200556,
+          "eta_median": 0.0004263095463745886,
+          "eta_p05": 0.0003920368007453328
+        },
+        {
+          "family": "relative",
+          "severity": 2.0,
+          "physical_profile": {
+            "shift_bound_um": 1.88,
+            "edge_sigma_um": 0.7520000000000001,
+            "gap_bound_um": 4.8128,
+            "etch_phase_sigma_rad": 0.1,
+            "level_offset_bound_rad": 0.1,
+            "rotation_bound_mrad": 1.0,
+            "wavelength_bound_nm": 0.2
+          },
+          "n": 8,
+          "median_error": 0.9456611625301072,
+          "p95_error": 0.98485153672547,
+          "median_ratio": 10.870833084997539,
+          "p95_ratio": 11.3213454178468,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 0.0,
+          "frozen_gain_median_ratio": 11.491780832398925,
+          "eta_median": 0.0007005407311813082,
+          "eta_p05": 0.0006034453637472672
+        }
+      ],
+      "fine_clean": {
+        "error": 0.08123082817017033,
+        "gain": 41.38021891305834,
+        "eta_mode": 0.0008942264762493733,
+        "int4_ratio": 0.9337877131714435
+      },
+      "fine_first_absolute_device": {
+        "error": 0.4150416394190662,
+        "gain": 48.918703121601105,
+        "eta_mode": 0.0006099911231071521,
+        "int4_ratio": 4.771104666471653
+      }
+    },
+    {
+      "condition": {
+        "name": "original_noise_trained",
+        "scale": 1.0,
+        "gap_strategy": "quadratic",
+        "noise_aware": true
+      },
+      "seed": 0,
+      "geometry": {
+        "pitch_um": 3.76,
+        "plate_width_mm": 0.12032,
+        "total_gap_mm": 2.4064
+      },
+      "training_noise": {
+        "etch_sigma": 0.05,
+        "level_offset": 0.05,
+        "shift_px": 0.25,
+        "rotation_mrad": 0.5,
+        "gap_rel": 0.005,
+        "wavelength_drift": 1e-10,
+        "edge_rounding": 0.1,
+        "enc_amp_sigma": 0.0,
+        "enc_phase_sigma": 0.0,
+        "ref_phase_sigma": 0.0,
+        "enc_bits": 0,
+        "photons": 0.0,
+        "read_noise": 0.0,
+        "adc_bits": 0,
+        "adc_clip": 4.0,
+        "ref_phase_jitter": 0.0,
+        "recalibrate": "scale",
+        "edge_model": "cell"
+      },
+      "physical_training_profile": {
+        "shift_bound_um": 0.94,
+        "edge_sigma_um": 0.37600000000000006,
+        "gap_bound_um": 2.4064,
+        "etch_phase_sigma_rad": 0.05,
+        "level_offset_bound_rad": 0.05,
+        "rotation_bound_mrad": 0.5,
+        "wavelength_bound_nm": 0.1
+      },
+      "compile_seconds": 93.84284817499997,
+      "clean": {
+        "error": 0.26136559197577336,
+        "gain": 25.33995597182961,
+        "eta_mode": 0.002116205137756615,
+        "int4_ratio": 3.004524069623877
+      },
+      "noise": [
+        {
+          "family": "absolute",
+          "severity": 0.0,
+          "physical_profile": {
+            "shift_bound_um": 0.0,
+            "edge_sigma_um": 0.0,
+            "gap_bound_um": 0.0,
+            "etch_phase_sigma_rad": 0.0,
+            "level_offset_bound_rad": 0.0,
+            "rotation_bound_mrad": 0.0,
+            "wavelength_bound_nm": 0.0
+          },
+          "n": 8,
+          "median_error": 0.26136559197577336,
+          "p95_error": 0.26136559197577336,
+          "median_ratio": 3.004524069623877,
+          "p95_ratio": 3.004524069623877,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 0.0,
+          "frozen_gain_median_ratio": 3.004524069623877,
+          "eta_median": 0.002116205137756615,
+          "eta_p05": 0.002116205137756615
+        },
+        {
+          "family": "absolute",
+          "severity": 0.25,
+          "physical_profile": {
+            "shift_bound_um": 0.235,
+            "edge_sigma_um": 0.09400000000000001,
+            "gap_bound_um": 0.6016,
+            "etch_phase_sigma_rad": 0.0125,
+            "level_offset_bound_rad": 0.0125,
+            "rotation_bound_mrad": 0.125,
+            "wavelength_bound_nm": 0.025
+          },
+          "n": 8,
+          "median_error": 0.20499544624095822,
+          "p95_error": 0.20840587543314923,
+          "median_ratio": 2.3565219420746746,
+          "p95_ratio": 2.395726477446858,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 0.0,
+          "frozen_gain_median_ratio": 2.541640117941119,
+          "eta_median": 0.0018216568677311184,
+          "eta_p05": 0.001787658436085411
+        },
+        {
+          "family": "absolute",
+          "severity": 0.5,
+          "physical_profile": {
+            "shift_bound_um": 0.47,
+            "edge_sigma_um": 0.18800000000000003,
+            "gap_bound_um": 1.2032,
+            "etch_phase_sigma_rad": 0.025,
+            "level_offset_bound_rad": 0.025,
+            "rotation_bound_mrad": 0.25,
+            "wavelength_bound_nm": 0.05
+          },
+          "n": 8,
+          "median_error": 0.17029450649587996,
+          "p95_error": 0.17753587115305278,
+          "median_ratio": 1.9576178326450004,
+          "p95_ratio": 2.040860826663188,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 0.0,
+          "frozen_gain_median_ratio": 2.4901171537773346,
+          "eta_median": 0.0016494018180995185,
+          "eta_p05": 0.001553140624199027
+        },
+        {
+          "family": "absolute",
+          "severity": 1.0,
+          "physical_profile": {
+            "shift_bound_um": 0.94,
+            "edge_sigma_um": 0.37600000000000006,
+            "gap_bound_um": 2.4064,
+            "etch_phase_sigma_rad": 0.05,
+            "level_offset_bound_rad": 0.05,
+            "rotation_bound_mrad": 0.5,
+            "wavelength_bound_nm": 0.1
+          },
+          "n": 8,
+          "median_error": 0.21102489765837001,
+          "p95_error": 0.24759396738486508,
+          "median_ratio": 2.4258334064235116,
+          "p95_ratio": 2.846212574800016,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 0.0,
+          "frozen_gain_median_ratio": 3.249224403000746,
+          "eta_median": 0.0014728892283165668,
+          "eta_p05": 0.001298254498243346
+        },
+        {
+          "family": "absolute",
+          "severity": 2.0,
+          "physical_profile": {
+            "shift_bound_um": 1.88,
+            "edge_sigma_um": 0.7520000000000001,
+            "gap_bound_um": 4.8128,
+            "etch_phase_sigma_rad": 0.1,
+            "level_offset_bound_rad": 0.1,
+            "rotation_bound_mrad": 1.0,
+            "wavelength_bound_nm": 0.2
+          },
+          "n": 8,
+          "median_error": 0.5863383809185905,
+          "p95_error": 0.7280385847960649,
+          "median_ratio": 6.740243675906244,
+          "p95_ratio": 8.369156150582503,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 0.0,
+          "frozen_gain_median_ratio": 6.89035101820856,
+          "eta_median": 0.001399255085057423,
+          "eta_p05": 0.001062525242293793
+        },
+        {
+          "family": "relative",
+          "severity": 0.0,
+          "physical_profile": {
+            "shift_bound_um": 0.0,
+            "edge_sigma_um": 0.0,
+            "gap_bound_um": 0.0,
+            "etch_phase_sigma_rad": 0.0,
+            "level_offset_bound_rad": 0.0,
+            "rotation_bound_mrad": 0.0,
+            "wavelength_bound_nm": 0.0
+          },
+          "n": 8,
+          "median_error": 0.26136559197577336,
+          "p95_error": 0.26136559197577336,
+          "median_ratio": 3.004524069623877,
+          "p95_ratio": 3.004524069623877,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 0.0,
+          "frozen_gain_median_ratio": 3.004524069623877,
+          "eta_median": 0.002116205137756615,
+          "eta_p05": 0.002116205137756615
+        },
+        {
+          "family": "relative",
+          "severity": 0.25,
+          "physical_profile": {
+            "shift_bound_um": 0.235,
+            "edge_sigma_um": 0.09400000000000001,
+            "gap_bound_um": 0.6016,
+            "etch_phase_sigma_rad": 0.0125,
+            "level_offset_bound_rad": 0.0125,
+            "rotation_bound_mrad": 0.125,
+            "wavelength_bound_nm": 0.025
+          },
+          "n": 8,
+          "median_error": 0.20499544624095822,
+          "p95_error": 0.20840587543314923,
+          "median_ratio": 2.3565219420746746,
+          "p95_ratio": 2.395726477446858,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 0.0,
+          "frozen_gain_median_ratio": 2.541640117941119,
+          "eta_median": 0.0018216568677311184,
+          "eta_p05": 0.001787658436085411
+        },
+        {
+          "family": "relative",
+          "severity": 0.5,
+          "physical_profile": {
+            "shift_bound_um": 0.47,
+            "edge_sigma_um": 0.18800000000000003,
+            "gap_bound_um": 1.2032,
+            "etch_phase_sigma_rad": 0.025,
+            "level_offset_bound_rad": 0.025,
+            "rotation_bound_mrad": 0.25,
+            "wavelength_bound_nm": 0.05
+          },
+          "n": 8,
+          "median_error": 0.17029450649587996,
+          "p95_error": 0.17753587115305278,
+          "median_ratio": 1.9576178326450004,
+          "p95_ratio": 2.040860826663188,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 0.0,
+          "frozen_gain_median_ratio": 2.4901171537773346,
+          "eta_median": 0.0016494018180995185,
+          "eta_p05": 0.001553140624199027
+        },
+        {
+          "family": "relative",
+          "severity": 1.0,
+          "physical_profile": {
+            "shift_bound_um": 0.94,
+            "edge_sigma_um": 0.37600000000000006,
+            "gap_bound_um": 2.4064,
+            "etch_phase_sigma_rad": 0.05,
+            "level_offset_bound_rad": 0.05,
+            "rotation_bound_mrad": 0.5,
+            "wavelength_bound_nm": 0.1
+          },
+          "n": 8,
+          "median_error": 0.21102489765837001,
+          "p95_error": 0.24759396738486508,
+          "median_ratio": 2.4258334064235116,
+          "p95_ratio": 2.846212574800016,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 0.0,
+          "frozen_gain_median_ratio": 3.249224403000746,
+          "eta_median": 0.0014728892283165668,
+          "eta_p05": 0.001298254498243346
+        },
+        {
+          "family": "relative",
+          "severity": 2.0,
+          "physical_profile": {
+            "shift_bound_um": 1.88,
+            "edge_sigma_um": 0.7520000000000001,
+            "gap_bound_um": 4.8128,
+            "etch_phase_sigma_rad": 0.1,
+            "level_offset_bound_rad": 0.1,
+            "rotation_bound_mrad": 1.0,
+            "wavelength_bound_nm": 0.2
+          },
+          "n": 8,
+          "median_error": 0.5863383809185905,
+          "p95_error": 0.7280385847960649,
+          "median_ratio": 6.740243675906244,
+          "p95_ratio": 8.369156150582503,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 0.0,
+          "frozen_gain_median_ratio": 6.89035101820856,
+          "eta_median": 0.001399255085057423,
+          "eta_p05": 0.001062525242293793
+        }
+      ],
+      "fine_clean": {
+        "error": 0.26052402815812814,
+        "gain": 26.254883519847155,
+        "eta_mode": 0.001973534578946913,
+        "int4_ratio": 2.9948498859368593
+      },
+      "fine_first_absolute_device": {
+        "error": 0.16295739009506663,
+        "gain": 26.924555125638477,
+        "eta_mode": 0.001924362465176034,
+        "int4_ratio": 1.8732741259572467
+      }
+    },
+    {
+      "condition": {
+        "name": "large_fixed_clean",
+        "scale": 4.0,
+        "gap_strategy": "fixed",
+        "noise_aware": false
+      },
+      "seed": 0,
+      "geometry": {
+        "pitch_um": 15.04,
+        "plate_width_mm": 0.48128,
+        "total_gap_mm": 2.4064
+      },
+      "training_noise": {
+        "etch_sigma": 0.05,
+        "level_offset": 0.05,
+        "shift_px": 0.0625,
+        "rotation_mrad": 0.5,
+        "gap_rel": 0.005,
+        "wavelength_drift": 1e-10,
+        "edge_rounding": 0.025,
+        "enc_amp_sigma": 0.0,
+        "enc_phase_sigma": 0.0,
+        "ref_phase_sigma": 0.0,
+        "enc_bits": 0,
+        "photons": 0.0,
+        "read_noise": 0.0,
+        "adc_bits": 0,
+        "adc_clip": 4.0,
+        "ref_phase_jitter": 0.0,
+        "recalibrate": "scale",
+        "edge_model": "cell"
+      },
+      "physical_training_profile": {
+        "shift_bound_um": 0.94,
+        "edge_sigma_um": 0.37600000000000006,
+        "gap_bound_um": 2.4064,
+        "etch_phase_sigma_rad": 0.05,
+        "level_offset_bound_rad": 0.05,
+        "rotation_bound_mrad": 0.5,
+        "wavelength_bound_nm": 0.1
+      },
+      "compile_seconds": 8.411311372,
+      "clean": {
+        "error": 0.6131567723043184,
+        "gain": -71.9524383583977,
+        "eta_mode": 0.0009201180220186901,
+        "int4_ratio": 7.04853407411016
+      },
+      "noise": [
+        {
+          "family": "absolute",
+          "severity": 0.0,
+          "physical_profile": {
+            "shift_bound_um": 0.0,
+            "edge_sigma_um": 0.0,
+            "gap_bound_um": 0.0,
+            "etch_phase_sigma_rad": 0.0,
+            "level_offset_bound_rad": 0.0,
+            "rotation_bound_mrad": 0.0,
+            "wavelength_bound_nm": 0.0
+          },
+          "n": 8,
+          "median_error": 0.6131567723043184,
+          "p95_error": 0.6131567723043184,
+          "median_ratio": 7.04853407411016,
+          "p95_ratio": 7.04853407411016,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 0.0,
+          "frozen_gain_median_ratio": 7.04853407411016,
+          "eta_median": 0.0009201180220186901,
+          "eta_p05": 0.0009201180220186901
+        },
+        {
+          "family": "absolute",
+          "severity": 0.25,
+          "physical_profile": {
+            "shift_bound_um": 0.235,
+            "edge_sigma_um": 0.09400000000000001,
+            "gap_bound_um": 0.6016,
+            "etch_phase_sigma_rad": 0.0125,
+            "level_offset_bound_rad": 0.0125,
+            "rotation_bound_mrad": 0.125,
+            "wavelength_bound_nm": 0.025
+          },
+          "n": 8,
+          "median_error": 0.6672515235935685,
+          "p95_error": 0.6910425557378347,
+          "median_ratio": 7.670379440442598,
+          "p95_ratio": 7.943868877894138,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 0.0,
+          "frozen_gain_median_ratio": 7.669830363752985,
+          "eta_median": 0.0007378574845121034,
+          "eta_p05": 0.0007197233645791121
+        },
+        {
+          "family": "absolute",
+          "severity": 0.5,
+          "physical_profile": {
+            "shift_bound_um": 0.47,
+            "edge_sigma_um": 0.18800000000000003,
+            "gap_bound_um": 1.2032,
+            "etch_phase_sigma_rad": 0.025,
+            "level_offset_bound_rad": 0.025,
+            "rotation_bound_mrad": 0.25,
+            "wavelength_bound_nm": 0.05
+          },
+          "n": 8,
+          "median_error": 0.7696865711556549,
+          "p95_error": 0.8043675510724404,
+          "median_ratio": 8.847919925579918,
+          "p95_ratio": 9.24659458711602,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 0.0,
+          "frozen_gain_median_ratio": 9.000872151245137,
+          "eta_median": 0.000648264897719511,
+          "eta_p05": 0.0006415676505340023
+        },
+        {
+          "family": "absolute",
+          "severity": 1.0,
+          "physical_profile": {
+            "shift_bound_um": 0.94,
+            "edge_sigma_um": 0.37600000000000006,
+            "gap_bound_um": 2.4064,
+            "etch_phase_sigma_rad": 0.05,
+            "level_offset_bound_rad": 0.05,
+            "rotation_bound_mrad": 0.5,
+            "wavelength_bound_nm": 0.1
+          },
+          "n": 8,
+          "median_error": 0.902790462961877,
+          "p95_error": 0.9275606821092478,
+          "median_ratio": 10.378013629457648,
+          "p95_ratio": 10.662759295769503,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 0.0,
+          "frozen_gain_median_ratio": 11.695584871411233,
+          "eta_median": 0.0006842942506699405,
+          "eta_p05": 0.0006254945582166092
+        },
+        {
+          "family": "absolute",
+          "severity": 2.0,
+          "physical_profile": {
+            "shift_bound_um": 1.88,
+            "edge_sigma_um": 0.7520000000000001,
+            "gap_bound_um": 4.8128,
+            "etch_phase_sigma_rad": 0.1,
+            "level_offset_bound_rad": 0.1,
+            "rotation_bound_mrad": 1.0,
+            "wavelength_bound_nm": 0.2
+          },
+          "n": 8,
+          "median_error": 0.9713194660921625,
+          "p95_error": 0.9900132126990006,
+          "median_ratio": 11.16578771179117,
+          "p95_ratio": 11.380681383169692,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 0.0,
+          "frozen_gain_median_ratio": 16.086238454355563,
+          "eta_median": 0.0011024641920840189,
+          "eta_p05": 0.0008453408168935492
+        },
+        {
+          "family": "relative",
+          "severity": 0.0,
+          "physical_profile": {
+            "shift_bound_um": 0.0,
+            "edge_sigma_um": 0.0,
+            "gap_bound_um": 0.0,
+            "etch_phase_sigma_rad": 0.0,
+            "level_offset_bound_rad": 0.0,
+            "rotation_bound_mrad": 0.0,
+            "wavelength_bound_nm": 0.0
+          },
+          "n": 8,
+          "median_error": 0.6131567723043184,
+          "p95_error": 0.6131567723043184,
+          "median_ratio": 7.04853407411016,
+          "p95_ratio": 7.04853407411016,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 0.0,
+          "frozen_gain_median_ratio": 7.04853407411016,
+          "eta_median": 0.0009201180220186901,
+          "eta_p05": 0.0009201180220186901
+        },
+        {
+          "family": "relative",
+          "severity": 0.25,
+          "physical_profile": {
+            "shift_bound_um": 0.94,
+            "edge_sigma_um": 0.37600000000000006,
+            "gap_bound_um": 0.6016,
+            "etch_phase_sigma_rad": 0.0125,
+            "level_offset_bound_rad": 0.0125,
+            "rotation_bound_mrad": 0.125,
+            "wavelength_bound_nm": 0.025
+          },
+          "n": 8,
+          "median_error": 0.8874552501112134,
+          "p95_error": 0.9198580416112704,
+          "median_ratio": 10.201727930279255,
+          "p95_ratio": 10.574213712546834,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 0.0,
+          "frozen_gain_median_ratio": 11.503336124633492,
+          "eta_median": 0.0006581899306779748,
+          "eta_p05": 0.0005963764340637326
+        },
+        {
+          "family": "relative",
+          "severity": 0.5,
+          "physical_profile": {
+            "shift_bound_um": 1.88,
+            "edge_sigma_um": 0.7520000000000001,
+            "gap_bound_um": 1.2032,
+            "etch_phase_sigma_rad": 0.025,
+            "level_offset_bound_rad": 0.025,
+            "rotation_bound_mrad": 0.25,
+            "wavelength_bound_nm": 0.05
+          },
+          "n": 8,
+          "median_error": 0.9680316052957598,
+          "p95_error": 0.9865934676820721,
+          "median_ratio": 11.127992159493376,
+          "p95_ratio": 11.341369757880123,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 0.0,
+          "frozen_gain_median_ratio": 15.176557983309737,
+          "eta_median": 0.0010000688904971246,
+          "eta_p05": 0.0007974168274475463
+        },
+        {
+          "family": "relative",
+          "severity": 1.0,
+          "physical_profile": {
+            "shift_bound_um": 3.76,
+            "edge_sigma_um": 1.5040000000000002,
+            "gap_bound_um": 2.4064,
+            "etch_phase_sigma_rad": 0.05,
+            "level_offset_bound_rad": 0.05,
+            "rotation_bound_mrad": 0.5,
+            "wavelength_bound_nm": 0.1
+          },
+          "n": 8,
+          "median_error": 0.9952423422414163,
+          "p95_error": 1.0000315162271871,
+          "median_ratio": 11.440792759937395,
+          "p95_ratio": 11.495846634493303,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 0.0,
+          "frozen_gain_median_ratio": 24.341518902416322,
+          "eta_median": 0.0028087035919137924,
+          "eta_p05": 0.001578612569949232
+        },
+        {
+          "family": "relative",
+          "severity": 2.0,
+          "physical_profile": {
+            "shift_bound_um": 7.52,
+            "edge_sigma_um": 3.0080000000000005,
+            "gap_bound_um": 4.8128,
+            "etch_phase_sigma_rad": 0.1,
+            "level_offset_bound_rad": 0.1,
+            "rotation_bound_mrad": 1.0,
+            "wavelength_bound_nm": 0.2
+          },
+          "n": 8,
+          "median_error": 0.9996557424929821,
+          "p95_error": 1.0002679758763124,
+          "median_ratio": 11.491526933416292,
+          "p95_ratio": 11.498564852686913,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 0.0,
+          "frozen_gain_median_ratio": 38.41922405264456,
+          "eta_median": 0.0062927109609658,
+          "eta_p05": 0.004606812583451269
+        }
+      ],
+      "fine_clean": {
+        "error": 0.8632855785341953,
+        "gain": -46.10419586026858,
+        "eta_mode": 0.0007586344908907974,
+        "int4_ratio": 9.923885849157932
+      },
+      "fine_first_absolute_device": {
+        "error": 0.9115400003938531,
+        "gain": -31.83247678259662,
+        "eta_mode": 0.0007225594229058243,
+        "int4_ratio": 10.478593799990898
+      }
+    },
+    {
+      "condition": {
+        "name": "large_fixed_noise_trained",
+        "scale": 4.0,
+        "gap_strategy": "fixed",
+        "noise_aware": true
+      },
+      "seed": 0,
+      "geometry": {
+        "pitch_um": 15.04,
+        "plate_width_mm": 0.48128,
+        "total_gap_mm": 2.4064
+      },
+      "training_noise": {
+        "etch_sigma": 0.05,
+        "level_offset": 0.05,
+        "shift_px": 0.0625,
+        "rotation_mrad": 0.5,
+        "gap_rel": 0.005,
+        "wavelength_drift": 1e-10,
+        "edge_rounding": 0.025,
+        "enc_amp_sigma": 0.0,
+        "enc_phase_sigma": 0.0,
+        "ref_phase_sigma": 0.0,
+        "enc_bits": 0,
+        "photons": 0.0,
+        "read_noise": 0.0,
+        "adc_bits": 0,
+        "adc_clip": 4.0,
+        "ref_phase_jitter": 0.0,
+        "recalibrate": "scale",
+        "edge_model": "cell"
+      },
+      "physical_training_profile": {
+        "shift_bound_um": 0.94,
+        "edge_sigma_um": 0.37600000000000006,
+        "gap_bound_um": 2.4064,
+        "etch_phase_sigma_rad": 0.05,
+        "level_offset_bound_rad": 0.05,
+        "rotation_bound_mrad": 0.5,
+        "wavelength_bound_nm": 0.1
+      },
+      "compile_seconds": 129.885256763,
+      "clean": {
+        "error": 0.7234544217228428,
+        "gain": -36.7662164850147,
+        "eta_mode": 0.0011044288016960873,
+        "int4_ratio": 8.31645897576137
+      },
+      "noise": [
+        {
+          "family": "absolute",
+          "severity": 0.0,
+          "physical_profile": {
+            "shift_bound_um": 0.0,
+            "edge_sigma_um": 0.0,
+            "gap_bound_um": 0.0,
+            "etch_phase_sigma_rad": 0.0,
+            "level_offset_bound_rad": 0.0,
+            "rotation_bound_mrad": 0.0,
+            "wavelength_bound_nm": 0.0
+          },
+          "n": 8,
+          "median_error": 0.7234544217228428,
+          "p95_error": 0.7234544217228428,
+          "median_ratio": 8.31645897576137,
+          "p95_ratio": 8.31645897576137,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 0.0,
+          "frozen_gain_median_ratio": 8.31645897576137,
+          "eta_median": 0.0011044288016960873,
+          "eta_p05": 0.0011044288016960873
+        },
+        {
+          "family": "absolute",
+          "severity": 0.25,
+          "physical_profile": {
+            "shift_bound_um": 0.235,
+            "edge_sigma_um": 0.09400000000000001,
+            "gap_bound_um": 0.6016,
+            "etch_phase_sigma_rad": 0.0125,
+            "level_offset_bound_rad": 0.0125,
+            "rotation_bound_mrad": 0.125,
+            "wavelength_bound_nm": 0.025
+          },
+          "n": 8,
+          "median_error": 0.7031555734168298,
+          "p95_error": 0.7071901842966839,
+          "median_ratio": 8.083113882935558,
+          "p95_ratio": 8.12949368912371,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 0.0,
+          "frozen_gain_median_ratio": 8.19287959823815,
+          "eta_median": 0.0008381329408849649,
+          "eta_p05": 0.0007948340960125663
+        },
+        {
+          "family": "absolute",
+          "severity": 0.5,
+          "physical_profile": {
+            "shift_bound_um": 0.47,
+            "edge_sigma_um": 0.18800000000000003,
+            "gap_bound_um": 1.2032,
+            "etch_phase_sigma_rad": 0.025,
+            "level_offset_bound_rad": 0.025,
+            "rotation_bound_mrad": 0.25,
+            "wavelength_bound_nm": 0.05
+          },
+          "n": 8,
+          "median_error": 0.6943831060603021,
+          "p95_error": 0.7005770976254747,
+          "median_ratio": 7.982270121813702,
+          "p95_ratio": 8.053473054854457,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 0.0,
+          "frozen_gain_median_ratio": 8.2846831227358,
+          "eta_median": 0.0006556040196587145,
+          "eta_p05": 0.0005991268877590608
+        },
+        {
+          "family": "absolute",
+          "severity": 1.0,
+          "physical_profile": {
+            "shift_bound_um": 0.94,
+            "edge_sigma_um": 0.37600000000000006,
+            "gap_bound_um": 2.4064,
+            "etch_phase_sigma_rad": 0.05,
+            "level_offset_bound_rad": 0.05,
+            "rotation_bound_mrad": 0.5,
+            "wavelength_bound_nm": 0.1
+          },
+          "n": 8,
+          "median_error": 0.7264821816273757,
+          "p95_error": 0.740004829768811,
+          "median_ratio": 8.351264542329803,
+          "p95_ratio": 8.50671393227767,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 0.0,
+          "frozen_gain_median_ratio": 8.837235583345075,
+          "eta_median": 0.00046951168126149897,
+          "eta_p05": 0.00042941155611773507
+        },
+        {
+          "family": "absolute",
+          "severity": 2.0,
+          "physical_profile": {
+            "shift_bound_um": 1.88,
+            "edge_sigma_um": 0.7520000000000001,
+            "gap_bound_um": 4.8128,
+            "etch_phase_sigma_rad": 0.1,
+            "level_offset_bound_rad": 0.1,
+            "rotation_bound_mrad": 1.0,
+            "wavelength_bound_nm": 0.2
+          },
+          "n": 8,
+          "median_error": 0.897804682816925,
+          "p95_error": 0.9082778145108034,
+          "median_ratio": 10.320699671877687,
+          "p95_ratio": 10.441093393257487,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 0.0,
+          "frozen_gain_median_ratio": 10.329209134789297,
+          "eta_median": 0.00046655866394430644,
+          "eta_p05": 0.0004124818387339435
+        },
+        {
+          "family": "relative",
+          "severity": 0.0,
+          "physical_profile": {
+            "shift_bound_um": 0.0,
+            "edge_sigma_um": 0.0,
+            "gap_bound_um": 0.0,
+            "etch_phase_sigma_rad": 0.0,
+            "level_offset_bound_rad": 0.0,
+            "rotation_bound_mrad": 0.0,
+            "wavelength_bound_nm": 0.0
+          },
+          "n": 8,
+          "median_error": 0.7234544217228428,
+          "p95_error": 0.7234544217228428,
+          "median_ratio": 8.31645897576137,
+          "p95_ratio": 8.31645897576137,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 0.0,
+          "frozen_gain_median_ratio": 8.31645897576137,
+          "eta_median": 0.0011044288016960873,
+          "eta_p05": 0.0011044288016960873
+        },
+        {
+          "family": "relative",
+          "severity": 0.25,
+          "physical_profile": {
+            "shift_bound_um": 0.94,
+            "edge_sigma_um": 0.37600000000000006,
+            "gap_bound_um": 0.6016,
+            "etch_phase_sigma_rad": 0.0125,
+            "level_offset_bound_rad": 0.0125,
+            "rotation_bound_mrad": 0.125,
+            "wavelength_bound_nm": 0.025
+          },
+          "n": 8,
+          "median_error": 0.70968944962924,
+          "p95_error": 0.7281904599966551,
+          "median_ratio": 8.158223954616107,
+          "p95_ratio": 8.370902029572553,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 0.0,
+          "frozen_gain_median_ratio": 8.767837957518735,
+          "eta_median": 0.0004510309264284056,
+          "eta_p05": 0.00041923139516330805
+        },
+        {
+          "family": "relative",
+          "severity": 0.5,
+          "physical_profile": {
+            "shift_bound_um": 1.88,
+            "edge_sigma_um": 0.7520000000000001,
+            "gap_bound_um": 1.2032,
+            "etch_phase_sigma_rad": 0.025,
+            "level_offset_bound_rad": 0.025,
+            "rotation_bound_mrad": 0.25,
+            "wavelength_bound_nm": 0.05
+          },
+          "n": 8,
+          "median_error": 0.8755537185205104,
+          "p95_error": 0.900136746121838,
+          "median_ratio": 10.064914060253965,
+          "p95_ratio": 10.347507869079662,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 0.0,
+          "frozen_gain_median_ratio": 10.1261260607936,
+          "eta_median": 0.0004255534077195794,
+          "eta_p05": 0.000375313808059698
+        },
+        {
+          "family": "relative",
+          "severity": 1.0,
+          "physical_profile": {
+            "shift_bound_um": 3.76,
+            "edge_sigma_um": 1.5040000000000002,
+            "gap_bound_um": 2.4064,
+            "etch_phase_sigma_rad": 0.05,
+            "level_offset_bound_rad": 0.05,
+            "rotation_bound_mrad": 0.5,
+            "wavelength_bound_nm": 0.1
+          },
+          "n": 8,
+          "median_error": 0.9922096844136001,
+          "p95_error": 0.9977058157695902,
+          "median_ratio": 11.405930889368557,
+          "p95_ratio": 11.46911158130301,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 0.0,
+          "frozen_gain_median_ratio": 12.77756808459427,
+          "eta_median": 0.000921797836149686,
+          "eta_p05": 0.0007109499160494949
+        },
+        {
+          "family": "relative",
+          "severity": 2.0,
+          "physical_profile": {
+            "shift_bound_um": 7.52,
+            "edge_sigma_um": 3.0080000000000005,
+            "gap_bound_um": 4.8128,
+            "etch_phase_sigma_rad": 0.1,
+            "level_offset_bound_rad": 0.1,
+            "rotation_bound_mrad": 1.0,
+            "wavelength_bound_nm": 0.2
+          },
+          "n": 8,
+          "median_error": 0.9991374073580099,
+          "p95_error": 1.0000159687550485,
+          "median_ratio": 11.485568419989246,
+          "p95_ratio": 11.495667908770804,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 0.0,
+          "frozen_gain_median_ratio": 17.868061420579682,
+          "eta_median": 0.0033022870450867595,
+          "eta_p05": 0.0025995615679048375
+        }
+      ],
+      "fine_clean": {
+        "error": 0.8059283662551141,
+        "gain": -38.582315293061,
+        "eta_mode": 0.0007370599752184127,
+        "int4_ratio": 9.264536913606387
+      },
+      "fine_first_absolute_device": {
+        "error": 0.7726784451431624,
+        "gain": -52.52241852718356,
+        "eta_mode": 0.0004711806242395617,
+        "int4_ratio": 8.882312966151154
+      }
+    },
+    {
+      "condition": {
+        "name": "large_quadratic_clean",
+        "scale": 4.0,
+        "gap_strategy": "quadratic",
+        "noise_aware": false
+      },
+      "seed": 0,
+      "geometry": {
+        "pitch_um": 15.04,
+        "plate_width_mm": 0.48128,
+        "total_gap_mm": 38.5024
+      },
+      "training_noise": {
+        "etch_sigma": 0.05,
+        "level_offset": 0.05,
+        "shift_px": 0.0625,
+        "rotation_mrad": 0.5,
+        "gap_rel": 0.0003125,
+        "wavelength_drift": 1e-10,
+        "edge_rounding": 0.025,
+        "enc_amp_sigma": 0.0,
+        "enc_phase_sigma": 0.0,
+        "ref_phase_sigma": 0.0,
+        "enc_bits": 0,
+        "photons": 0.0,
+        "read_noise": 0.0,
+        "adc_bits": 0,
+        "adc_clip": 4.0,
+        "ref_phase_jitter": 0.0,
+        "recalibrate": "scale",
+        "edge_model": "cell"
+      },
+      "physical_training_profile": {
+        "shift_bound_um": 0.94,
+        "edge_sigma_um": 0.37600000000000006,
+        "gap_bound_um": 2.4064,
+        "etch_phase_sigma_rad": 0.05,
+        "level_offset_bound_rad": 0.05,
+        "rotation_bound_mrad": 0.5,
+        "wavelength_bound_nm": 0.1
+      },
+      "compile_seconds": 8.595372364000013,
+      "clean": {
+        "error": 0.07715349764419024,
+        "gain": 38.715637670758284,
+        "eta_mode": 0.0010266354294601817,
+        "int4_ratio": 0.8869168239602314
+      },
+      "noise": [
+        {
+          "family": "absolute",
+          "severity": 0.0,
+          "physical_profile": {
+            "shift_bound_um": 0.0,
+            "edge_sigma_um": 0.0,
+            "gap_bound_um": 0.0,
+            "etch_phase_sigma_rad": 0.0,
+            "level_offset_bound_rad": 0.0,
+            "rotation_bound_mrad": 0.0,
+            "wavelength_bound_nm": 0.0
+          },
+          "n": 8,
+          "median_error": 0.07715349764419024,
+          "p95_error": 0.07715349764419024,
+          "median_ratio": 0.8869168239602314,
+          "p95_ratio": 0.8869168239602314,
+          "fraction_matching_int4": 1.0,
+          "fraction_g2_screen": 1.0,
+          "frozen_gain_median_ratio": 0.8869168239602314,
+          "eta_median": 0.0010266354294601817,
+          "eta_p05": 0.0010266354294601817
+        },
+        {
+          "family": "absolute",
+          "severity": 0.25,
+          "physical_profile": {
+            "shift_bound_um": 0.235,
+            "edge_sigma_um": 0.09400000000000001,
+            "gap_bound_um": 0.6016,
+            "etch_phase_sigma_rad": 0.0125,
+            "level_offset_bound_rad": 0.0125,
+            "rotation_bound_mrad": 0.125,
+            "wavelength_bound_nm": 0.025
+          },
+          "n": 8,
+          "median_error": 0.08603050168805348,
+          "p95_error": 0.08882047198351097,
+          "median_ratio": 0.9889622849343286,
+          "p95_ratio": 1.0210343447753756,
+          "fraction_matching_int4": 0.5,
+          "fraction_g2_screen": 1.0,
+          "frozen_gain_median_ratio": 1.114927373364593,
+          "eta_median": 0.0009281831756912596,
+          "eta_p05": 0.000925832786621551
+        },
+        {
+          "family": "absolute",
+          "severity": 0.5,
+          "physical_profile": {
+            "shift_bound_um": 0.47,
+            "edge_sigma_um": 0.18800000000000003,
+            "gap_bound_um": 1.2032,
+            "etch_phase_sigma_rad": 0.025,
+            "level_offset_bound_rad": 0.025,
+            "rotation_bound_mrad": 0.25,
+            "wavelength_bound_nm": 0.05
+          },
+          "n": 8,
+          "median_error": 0.10621975487724714,
+          "p95_error": 0.11267978421245277,
+          "median_ratio": 1.2210475288109808,
+          "p95_ratio": 1.295308694871052,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 1.0,
+          "frozen_gain_median_ratio": 1.5661893917174543,
+          "eta_median": 0.0008423556765773637,
+          "eta_p05": 0.0008369104370171736
+        },
+        {
+          "family": "absolute",
+          "severity": 1.0,
+          "physical_profile": {
+            "shift_bound_um": 0.94,
+            "edge_sigma_um": 0.37600000000000006,
+            "gap_bound_um": 2.4064,
+            "etch_phase_sigma_rad": 0.05,
+            "level_offset_bound_rad": 0.05,
+            "rotation_bound_mrad": 0.5,
+            "wavelength_bound_nm": 0.1
+          },
+          "n": 8,
+          "median_error": 0.16460237145151063,
+          "p95_error": 0.17948281189195994,
+          "median_ratio": 1.892183983380165,
+          "p95_ratio": 2.0632418534385875,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 0.0,
+          "frozen_gain_median_ratio": 2.5985003939222584,
+          "eta_median": 0.000702452484080902,
+          "eta_p05": 0.0006899591135148092
+        },
+        {
+          "family": "absolute",
+          "severity": 2.0,
+          "physical_profile": {
+            "shift_bound_um": 1.88,
+            "edge_sigma_um": 0.7520000000000001,
+            "gap_bound_um": 4.8128,
+            "etch_phase_sigma_rad": 0.1,
+            "level_offset_bound_rad": 0.1,
+            "rotation_bound_mrad": 1.0,
+            "wavelength_bound_nm": 0.2
+          },
+          "n": 8,
+          "median_error": 0.3138305293762998,
+          "p95_error": 0.34195601860721125,
+          "median_ratio": 3.607633935921055,
+          "p95_ratio": 3.9309500569353832,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 0.0,
+          "frozen_gain_median_ratio": 4.556499132927556,
+          "eta_median": 0.0005195199441447754,
+          "eta_p05": 0.0004949716874636221
+        },
+        {
+          "family": "relative",
+          "severity": 0.0,
+          "physical_profile": {
+            "shift_bound_um": 0.0,
+            "edge_sigma_um": 0.0,
+            "gap_bound_um": 0.0,
+            "etch_phase_sigma_rad": 0.0,
+            "level_offset_bound_rad": 0.0,
+            "rotation_bound_mrad": 0.0,
+            "wavelength_bound_nm": 0.0
+          },
+          "n": 8,
+          "median_error": 0.07715349764419024,
+          "p95_error": 0.07715349764419024,
+          "median_ratio": 0.8869168239602314,
+          "p95_ratio": 0.8869168239602314,
+          "fraction_matching_int4": 1.0,
+          "fraction_g2_screen": 1.0,
+          "frozen_gain_median_ratio": 0.8869168239602314,
+          "eta_median": 0.0010266354294601817,
+          "eta_p05": 0.0010266354294601817
+        },
+        {
+          "family": "relative",
+          "severity": 0.25,
+          "physical_profile": {
+            "shift_bound_um": 0.94,
+            "edge_sigma_um": 0.37600000000000006,
+            "gap_bound_um": 9.6256,
+            "etch_phase_sigma_rad": 0.0125,
+            "level_offset_bound_rad": 0.0125,
+            "rotation_bound_mrad": 0.125,
+            "wavelength_bound_nm": 0.025
+          },
+          "n": 8,
+          "median_error": 0.15487248176906165,
+          "p95_error": 0.1735653555418599,
+          "median_ratio": 1.7803341889037265,
+          "p95_ratio": 1.9952178266322118,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 0.0,
+          "frozen_gain_median_ratio": 2.475516440979443,
+          "eta_median": 0.0007165267564827574,
+          "eta_p05": 0.0006966973228715211
+        },
+        {
+          "family": "relative",
+          "severity": 0.5,
+          "physical_profile": {
+            "shift_bound_um": 1.88,
+            "edge_sigma_um": 0.7520000000000001,
+            "gap_bound_um": 19.2512,
+            "etch_phase_sigma_rad": 0.025,
+            "level_offset_bound_rad": 0.025,
+            "rotation_bound_mrad": 0.25,
+            "wavelength_bound_nm": 0.05
+          },
+          "n": 8,
+          "median_error": 0.2856191582743813,
+          "p95_error": 0.32897957901862696,
+          "median_ratio": 3.283330561203459,
+          "p95_ratio": 3.7817795988532974,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 0.0,
+          "frozen_gain_median_ratio": 4.2669319462507955,
+          "eta_median": 0.0005467307321167683,
+          "eta_p05": 0.0005119882606293034
+        },
+        {
+          "family": "relative",
+          "severity": 1.0,
+          "physical_profile": {
+            "shift_bound_um": 3.76,
+            "edge_sigma_um": 1.5040000000000002,
+            "gap_bound_um": 38.5024,
+            "etch_phase_sigma_rad": 0.05,
+            "level_offset_bound_rad": 0.05,
+            "rotation_bound_mrad": 0.5,
+            "wavelength_bound_nm": 0.1
+          },
+          "n": 8,
+          "median_error": 0.5880795591599943,
+          "p95_error": 0.6808279311862797,
+          "median_ratio": 6.760259363113795,
+          "p95_ratio": 7.826446821320744,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 0.0,
+          "frozen_gain_median_ratio": 7.277551518940044,
+          "eta_median": 0.0004264260902157799,
+          "eta_p05": 0.0004136089238918949
+        },
+        {
+          "family": "relative",
+          "severity": 2.0,
+          "physical_profile": {
+            "shift_bound_um": 7.52,
+            "edge_sigma_um": 3.0080000000000005,
+            "gap_bound_um": 77.0048,
+            "etch_phase_sigma_rad": 0.1,
+            "level_offset_bound_rad": 0.1,
+            "rotation_bound_mrad": 1.0,
+            "wavelength_bound_nm": 0.2
+          },
+          "n": 8,
+          "median_error": 0.9661476831579756,
+          "p95_error": 0.9830294486188499,
+          "median_ratio": 11.106335562060327,
+          "p95_ratio": 11.300399632550688,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 0.0,
+          "frozen_gain_median_ratio": 11.904668555235828,
+          "eta_median": 0.0007065465761994475,
+          "eta_p05": 0.0006342162641492335
+        }
+      ],
+      "fine_clean": {
+        "error": 0.08060154561346615,
+        "gain": 40.87884891793439,
+        "eta_mode": 0.0009225640333115529,
+        "int4_ratio": 0.9265538053952914
+      },
+      "fine_first_absolute_device": {
+        "error": 0.13586188518532166,
+        "gain": 45.75311713742372,
+        "eta_mode": 0.0007413152795188199,
+        "int4_ratio": 1.5617981735775368
+      }
+    },
+    {
+      "condition": {
+        "name": "large_quadratic_noise_trained",
+        "scale": 4.0,
+        "gap_strategy": "quadratic",
+        "noise_aware": true
+      },
+      "seed": 0,
+      "geometry": {
+        "pitch_um": 15.04,
+        "plate_width_mm": 0.48128,
+        "total_gap_mm": 38.5024
+      },
+      "training_noise": {
+        "etch_sigma": 0.05,
+        "level_offset": 0.05,
+        "shift_px": 0.0625,
+        "rotation_mrad": 0.5,
+        "gap_rel": 0.0003125,
+        "wavelength_drift": 1e-10,
+        "edge_rounding": 0.025,
+        "enc_amp_sigma": 0.0,
+        "enc_phase_sigma": 0.0,
+        "ref_phase_sigma": 0.0,
+        "enc_bits": 0,
+        "photons": 0.0,
+        "read_noise": 0.0,
+        "adc_bits": 0,
+        "adc_clip": 4.0,
+        "ref_phase_jitter": 0.0,
+        "recalibrate": "scale",
+        "edge_model": "cell"
+      },
+      "physical_training_profile": {
+        "shift_bound_um": 0.94,
+        "edge_sigma_um": 0.37600000000000006,
+        "gap_bound_um": 2.4064,
+        "etch_phase_sigma_rad": 0.05,
+        "level_offset_bound_rad": 0.05,
+        "rotation_bound_mrad": 0.5,
+        "wavelength_bound_nm": 0.1
+      },
+      "compile_seconds": 154.42448733000003,
+      "clean": {
+        "error": 0.10120630880524785,
+        "gain": 32.588216204838055,
+        "eta_mode": 0.0012978417827982402,
+        "int4_ratio": 1.1634155379998898
+      },
+      "noise": [
+        {
+          "family": "absolute",
+          "severity": 0.0,
+          "physical_profile": {
+            "shift_bound_um": 0.0,
+            "edge_sigma_um": 0.0,
+            "gap_bound_um": 0.0,
+            "etch_phase_sigma_rad": 0.0,
+            "level_offset_bound_rad": 0.0,
+            "rotation_bound_mrad": 0.0,
+            "wavelength_bound_nm": 0.0
+          },
+          "n": 8,
+          "median_error": 0.10120630880524785,
+          "p95_error": 0.10120630880524785,
+          "median_ratio": 1.1634155379998898,
+          "p95_ratio": 1.1634155379998898,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 1.0,
+          "frozen_gain_median_ratio": 1.1634155379998898,
+          "eta_median": 0.0012978417827982402,
+          "eta_p05": 0.0012978417827982402
+        },
+        {
+          "family": "absolute",
+          "severity": 0.25,
+          "physical_profile": {
+            "shift_bound_um": 0.235,
+            "edge_sigma_um": 0.09400000000000001,
+            "gap_bound_um": 0.6016,
+            "etch_phase_sigma_rad": 0.0125,
+            "level_offset_bound_rad": 0.0125,
+            "rotation_bound_mrad": 0.125,
+            "wavelength_bound_nm": 0.025
+          },
+          "n": 8,
+          "median_error": 0.090196669010127,
+          "p95_error": 0.09217730231836148,
+          "median_ratio": 1.036854396143866,
+          "p95_ratio": 1.0596227353223486,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 1.0,
+          "frozen_gain_median_ratio": 1.1665431570948503,
+          "eta_median": 0.0011926333122822628,
+          "eta_p05": 0.0011857573770267475
+        },
+        {
+          "family": "absolute",
+          "severity": 0.5,
+          "physical_profile": {
+            "shift_bound_um": 0.47,
+            "edge_sigma_um": 0.18800000000000003,
+            "gap_bound_um": 1.2032,
+            "etch_phase_sigma_rad": 0.025,
+            "level_offset_bound_rad": 0.025,
+            "rotation_bound_mrad": 0.25,
+            "wavelength_bound_nm": 0.05
+          },
+          "n": 8,
+          "median_error": 0.08534573769612737,
+          "p95_error": 0.08885633176040951,
+          "median_ratio": 0.981090591188411,
+          "p95_ratio": 1.0214465702791558,
+          "fraction_matching_int4": 0.625,
+          "fraction_g2_screen": 1.0,
+          "frozen_gain_median_ratio": 1.401090348522223,
+          "eta_median": 0.0010976378752783895,
+          "eta_p05": 0.0010872486312695133
+        },
+        {
+          "family": "absolute",
+          "severity": 1.0,
+          "physical_profile": {
+            "shift_bound_um": 0.94,
+            "edge_sigma_um": 0.37600000000000006,
+            "gap_bound_um": 2.4064,
+            "etch_phase_sigma_rad": 0.05,
+            "level_offset_bound_rad": 0.05,
+            "rotation_bound_mrad": 0.5,
+            "wavelength_bound_nm": 0.1
+          },
+          "n": 8,
+          "median_error": 0.09845403928961019,
+          "p95_error": 0.10292086373952573,
+          "median_ratio": 1.131776866882875,
+          "p95_ratio": 1.183125177397289,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 1.0,
+          "frozen_gain_median_ratio": 2.1124821850147937,
+          "eta_median": 0.0009346984367852526,
+          "eta_p05": 0.0009236906382320758
+        },
+        {
+          "family": "absolute",
+          "severity": 2.0,
+          "physical_profile": {
+            "shift_bound_um": 1.88,
+            "edge_sigma_um": 0.7520000000000001,
+            "gap_bound_um": 4.8128,
+            "etch_phase_sigma_rad": 0.1,
+            "level_offset_bound_rad": 0.1,
+            "rotation_bound_mrad": 1.0,
+            "wavelength_bound_nm": 0.2
+          },
+          "n": 8,
+          "median_error": 0.18680050031806045,
+          "p95_error": 0.19856204905117064,
+          "median_ratio": 2.1473622261472682,
+          "p95_ratio": 2.282566925425203,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 0.0,
+          "frozen_gain_median_ratio": 3.6364902679098705,
+          "eta_median": 0.0007132132559816008,
+          "eta_p05": 0.0006800533180020313
+        },
+        {
+          "family": "relative",
+          "severity": 0.0,
+          "physical_profile": {
+            "shift_bound_um": 0.0,
+            "edge_sigma_um": 0.0,
+            "gap_bound_um": 0.0,
+            "etch_phase_sigma_rad": 0.0,
+            "level_offset_bound_rad": 0.0,
+            "rotation_bound_mrad": 0.0,
+            "wavelength_bound_nm": 0.0
+          },
+          "n": 8,
+          "median_error": 0.10120630880524785,
+          "p95_error": 0.10120630880524785,
+          "median_ratio": 1.1634155379998898,
+          "p95_ratio": 1.1634155379998898,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 1.0,
+          "frozen_gain_median_ratio": 1.1634155379998898,
+          "eta_median": 0.0012978417827982402,
+          "eta_p05": 0.0012978417827982402
+        },
+        {
+          "family": "relative",
+          "severity": 0.25,
+          "physical_profile": {
+            "shift_bound_um": 0.94,
+            "edge_sigma_um": 0.37600000000000006,
+            "gap_bound_um": 9.6256,
+            "etch_phase_sigma_rad": 0.0125,
+            "level_offset_bound_rad": 0.0125,
+            "rotation_bound_mrad": 0.125,
+            "wavelength_bound_nm": 0.025
+          },
+          "n": 8,
+          "median_error": 0.08811085842318145,
+          "p95_error": 0.09568328049976639,
+          "median_ratio": 1.012876993205016,
+          "p95_ratio": 1.0999256526037617,
+          "fraction_matching_int4": 0.375,
+          "fraction_g2_screen": 1.0,
+          "frozen_gain_median_ratio": 1.9789772842452213,
+          "eta_median": 0.0009498956352371863,
+          "eta_p05": 0.0009289314091250978
+        },
+        {
+          "family": "relative",
+          "severity": 0.5,
+          "physical_profile": {
+            "shift_bound_um": 1.88,
+            "edge_sigma_um": 0.7520000000000001,
+            "gap_bound_um": 19.2512,
+            "etch_phase_sigma_rad": 0.025,
+            "level_offset_bound_rad": 0.025,
+            "rotation_bound_mrad": 0.25,
+            "wavelength_bound_nm": 0.05
+          },
+          "n": 8,
+          "median_error": 0.15881016682437082,
+          "p95_error": 0.17972667599452818,
+          "median_ratio": 1.8255997857936617,
+          "p95_ratio": 2.0660451894107967,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 0.25,
+          "frozen_gain_median_ratio": 3.4256135002538697,
+          "eta_median": 0.0007364961738200095,
+          "eta_p05": 0.0006999788269656664
+        },
+        {
+          "family": "relative",
+          "severity": 1.0,
+          "physical_profile": {
+            "shift_bound_um": 3.76,
+            "edge_sigma_um": 1.5040000000000002,
+            "gap_bound_um": 38.5024,
+            "etch_phase_sigma_rad": 0.05,
+            "level_offset_bound_rad": 0.05,
+            "rotation_bound_mrad": 0.5,
+            "wavelength_bound_nm": 0.1
+          },
+          "n": 8,
+          "median_error": 0.4154134677235287,
+          "p95_error": 0.4733304091881977,
+          "median_ratio": 4.775379012922844,
+          "p95_ratio": 5.441162306562065,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 0.0,
+          "frozen_gain_median_ratio": 6.220223375511487,
+          "eta_median": 0.0005407694318400318,
+          "eta_p05": 0.0005014330302440959
+        },
+        {
+          "family": "relative",
+          "severity": 2.0,
+          "physical_profile": {
+            "shift_bound_um": 7.52,
+            "edge_sigma_um": 3.0080000000000005,
+            "gap_bound_um": 77.0048,
+            "etch_phase_sigma_rad": 0.1,
+            "level_offset_bound_rad": 0.1,
+            "rotation_bound_mrad": 1.0,
+            "wavelength_bound_nm": 0.2
+          },
+          "n": 8,
+          "median_error": 0.937231869152628,
+          "p95_error": 0.9587060832815344,
+          "median_ratio": 10.773934274977798,
+          "p95_ratio": 11.020790767214683,
+          "fraction_matching_int4": 0.0,
+          "fraction_g2_screen": 0.0,
+          "frozen_gain_median_ratio": 10.97117188545363,
+          "eta_median": 0.0007121415933135969,
+          "eta_p05": 0.00061669190090161
+        }
+      ],
+      "fine_clean": {
+        "error": 0.10017107861125192,
+        "gain": 34.33002907717736,
+        "eta_mode": 0.0011718713823455891,
+        "int4_ratio": 1.1515150655163102
+      },
+      "fine_first_absolute_device": {
+        "error": 0.08759157243665845,
+        "gain": 38.023178406548006,
+        "eta_mode": 0.0009695029792137596,
+        "int4_ratio": 1.006907549278857
+      }
+    }
+  ],
+  "data_sources": {
+    "data/matrices/smollm2/L15_q_proj.pt": "8fd62cf985daf4837113f6f55099d60e9c9266618cedb9b931ea4cb08a06b9d5",
+    "data/acts/smollm2/L15_attn_in_train.pt": "0b800fc8c37628ed882eb0fe132192003b07ac00aa2c8ee1d3cf02da04900a27",
+    "data/acts/smollm2/L15_attn_in_eval.pt": "2bdc89a6f53abe633557f8f5fc452c20aa514974f2536213359c93cf25971701"
+  },
+  "caveats": [
+    "Scalar thin-plate model; no thick-plate or hardware validation.",
+    "Pilot: one compile seed and eight device draws cannot establish robustness or production yield.",
+    "Error profiles are dimensional test hypotheses, not measured fabrication specifications.",
+    "No encoder, ADC or shot noise in this assay; it isolates the glass construction problem.",
+    "Noise-aware designs train on the absolute-error family. The relative-error family is an out-of-distribution stress test.",
+    "Only a small real matrix block is compiled. Full 576x576 confirmation remains a later test.",
+    "Reserved validation vectors are not scored in the screening table."
+  ],
+  "seconds": 440.2762076854706,
+  "created_utc": "2026-11-15T12:32:52.304756+00:00"
+}

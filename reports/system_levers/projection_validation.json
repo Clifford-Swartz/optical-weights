@@ -1,0 +1,47 @@
+{
+  "full_matrix_shape": [
+    576,
+    576
+  ],
+  "compiled_tiles": 81,
+  "all_weights_covered": true,
+  "reference_transfer_evaluations": 648,
+  "common_int4_reference": true,
+  "common_calibration": true,
+  "files_verified": 109,
+  "model_predicted_tokens": 303831,
+  "model_scope": "All weights of layer-15 q_proj; other projections and layers digital.",
+  "compiler_budgets": "Different per reported protocol; results do not establish an architecture optimum.",
+  "hardware_measurements": 0,
+  "analog_adc_reduction_factor": 9.0,
+  "additional_interface_operating_points": 24,
+  "higher_precision_model_variants": 2,
+  "window_checks": {
+    "mono": {
+      "kind": "mono",
+      "oversample": 4,
+      "pad_factor": 4,
+      "device": 0,
+      "int4_ratio": 1.0268880219778138,
+      "passes": false,
+      "no_retraining": true,
+      "same_device_seeds": true,
+      "hardware_measurements": 0
+    },
+    "tiled": {
+      "kind": "tiled",
+      "oversample": 4,
+      "pad_factor": 4,
+      "device": 0,
+      "int4_ratio": 0.5869550330972456,
+      "passes": true,
+      "no_retraining": true,
+      "same_device_seeds": true,
+      "hardware_measurements": 0
+    }
+  },
+  "phase_artifact_sha256": {
+    "runs/_projection_tiles/d10bf9d53dca/all_phases.npy": "f27ee1f9c727892d90abb457f23c16a05fb1d703dce57a57542685ee85351767",
+    "runs/_projection_monolith/5c24664bab36/state.pt": "b8251681680c0f883013d0e3760550ed7ce8c5ce7e8595173c091ef23781f837"
+  }
+}

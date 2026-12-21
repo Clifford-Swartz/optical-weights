@@ -1,0 +1,16 @@
+{
+  "section": "all",
+  "seconds": 88.88599610328674,
+  "script_sha256": "61ba9a698059bb572be51543b32e4b765bf03d86ed3b17df1664bcb68e1d1411",
+  "sharing_sha256": "c3ab63bd26df1225c1de468ca6aacd460dfed3b37302cde216628bd28b644637",
+  "levers_sha256": "b58d05b4c8e0b2eda69cf1cb0a945935b10b9da681e5145ce4d99993d34655ae",
+  "torch": "2.9.1+rocm6.4",
+  "numpy": "2.5.4",
+  "hardware_measurements": 0,
+  "provenance": {
+    "created_utc": "2026-11-15T11:52:44.948016+00:00",
+    "study_script_sha256": "61ba9a698059bb572be51543b32e4b765bf03d86ed3b17df1664bcb68e1d1411",
+    "levers_sha256": "b58d05b4c8e0b2eda69cf1cb0a945935b10b9da681e5145ce4d99993d34655ae",
+    "sharing_sha256": "c3ab63bd26df1225c1de468ca6aacd460dfed3b37302cde216628bd28b644637"
+  }
+}

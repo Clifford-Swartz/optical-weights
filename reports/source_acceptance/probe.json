@@ -1,0 +1,404 @@
+{
+  "schema": 1,
+  "stage": "probe",
+  "run_dir": "runs/capacity_smollm_q/24e9d8efd1",
+  "seed": 724,
+  "samples": 128,
+  "n_calibration": 64,
+  "n_validation": 64,
+  "validation_indices": [
+    476,
+    1112,
+    1941,
+    756,
+    365,
+    448,
+    400,
+    1504,
+    898,
+    380,
+    2007,
+    1945,
+    291,
+    376,
+    637,
+    407,
+    676,
+    1376,
+    561,
+    1637,
+    653,
+    1540,
+    394,
+    1565,
+    1295,
+    957,
+    1956,
+    1758,
+    1927,
+    16,
+    422,
+    318,
+    1672,
+    750,
+    1224,
+    235,
+    1006,
+    232,
+    54,
+    1944,
+    1279,
+    1197,
+    1776,
+    472,
+    442,
+    1304,
+    808,
+    1781,
+    1049,
+    1849,
+    1606,
+    303,
+    1457,
+    879,
+    1078,
+    1665,
+    18,
+    292,
+    1873,
+    1308,
+    1823,
+    857,
+    1145,
+    1129
+  ],
+  "int4_rtn_validation_error": 0.09013173667834459,
+  "saved_matrix_reproduction_relative_error": 1.7885537862363618e-07,
+  "wavelength_m": 9.4e-07,
+  "oversample": 4,
+  "azimuths": 2,
+  "records": [
+    {
+      "offset_nm": 0.0,
+      "sx": 0.0,
+      "sy": 0.0,
+      "eta_region": 0.0015865381573085277,
+      "fixed": {
+        "error": 0.04907138608532284,
+        "fixed_gain_error": 0.049071386053735226,
+        "gain": -571.9608885679404,
+        "eta_signal": 9.009936729044362e-05,
+        "output_energy_ratio": 0.9983463200842938
+      },
+      "cotilt": {
+        "error": 0.04907138608532284,
+        "fixed_gain_error": 0.049071386053735226,
+        "gain": -571.9608885679404,
+        "eta_signal": 9.009936729044362e-05,
+        "output_energy_ratio": 0.9983463200842938
+      }
+    },
+    {
+      "offset_nm": -10,
+      "sx": 0.0,
+      "sy": 0.0,
+      "eta_region": 0.0017059402124329308,
+      "fixed": {
+        "error": 0.9976812003545249,
+        "fixed_gain_error": 1.097884840761248,
+        "gain": 110.81057605894686,
+        "eta_signal": 1.3717276258713294e-05,
+        "output_energy_ratio": 0.005705019408912811
+      },
+      "cotilt": {
+        "error": 0.9976812003545249,
+        "fixed_gain_error": 1.097884840761248,
+        "gain": 110.81057605894686,
+        "eta_signal": 1.3717276258713294e-05,
+        "output_energy_ratio": 0.005705019408912811
+      }
+    },
+    {
+      "offset_nm": -1,
+      "sx": 0.0,
+      "sy": 0.0,
+      "eta_region": 0.0015931541824490778,
+      "fixed": {
+        "error": 0.28445759961616945,
+        "fixed_gain_error": 0.3306827402725297,
+        "gain": -695.4427894972802,
+        "eta_signal": 5.6331698100094245e-05,
+        "output_energy_ratio": 0.92278914297074
+      },
+      "cotilt": {
+        "error": 0.28445759961616945,
+        "fixed_gain_error": 0.3306827402725297,
+        "gain": -695.4427894972802,
+        "eta_signal": 5.6331698100094245e-05,
+        "output_energy_ratio": 0.92278914297074
+      }
+    },
+    {
+      "offset_nm": -0.1,
+      "sx": 0.0,
+      "sy": 0.0,
+      "eta_region": 0.0015872693574185506,
+      "fixed": {
+        "error": 0.054539337971355094,
+        "fixed_gain_error": 0.05455741842664088,
+        "gain": -573.0018881549726,
+        "eta_signal": 8.971888223898339e-05,
+        "output_energy_ratio": 0.9977523888900148
+      },
+      "cotilt": {
+        "error": 0.054539337971355094,
+        "fixed_gain_error": 0.05455741842664088,
+        "gain": -573.0018881549726,
+        "eta_signal": 8.971888223898339e-05,
+        "output_energy_ratio": 0.9977523888900148
+      }
+    },
+    {
+      "offset_nm": 0.1,
+      "sx": 0.0,
+      "sy": 0.0,
+      "eta_region": 0.0015857921300619466,
+      "fixed": {
+        "error": 0.05432055726576189,
+        "fixed_gain_error": 0.05435717446831715,
+        "gain": -573.3799653118357,
+        "eta_signal": 8.961485870988518e-05,
+        "output_energy_ratio": 0.997911134262142
+      },
+      "cotilt": {
+        "error": 0.05432055726576189,
+        "fixed_gain_error": 0.05435717446831715,
+        "gain": -573.3799653118357,
+        "eta_signal": 8.961485870988518e-05,
+        "output_energy_ratio": 0.997911134262142
+      }
+    },
+    {
+      "offset_nm": 1,
+      "sx": 0.0,
+      "sy": 0.0,
+      "eta_region": 0.0015786678471569873,
+      "fixed": {
+        "error": 0.2866933921171435,
+        "fixed_gain_error": 0.3333757083950841,
+        "gain": -697.5627097182453,
+        "eta_signal": 5.602037351110211e-05,
+        "output_energy_ratio": 0.9232925432090893
+      },
+      "cotilt": {
+        "error": 0.2866933921171435,
+        "fixed_gain_error": 0.3333757083950841,
+        "gain": -697.5627097182453,
+        "eta_signal": 5.602037351110211e-05,
+        "output_energy_ratio": 0.9232925432090893
+      }
+    },
+    {
+      "offset_nm": 10,
+      "sx": 0.0,
+      "sy": 0.0,
+      "eta_region": 0.0015804646549255955,
+      "fixed": {
+        "error": 0.9939482769775096,
+        "fixed_gain_error": 1.1072547190566098,
+        "gain": 176.810939799212,
+        "eta_signal": 1.2889876171616884e-05,
+        "output_energy_ratio": 0.01364877976922706
+      },
+      "cotilt": {
+        "error": 0.9939482769775096,
+        "fixed_gain_error": 1.1072547190566098,
+        "gain": 176.810939799212,
+        "eta_signal": 1.2889876171616884e-05,
+        "output_energy_ratio": 0.01364877976922706
+      }
+    },
+    {
+      "offset_nm": 0.0,
+      "sx": 1e-05,
+      "sy": 0.0,
+      "eta_region": 0.001586524707219144,
+      "fixed": {
+        "error": 0.05084076654460933,
+        "fixed_gain_error": 0.050839554944599984,
+        "gain": -572.3457558665546,
+        "eta_signal": 8.997133009587111e-05,
+        "output_energy_ratio": 0.9982697020417208
+      },
+      "cotilt": {
+        "error": 0.0528053244421325,
+        "fixed_gain_error": 0.05282258714506231,
+        "gain": -573.1164331988022,
+        "eta_signal": 8.973405145369216e-05,
+        "output_energy_ratio": 0.9983200993929672
+      }
+    },
+    {
+      "offset_nm": 0.0,
+      "sx": 6.123233995736766e-22,
+      "sy": 1e-05,
+      "eta_region": 0.0015865736739818993,
+      "fixed": {
+        "error": 0.05082683852624745,
+        "fixed_gain_error": 0.0508270967835915,
+        "gain": -571.9198730346069,
+        "eta_signal": 9.005496169167985e-05,
+        "output_energy_ratio": 0.9977111758180595
+      },
+      "cotilt": {
+        "error": 0.05260624967291465,
+        "fixed_gain_error": 0.05260742742912958,
+        "gain": -572.2112076828362,
+        "eta_signal": 8.993393088092381e-05,
+        "output_energy_ratio": 0.9973856418138932
+      }
+    },
+    {
+      "offset_nm": 0.0,
+      "sx": 0.0001,
+      "sy": 0.0,
+      "eta_region": 0.0015850119333398803,
+      "fixed": {
+        "error": 0.14722897881287175,
+        "fixed_gain_error": 0.15460229737658365,
+        "gain": -600.8584805388517,
+        "eta_signal": 8.007070660850756e-05,
+        "output_energy_ratio": 0.9791401680837051
+      },
+      "cotilt": {
+        "error": 0.2562290521853928,
+        "fixed_gain_error": 0.27496013895412225,
+        "gain": -639.4451835845092,
+        "eta_signal": 6.781379509318681e-05,
+        "output_energy_ratio": 0.9391857761134894
+      }
+    },
+    {
+      "offset_nm": 0.0,
+      "sx": 6.123233995736766e-21,
+      "sy": 0.0001,
+      "eta_region": 0.0015863666631965173,
+      "fixed": {
+        "error": 0.14280045192694724,
+        "fixed_gain_error": 0.14677252509990926,
+        "gain": -591.8805440490411,
+        "eta_signal": 8.24523192477884e-05,
+        "output_energy_ratio": 0.9783580452885229
+      },
+      "cotilt": {
+        "error": 0.22658719144976902,
+        "fixed_gain_error": 0.24206018810212204,
+        "gain": -627.6797216692245,
+        "eta_signal": 7.129730201241767e-05,
+        "output_energy_ratio": 0.9514283939597687
+      }
+    },
+    {
+      "offset_nm": 0.0,
+      "sx": 0.001,
+      "sy": 0.0,
+      "eta_region": 0.0016090528885637897,
+      "fixed": {
+        "error": 0.8563593093492742,
+        "fixed_gain_error": 1.3735868413698569,
+        "gain": 527.8914582394679,
+        "eta_signal": 2.8057657975290662e-05,
+        "output_energy_ratio": 0.26483019619667375
+      },
+      "cotilt": {
+        "error": 0.9996924567662074,
+        "fixed_gain_error": 1.1188918271797417,
+        "gain": -23.41754420785938,
+        "eta_signal": 2.5119395335231746e-05,
+        "output_energy_ratio": 0.00046657202378148834
+      }
+    },
+    {
+      "offset_nm": 0.0,
+      "sx": 6.123233995736766e-20,
+      "sy": 0.001,
+      "eta_region": 0.0015925398641928848,
+      "fixed": {
+        "error": 0.680850731027848,
+        "fixed_gain_error": 0.6838446900973689,
+        "gain": -634.8040661240632,
+        "eta_signal": 4.026438690499471e-05,
+        "output_energy_ratio": 0.5495754272900985
+      },
+      "cotilt": {
+        "error": 0.9997144331385098,
+        "fixed_gain_error": 1.1919718480852945,
+        "gain": -25.33729148331443,
+        "eta_signal": 4.0953934643348846e-05,
+        "output_energy_ratio": 0.0008905182496414626
+      }
+    },
+    {
+      "offset_nm": 0.0,
+      "sx": 0.0046500000000000005,
+      "sy": 0.0,
+      "eta_region": 0.0017009903845244165,
+      "fixed": {
+        "error": 0.708334451016496,
+        "fixed_gain_error": 0.708997507391345,
+        "gain": -596.1307761161476,
+        "eta_signal": 4.113726005992509e-05,
+        "output_energy_ratio": 0.49515967026742674
+      },
+      "cotilt": {
+        "error": 0.9885729030246206,
+        "fixed_gain_error": 1.226680411586046,
+        "gain": 161.9455118916118,
+        "eta_signal": 2.985609149184045e-05,
+        "output_energy_ratio": 0.02652147061486373
+      }
+    },
+    {
+      "offset_nm": 0.0,
+      "sx": 2.8473038080175964e-19,
+      "sy": 0.0046500000000000005,
+      "eta_region": 0.0017035164959782537,
+      "fixed": {
+        "error": 0.9360768888432811,
+        "fixed_gain_error": 1.2549345737321922,
+        "gain": 412.97767303764687,
+        "eta_signal": 2.114438363456866e-05,
+        "output_energy_ratio": 0.1221448024527882
+      },
+      "cotilt": {
+        "error": 0.9993940966950539,
+        "fixed_gain_error": 1.1634488398445817,
+        "gain": 30.446817151266963,
+        "eta_signal": 2.8350116724297675e-05,
+        "output_energy_ratio": 0.000890154651005244
+      }
+    }
+  ],
+  "spectral_bands": [],
+  "angular_disks": [],
+  "sha256": {
+    "runs/capacity_smollm_q/24e9d8efd1/system.pt": "f8ee7a98c8e4fcc316091cd8b89ca964a881856a2a0ba8c58dcdee7c3aa5d6be",
+    "runs/capacity_smollm_q/24e9d8efd1/config.yaml": "8b9091505a00a2d345eebf1794fe9f46ac0b943acb621d2191d0ac976373f394",
+    "runs/capacity_smollm_q/24e9d8efd1/C_opt.npy": "6057c44fea7e05d441f2472bb9dd46bcba0139f61d73dffca7a2a0e77f763c96",
+    "data/acts/smollm2/L15_attn_in_eval.pt": "2bdc89a6f53abe633557f8f5fc452c20aa514974f2536213359c93cf25971701",
+    "data/matrices/smollm2/L15_q_proj.pt": "8fd62cf985daf4837113f6f55099d60e9c9266618cedb9b931ea4cb08a06b9d5"
+  },
+  "cache_dir": "runs/_source_acceptance/7af953c775037a65",
+  "elapsed_s": 150.42489075660706,
+  "limitations": [
+    "Frozen scalar thin-plate model, nondispersive relief.",
+    "No fabrication, detector, photon, solar tracking or weather noise.",
+    "Flat spectral power and uniform centered angular disks.",
+    "Power-weighted homodyne cross responses, not coherent sums of independent source fields.",
+    "Matched on-axis carrier paths; co-tilted reference geometry is ideal and must be constructed.",
+    "Global gain fitted on calibration half, evaluated on separate held-out half.",
+    "Spectral and angular integrals use sampled trapezoid quadrature; convergence must be checked near the boundary.",
+    "Spectral and angular tolerances measured separately; their Cartesian product is NOT validated.",
+    "Only existing 940 nm design assessed; broadband retraining could change tolerances."
+  ]
+}

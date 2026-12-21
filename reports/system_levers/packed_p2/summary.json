@@ -1,0 +1,664 @@
+{
+  "id": "P2",
+  "complete": true,
+  "hardware_measurements": 0,
+  "scope": "One full 864-tile decoder layer; 54 shared4x4 modules, one source and one receiver bank",
+  "primary_gate": true,
+  "controls": [
+    {
+      "option": "ideal_steady",
+      "matrix_gate": true,
+      "model_evaluated": false,
+      "model_gate": null,
+      "joint_gate": null,
+      "worst_projection_R": 0.9233482598698105,
+      "projection_R": {
+        "q_proj": 0.682399179439759,
+        "k_proj": 0.7972808952947517,
+        "v_proj": 0.7810763819912858,
+        "o_proj": 0.8689000133419965,
+        "gate_proj": 0.8875907828463462,
+        "up_proj": 0.8722428658290113,
+        "down_proj": 0.9233482598698105
+      },
+      "model_ppl": [],
+      "largest_clipped_fraction": 0.0,
+      "source_carrier_energy_floor_joule_per_layer": 1.7835820478591728e-06
+    },
+    {
+      "option": "modest_steady",
+      "matrix_gate": true,
+      "model_evaluated": false,
+      "model_gate": null,
+      "joint_gate": null,
+      "worst_projection_R": 0.9539753582555516,
+      "projection_R": {
+        "q_proj": 0.7222735077338662,
+        "k_proj": 0.8470247775153323,
+        "v_proj": 0.828632167059101,
+        "o_proj": 0.901680052032677,
+        "gate_proj": 0.9224609030205702,
+        "up_proj": 0.9037870626766524,
+        "down_proj": 0.9539753582555516
+      },
+      "model_ppl": [],
+      "largest_clipped_fraction": 0.0,
+      "source_carrier_energy_floor_joule_per_layer": 1.7835820478591728e-06
+    },
+    {
+      "option": "primary",
+      "matrix_gate": true,
+      "model_evaluated": true,
+      "model_gate": true,
+      "joint_gate": true,
+      "worst_projection_R": 0.9558149660233061,
+      "projection_R": {
+        "q_proj": 0.7253535103332084,
+        "k_proj": 0.8509279866654489,
+        "v_proj": 0.8304588104265455,
+        "o_proj": 0.9042932040859029,
+        "gate_proj": 0.9256384787456446,
+        "up_proj": 0.9058227072120619,
+        "down_proj": 0.9558149660233061
+      },
+      "model_ppl": [
+        17.531578637219518,
+        17.530165456582825,
+        17.529679396266253
+      ],
+      "largest_clipped_fraction": 0.0,
+      "source_carrier_energy_floor_joule_per_layer": 1.7835820478591728e-06
+    },
+    {
+      "option": "power3",
+      "matrix_gate": true,
+      "model_evaluated": false,
+      "model_gate": null,
+      "joint_gate": null,
+      "worst_projection_R": 0.9271625933833323,
+      "projection_R": {
+        "q_proj": 0.6581579610919293,
+        "k_proj": 0.7650076707165334,
+        "v_proj": 0.7602335019689554,
+        "o_proj": 0.8701331825362819,
+        "gate_proj": 0.8841611751348132,
+        "up_proj": 0.8683906208937591,
+        "down_proj": 0.9271625933833323
+      },
+      "model_ppl": [],
+      "largest_clipped_fraction": 0.0,
+      "source_carrier_energy_floor_joule_per_layer": 5.3507461435775186e-06
+    },
+    {
+      "option": "power10",
+      "matrix_gate": true,
+      "model_evaluated": false,
+      "model_gate": null,
+      "joint_gate": null,
+      "worst_projection_R": 0.9170919485714218,
+      "projection_R": {
+        "q_proj": 0.6330907034709643,
+        "k_proj": 0.7329261867792652,
+        "v_proj": 0.7337629058378153,
+        "o_proj": 0.8578061109864019,
+        "gate_proj": 0.869183752361194,
+        "up_proj": 0.8550787077820758,
+        "down_proj": 0.9170919485714218
+      },
+      "model_ppl": [],
+      "largest_clipped_fraction": 0.0,
+      "source_carrier_energy_floor_joule_per_layer": 1.783582047859173e-05
+    },
+    {
+      "option": "adc12",
+      "matrix_gate": true,
+      "model_evaluated": false,
+      "model_gate": null,
+      "joint_gate": null,
+      "worst_projection_R": 0.9471335636346262,
+      "projection_R": {
+        "q_proj": 0.7052783978847665,
+        "k_proj": 0.8254070391030979,
+        "v_proj": 0.8091464861431508,
+        "o_proj": 0.8938342004420706,
+        "gate_proj": 0.9131019630936246,
+        "up_proj": 0.8944918284116798,
+        "down_proj": 0.9471335636346262
+      },
+      "model_ppl": [],
+      "largest_clipped_fraction": 0.0,
+      "source_carrier_energy_floor_joule_per_layer": 1.7835820478591728e-06
+    },
+    {
+      "option": "route_adc10",
+      "matrix_gate": true,
+      "model_evaluated": false,
+      "model_gate": null,
+      "joint_gate": null,
+      "worst_projection_R": 0.9526753546466111,
+      "projection_R": {
+        "q_proj": 0.7104986429903729,
+        "k_proj": 0.8320619376396436,
+        "v_proj": 0.8111802317261452,
+        "o_proj": 0.8990071696069138,
+        "gate_proj": 0.9196347697592248,
+        "up_proj": 0.8993563449323725,
+        "down_proj": 0.9526753546466111
+      },
+      "model_ppl": [],
+      "largest_clipped_fraction": 0.0,
+      "source_carrier_energy_floor_joule_per_layer": 1.7835820478591728e-06
+    }
+  ],
+  "numerical": [
+    {
+      "option": "ideal_steady",
+      "projection": "q_proj",
+      "grid4_R": 0.6919676412207842,
+      "grid8_R": 0.682399179439759,
+      "absolute_R_change": 0.009568461781025217,
+      "same_classification": true
+    },
+    {
+      "option": "ideal_steady",
+      "projection": "k_proj",
+      "grid4_R": 0.8176719142189668,
+      "grid8_R": 0.7972808952947517,
+      "absolute_R_change": 0.020391018924215132,
+      "same_classification": true
+    },
+    {
+      "option": "ideal_steady",
+      "projection": "v_proj",
+      "grid4_R": 0.7844087047067505,
+      "grid8_R": 0.7810763819912858,
+      "absolute_R_change": 0.003332322715464686,
+      "same_classification": true
+    },
+    {
+      "option": "ideal_steady",
+      "projection": "o_proj",
+      "grid4_R": 0.8808284589295932,
+      "grid8_R": 0.8689000133419965,
+      "absolute_R_change": 0.011928445587596648,
+      "same_classification": true
+    },
+    {
+      "option": "ideal_steady",
+      "projection": "gate_proj",
+      "grid4_R": 0.9006927637276534,
+      "grid8_R": 0.8875907828463462,
+      "absolute_R_change": 0.013101980881307207,
+      "same_classification": true
+    },
+    {
+      "option": "ideal_steady",
+      "projection": "up_proj",
+      "grid4_R": 0.8796433027253159,
+      "grid8_R": 0.8722428658290113,
+      "absolute_R_change": 0.007400436896304541,
+      "same_classification": true
+    },
+    {
+      "option": "ideal_steady",
+      "projection": "down_proj",
+      "grid4_R": 0.9275356152804486,
+      "grid8_R": 0.9233482598698105,
+      "absolute_R_change": 0.004187355410638083,
+      "same_classification": true
+    },
+    {
+      "option": "modest_steady",
+      "projection": "q_proj",
+      "grid4_R": 0.7305200408662891,
+      "grid8_R": 0.7222735077338662,
+      "absolute_R_change": 0.00824653313242285,
+      "same_classification": true
+    },
+    {
+      "option": "modest_steady",
+      "projection": "k_proj",
+      "grid4_R": 0.8667310344428331,
+      "grid8_R": 0.8470247775153323,
+      "absolute_R_change": 0.01970625692750072,
+      "same_classification": true
+    },
+    {
+      "option": "modest_steady",
+      "projection": "v_proj",
+      "grid4_R": 0.8316723305486632,
+      "grid8_R": 0.828632167059101,
+      "absolute_R_change": 0.003040163489562153,
+      "same_classification": true
+    },
+    {
+      "option": "modest_steady",
+      "projection": "o_proj",
+      "grid4_R": 0.9106472477988126,
+      "grid8_R": 0.901680052032677,
+      "absolute_R_change": 0.008967195766135583,
+      "same_classification": true
+    },
+    {
+      "option": "modest_steady",
+      "projection": "gate_proj",
+      "grid4_R": 0.9345018981969785,
+      "grid8_R": 0.9224609030205702,
+      "absolute_R_change": 0.012040995176408331,
+      "same_classification": true
+    },
+    {
+      "option": "modest_steady",
+      "projection": "up_proj",
+      "grid4_R": 0.9102503011263893,
+      "grid8_R": 0.9037870626766524,
+      "absolute_R_change": 0.006463238449736841,
+      "same_classification": true
+    },
+    {
+      "option": "modest_steady",
+      "projection": "down_proj",
+      "grid4_R": 0.9586999715078348,
+      "grid8_R": 0.9539753582555516,
+      "absolute_R_change": 0.0047246132522832385,
+      "same_classification": true
+    },
+    {
+      "option": "primary",
+      "projection": "q_proj",
+      "grid4_R": 0.7338445089807777,
+      "grid8_R": 0.7253535103332084,
+      "absolute_R_change": 0.008490998647569303,
+      "same_classification": true
+    },
+    {
+      "option": "primary",
+      "projection": "k_proj",
+      "grid4_R": 0.8625528712295616,
+      "grid8_R": 0.8509279866654489,
+      "absolute_R_change": 0.011624884564112703,
+      "same_classification": true
+    },
+    {
+      "option": "primary",
+      "projection": "v_proj",
+      "grid4_R": 0.8340822394848024,
+      "grid8_R": 0.8304588104265455,
+      "absolute_R_change": 0.003623429058256966,
+      "same_classification": true
+    },
+    {
+      "option": "primary",
+      "projection": "o_proj",
+      "grid4_R": 0.91008672055528,
+      "grid8_R": 0.9042932040859029,
+      "absolute_R_change": 0.005793516469377091,
+      "same_classification": true
+    },
+    {
+      "option": "primary",
+      "projection": "gate_proj",
+      "grid4_R": 0.9349555108587555,
+      "grid8_R": 0.9256384787456446,
+      "absolute_R_change": 0.009317032113110857,
+      "same_classification": true
+    },
+    {
+      "option": "primary",
+      "projection": "up_proj",
+      "grid4_R": 0.9113579604508284,
+      "grid8_R": 0.9058227072120619,
+      "absolute_R_change": 0.005535253238766469,
+      "same_classification": true
+    },
+    {
+      "option": "primary",
+      "projection": "down_proj",
+      "grid4_R": 0.9606150256905694,
+      "grid8_R": 0.9558149660233061,
+      "absolute_R_change": 0.004800059667263379,
+      "same_classification": true
+    },
+    {
+      "option": "power3",
+      "projection": "q_proj",
+      "grid4_R": 0.6675689867724566,
+      "grid8_R": 0.6581579610919293,
+      "absolute_R_change": 0.009411025680527318,
+      "same_classification": true
+    },
+    {
+      "option": "power3",
+      "projection": "k_proj",
+      "grid4_R": 0.7784805565312258,
+      "grid8_R": 0.7650076707165334,
+      "absolute_R_change": 0.013472885814692415,
+      "same_classification": true
+    },
+    {
+      "option": "power3",
+      "projection": "v_proj",
+      "grid4_R": 0.7641913295534146,
+      "grid8_R": 0.7602335019689554,
+      "absolute_R_change": 0.003957827584459173,
+      "same_classification": true
+    },
+    {
+      "option": "power3",
+      "projection": "o_proj",
+      "grid4_R": 0.8763757409556702,
+      "grid8_R": 0.8701331825362819,
+      "absolute_R_change": 0.0062425584193882555,
+      "same_classification": true
+    },
+    {
+      "option": "power3",
+      "projection": "gate_proj",
+      "grid4_R": 0.8941330346349551,
+      "grid8_R": 0.8841611751348132,
+      "absolute_R_change": 0.0099718595001419,
+      "same_classification": true
+    },
+    {
+      "option": "power3",
+      "projection": "up_proj",
+      "grid4_R": 0.8742130745364762,
+      "grid8_R": 0.8683906208937591,
+      "absolute_R_change": 0.0058224536427171625,
+      "same_classification": true
+    },
+    {
+      "option": "power3",
+      "projection": "down_proj",
+      "grid4_R": 0.9318532072846022,
+      "grid8_R": 0.9271625933833323,
+      "absolute_R_change": 0.004690613901269902,
+      "same_classification": true
+    },
+    {
+      "option": "power10",
+      "projection": "q_proj",
+      "grid4_R": 0.6427266706433785,
+      "grid8_R": 0.6330907034709643,
+      "absolute_R_change": 0.009635967172414217,
+      "same_classification": true
+    },
+    {
+      "option": "power10",
+      "projection": "k_proj",
+      "grid4_R": 0.7459134504556931,
+      "grid8_R": 0.7329261867792652,
+      "absolute_R_change": 0.012987263676427885,
+      "same_classification": true
+    },
+    {
+      "option": "power10",
+      "projection": "v_proj",
+      "grid4_R": 0.7377966130944811,
+      "grid8_R": 0.7337629058378153,
+      "absolute_R_change": 0.004033707256665742,
+      "same_classification": true
+    },
+    {
+      "option": "power10",
+      "projection": "o_proj",
+      "grid4_R": 0.8641518563615183,
+      "grid8_R": 0.8578061109864019,
+      "absolute_R_change": 0.006345745375116341,
+      "same_classification": true
+    },
+    {
+      "option": "power10",
+      "projection": "gate_proj",
+      "grid4_R": 0.8792841392904904,
+      "grid8_R": 0.869183752361194,
+      "absolute_R_change": 0.010100386929296379,
+      "same_classification": true
+    },
+    {
+      "option": "power10",
+      "projection": "up_proj",
+      "grid4_R": 0.8608112160515776,
+      "grid8_R": 0.8550787077820758,
+      "absolute_R_change": 0.005732508269501779,
+      "same_classification": true
+    },
+    {
+      "option": "power10",
+      "projection": "down_proj",
+      "grid4_R": 0.9218987202974049,
+      "grid8_R": 0.9170919485714218,
+      "absolute_R_change": 0.0048067717259830944,
+      "same_classification": true
+    },
+    {
+      "option": "adc12",
+      "projection": "q_proj",
+      "grid4_R": 0.7140587532636598,
+      "grid8_R": 0.7052783978847665,
+      "absolute_R_change": 0.008780355378893212,
+      "same_classification": true
+    },
+    {
+      "option": "adc12",
+      "projection": "k_proj",
+      "grid4_R": 0.8375079793085375,
+      "grid8_R": 0.8254070391030979,
+      "absolute_R_change": 0.012100940205439614,
+      "same_classification": true
+    },
+    {
+      "option": "adc12",
+      "projection": "v_proj",
+      "grid4_R": 0.8129922830224554,
+      "grid8_R": 0.8091464861431508,
+      "absolute_R_change": 0.0038457968793046415,
+      "same_classification": true
+    },
+    {
+      "option": "adc12",
+      "projection": "o_proj",
+      "grid4_R": 0.8998585787098538,
+      "grid8_R": 0.8938342004420706,
+      "absolute_R_change": 0.006024378267783126,
+      "same_classification": true
+    },
+    {
+      "option": "adc12",
+      "projection": "gate_proj",
+      "grid4_R": 0.9226627156542887,
+      "grid8_R": 0.9131019630936246,
+      "absolute_R_change": 0.009560752560664132,
+      "same_classification": true
+    },
+    {
+      "option": "adc12",
+      "projection": "up_proj",
+      "grid4_R": 0.9001206110751406,
+      "grid8_R": 0.8944918284116798,
+      "absolute_R_change": 0.005628782663460785,
+      "same_classification": true
+    },
+    {
+      "option": "adc12",
+      "projection": "down_proj",
+      "grid4_R": 0.9518084219811174,
+      "grid8_R": 0.9471335636346262,
+      "absolute_R_change": 0.004674858346491173,
+      "same_classification": true
+    },
+    {
+      "option": "route_adc10",
+      "projection": "q_proj",
+      "grid4_R": 0.7191239434615511,
+      "grid8_R": 0.7104986429903729,
+      "absolute_R_change": 0.008625300471178154,
+      "same_classification": true
+    },
+    {
+      "option": "route_adc10",
+      "projection": "k_proj",
+      "grid4_R": 0.8440335090033972,
+      "grid8_R": 0.8320619376396436,
+      "absolute_R_change": 0.011971571363753597,
+      "same_classification": true
+    },
+    {
+      "option": "route_adc10",
+      "projection": "v_proj",
+      "grid4_R": 0.8149873089908053,
+      "grid8_R": 0.8111802317261452,
+      "absolute_R_change": 0.003807077264660119,
+      "same_classification": true
+    },
+    {
+      "option": "route_adc10",
+      "projection": "o_proj",
+      "grid4_R": 0.9050631639194108,
+      "grid8_R": 0.8990071696069138,
+      "absolute_R_change": 0.006055994312496926,
+      "same_classification": true
+    },
+    {
+      "option": "route_adc10",
+      "projection": "gate_proj",
+      "grid4_R": 0.9290157262267124,
+      "grid8_R": 0.9196347697592248,
+      "absolute_R_change": 0.0093809564674876,
+      "same_classification": true
+    },
+    {
+      "option": "route_adc10",
+      "projection": "up_proj",
+      "grid4_R": 0.9049691518908394,
+      "grid8_R": 0.8993563449323725,
+      "absolute_R_change": 0.005612806958466887,
+      "same_classification": true
+    },
+    {
+      "option": "route_adc10",
+      "projection": "down_proj",
+      "grid4_R": 0.9573339497831889,
+      "grid8_R": 0.9526753546466111,
+      "absolute_R_change": 0.004658595136577737,
+      "same_classification": true
+    }
+  ],
+  "source_sha256": {
+    "reports/system_levers/packed_p2/matrix_os4.json": "d4905e7656de8c1aabdab282e31bd841b9734fce38407632cf648362dc0bfe92",
+    "reports/system_levers/packed_p2/matrix_os8.json": "4da95acc1eff7d12a6b76ad33653dabc54a37ed258184f03a98d085bd1429b67",
+    "reports/system_levers/packed_p2/matrix_os4_factory8.json": "32ffedd4a65598c2958657003db03b296489de713694abd6e59c34fba1bdc48c",
+    "reports/system_levers/packed_p2/model_os8.json": "2668b4a6aef3c5012853d50503b6589edabcdf213ed3f45ede9649554c983de4",
+    "reports/system_levers/packed_p2/validation_os4.json": "d5eae534de41ee57a2c05dbec8fd97bf0b1fa5b859e4479a535d3a9edccbf5d9",
+    "reports/system_levers/packed_p2/validation_os8.json": "8f09793890bb7627af13105ff77cc428e05c5524be7b5aef6e46fe4b20faf3ca",
+    "reports/system_levers/packed_p2/assessment_progress.json": "e88f623ce3de913d0eebbe9653667411dbf0491795fac7165b7655f87e1521c7",
+    "reports/system_levers/packed_p2/wave_progress.json": "20c01a7681473e95a611acdeaf7c4fecd362e762d913ee3981b1860e6c686df7",
+    "reports/system_levers/packed_p2/finer_controls.json": "af3ebb12ecac160b1990ed720ddb43c59c029312a765fee9e5d10007a0c7e074",
+    "reports/system_levers/packed_p2/device_parity.json": "abda72dbe4517089be641b276edef1ba17d39dee8a88e313fbdaffd8ed5ca66d"
+  },
+  "collector_sha256": "33eaa10df469e1a3655ca715fd16948cf1350f129cded1a9a556616e2286b423",
+  "created_utc": "2026-11-16T11:13:05.091951+00:00",
+  "primary_matrix_gate": true,
+  "construction_rows": [
+    {
+      "name": "q_proj",
+      "R": 0.5503817859453328,
+      "passes": true
+    },
+    {
+      "name": "k_proj",
+      "R": 0.6328062992081495,
+      "passes": true
+    },
+    {
+      "name": "v_proj",
+      "R": 0.6411154237361981,
+      "passes": true
+    },
+    {
+      "name": "o_proj",
+      "R": 0.8004055316205881,
+      "passes": true
+    },
+    {
+      "name": "gate_proj",
+      "R": 0.8028260839136194,
+      "passes": true
+    },
+    {
+      "name": "up_proj",
+      "R": 0.7958376755923464,
+      "passes": true
+    },
+    {
+      "name": "down_proj",
+      "R": 0.8633055669006758,
+      "passes": true
+    }
+  ],
+  "factory": {
+    "alpha": 4584.8781027066525,
+    "common_adc_limit": 0.10128015375338839,
+    "carrier_photons_per_exposure": 1345699508.1697693,
+    "route_calibration_photons_min": 16.196079848790298,
+    "route_calibration_photons_max": 2170.662758769677
+  },
+  "clock": {
+    "reads_per_layer": 864,
+    "time_per_read_tau": 7,
+    "guards": 7,
+    "guard_time_tau": 32,
+    "serial_static_projection_time_tau": 6272,
+    "includes_attention_nonlinearities_or_electronic_work": false
+  },
+  "primary_source_carrier_energy_floor_joule_per_layer": 1.7835820478591728e-06,
+  "optical_flight_boundary": {
+    "bare_five_gap_path_length_min_m": 0.07700086497867199,
+    "bare_five_gap_path_length_max_m": 0.07700837541922809,
+    "bare_five_gap_delay_min_ns": 0.256847238560858,
+    "bare_five_gap_delay_max_ns": 0.2568722906939443,
+    "note": "The6272tau accounting covers control/exposure intervals only. Actual command timing must add/schedule optical and routing delay plus digital work. No absolute clock is qualified."
+  },
+  "original_ppl": 17.463197541755022,
+  "int4_ppl": 17.570013525537146,
+  "model_and_test_ids_match_L1": true,
+  "largest_fixed_calibration_R_change": 0.020391018924215132,
+  "grid4_to8_classification_changes": 0,
+  "selected_grid12_controls": {
+    "selected_modules": [
+      0,
+      25
+    ],
+    "maximum_projection_R_change": 0.00029435633910102066,
+    "projection_classification_changes": 0,
+    "model_controls": [
+      {
+        "option": "primary",
+        "grid8_ppl": [
+          17.531578637219518,
+          17.530165456582825,
+          17.529679396266253
+        ],
+        "mixed12_ppl": [
+          17.53141932228109,
+          17.529623641673286,
+          17.529421807541564
+        ],
+        "same_classification": true
+      }
+    ]
+  },
+  "selected_numerical_controls_preserve_primary_decision": true,
+  "validation": {
+    "wave_modules": 108,
+    "wave_source_parts": 1728,
+    "primary_saved_predictions_checked": 56,
+    "full_wave_independent_spots": 3,
+    "factory_replays_exact": 2,
+    "registered_primary_unchanged": true,
+    "attention_and_other_model_layers_digital": true,
+    "primary_runtime_replay_completed": true,
+    "CPU_GPU_projection_comparisons": 7,
+    "maximum_CPU_GPU_relative_output_difference": 2.5716224172356306e-07
+  }
+}

@@ -1,0 +1,550 @@
+{
+  "scope": "Selected assembly 0 and weakest grid-8 core assembly 5, 12 controls each, grid 8 versus 12",
+  "selection": "Exploratory worst-case check selected after the original R1 sweep; no candidate or holdout retuning",
+  "carrier_policy": "Original per-assembly alpha, unchanged in all comparisons",
+  "calibration_policy": "Primary grid pair shares finer training gain/ADC calibration; original-calibration fine replay also recorded",
+  "rows": [
+    {
+      "assembly": 0,
+      "condition": "baseline",
+      "specification": {},
+      "low_core_R": 0.7895700219069968,
+      "high_core_R": 0.7904720492633666,
+      "low_full_R": 0.6353352869088194,
+      "high_full_R": 0.6326313472806736,
+      "high_with_original_core_R": 0.7908136926641469,
+      "high_with_original_full_R": 0.6409810101546674,
+      "low_pass": true,
+      "high_pass": true,
+      "high_with_original_pass": true
+    },
+    {
+      "assembly": 0,
+      "condition": "field6",
+      "specification": {
+        "source": {
+          "quantization": "field",
+          "bits": 6
+        }
+      },
+      "low_core_R": 0.8652646774030537,
+      "high_core_R": 0.8664602458739026,
+      "low_full_R": 0.8366146238490251,
+      "high_full_R": 0.8378367701930274,
+      "high_with_original_core_R": 0.8673279641827094,
+      "high_with_original_full_R": 0.8478475302531734,
+      "low_pass": true,
+      "high_pass": true,
+      "high_with_original_pass": true
+    },
+    {
+      "assembly": 0,
+      "condition": "loss3",
+      "specification": {
+        "loss_db": 3
+      },
+      "low_core_R": 0.824066249021957,
+      "high_core_R": 0.8251369582441113,
+      "low_full_R": 0.7468810685582378,
+      "high_full_R": 0.7443268998801029,
+      "high_with_original_core_R": 0.8254533135268294,
+      "high_with_original_full_R": 0.7535045390703468,
+      "low_pass": true,
+      "high_pass": true,
+      "high_with_original_pass": true
+    },
+    {
+      "assembly": 0,
+      "condition": "loss6",
+      "specification": {
+        "loss_db": 6
+      },
+      "low_core_R": 0.8893064409727727,
+      "high_core_R": 0.890055906206509,
+      "low_full_R": 0.9305197655098059,
+      "high_full_R": 0.9287311936101623,
+      "high_with_original_core_R": 0.8907783243359151,
+      "high_with_original_full_R": 0.9387141606198839,
+      "low_pass": true,
+      "high_pass": true,
+      "high_with_original_pass": true
+    },
+    {
+      "assembly": 0,
+      "condition": "phase_minus0.1",
+      "specification": {
+        "phase_rad": -0.1
+      },
+      "low_core_R": 0.8289283986564684,
+      "high_core_R": 0.8289327960442521,
+      "low_full_R": 0.6562325006017765,
+      "high_full_R": 0.6491962391822205,
+      "high_with_original_core_R": 0.8285686958297627,
+      "high_with_original_full_R": 0.652941705869757,
+      "low_pass": true,
+      "high_pass": true,
+      "high_with_original_pass": true
+    },
+    {
+      "assembly": 0,
+      "condition": "phase_plus0.1",
+      "specification": {
+        "phase_rad": 0.1
+      },
+      "low_core_R": 0.8726885656795071,
+      "high_core_R": 0.872023821213026,
+      "low_full_R": 0.6701781475101568,
+      "high_full_R": 0.6608625997352967,
+      "high_with_original_core_R": 0.8712129625997045,
+      "high_with_original_full_R": 0.6625182965850402,
+      "low_pass": true,
+      "high_pass": true,
+      "high_with_original_pass": true
+    },
+    {
+      "assembly": 0,
+      "condition": "modest_steady",
+      "specification": {
+        "loss_db": 1,
+        "phase_rad": 0.025,
+        "additional_jitter_rad": 0.01,
+        "leakage_power": 0.001,
+        "source": {
+          "amplitude_sigma": 0.0025,
+          "channel_phase_sigma": 0.005,
+          "bias_rad": 0.002,
+          "chirp_rad": 0.025
+        }
+      },
+      "low_core_R": 0.8160947901461286,
+      "high_core_R": 0.8164686078352771,
+      "low_full_R": 0.683189807339186,
+      "high_full_R": 0.6810105492301,
+      "high_with_original_core_R": 0.8163730949249505,
+      "high_with_original_full_R": 0.6899521914989484,
+      "low_pass": true,
+      "high_pass": true,
+      "high_with_original_pass": true
+    },
+    {
+      "assembly": 0,
+      "condition": "modest_both_start4",
+      "specification": {
+        "loss_db": 1,
+        "phase_rad": 0.025,
+        "additional_jitter_rad": 0.01,
+        "leakage_power": 0.001,
+        "source": {
+          "amplitude_sigma": 0.0025,
+          "channel_phase_sigma": 0.005,
+          "bias_rad": 0.002,
+          "chirp_rad": 0.025
+        },
+        "transition": "both",
+        "start_tau_encoder": 4,
+        "router_tau_over_encoder": 1
+      },
+      "low_core_R": 0.8619910401656365,
+      "high_core_R": 0.8563936774855236,
+      "low_full_R": 0.7724733696820972,
+      "high_full_R": 0.7502504191183018,
+      "high_with_original_core_R": 0.8506435925929454,
+      "high_with_original_full_R": 0.7374816721520645,
+      "low_pass": true,
+      "high_pass": true,
+      "high_with_original_pass": true
+    },
+    {
+      "assembly": 0,
+      "condition": "modest_both_start6",
+      "specification": {
+        "loss_db": 1,
+        "phase_rad": 0.025,
+        "additional_jitter_rad": 0.01,
+        "leakage_power": 0.001,
+        "source": {
+          "amplitude_sigma": 0.0025,
+          "channel_phase_sigma": 0.005,
+          "bias_rad": 0.002,
+          "chirp_rad": 0.025
+        },
+        "transition": "both",
+        "start_tau_encoder": 6,
+        "router_tau_over_encoder": 1
+      },
+      "low_core_R": 0.818603021409233,
+      "high_core_R": 0.8182276124138697,
+      "low_full_R": 0.6873514863410879,
+      "high_full_R": 0.6818746188999707,
+      "high_with_original_core_R": 0.817148839187344,
+      "high_with_original_full_R": 0.6878287751981393,
+      "low_pass": true,
+      "high_pass": true,
+      "high_with_original_pass": true
+    },
+    {
+      "assembly": 0,
+      "condition": "stressed_steady",
+      "specification": {
+        "loss_db": 3,
+        "phase_rad": 0.05,
+        "additional_jitter_rad": 0.03,
+        "leakage_power": 0.01,
+        "source": {
+          "amplitude_sigma": 0.005,
+          "channel_phase_sigma": 0.01,
+          "bias_rad": 0.005,
+          "chirp_rad": 0.05
+        }
+      },
+      "low_core_R": 0.8915719986148505,
+      "high_core_R": 0.8900633305045937,
+      "low_full_R": 0.821192636437649,
+      "high_full_R": 0.8158575213592745,
+      "high_with_original_core_R": 0.8882296022729378,
+      "high_with_original_full_R": 0.8212750266073775,
+      "low_pass": true,
+      "high_pass": true,
+      "high_with_original_pass": true
+    },
+    {
+      "assembly": 0,
+      "condition": "stressed_both_start4",
+      "specification": {
+        "loss_db": 3,
+        "phase_rad": 0.05,
+        "additional_jitter_rad": 0.03,
+        "leakage_power": 0.01,
+        "source": {
+          "amplitude_sigma": 0.005,
+          "channel_phase_sigma": 0.01,
+          "bias_rad": 0.005,
+          "chirp_rad": 0.05
+        },
+        "transition": "both",
+        "start_tau_encoder": 4,
+        "router_tau_over_encoder": 1
+      },
+      "low_core_R": 0.9506623675973849,
+      "high_core_R": 0.9444929477989604,
+      "low_full_R": 0.9046680931363558,
+      "high_full_R": 0.8830331489050371,
+      "high_with_original_core_R": 0.9378804715634869,
+      "high_with_original_full_R": 0.8705863708647248,
+      "low_pass": true,
+      "high_pass": true,
+      "high_with_original_pass": true
+    },
+    {
+      "assembly": 0,
+      "condition": "stressed_both_start6",
+      "specification": {
+        "loss_db": 3,
+        "phase_rad": 0.05,
+        "additional_jitter_rad": 0.03,
+        "leakage_power": 0.01,
+        "source": {
+          "amplitude_sigma": 0.005,
+          "channel_phase_sigma": 0.01,
+          "bias_rad": 0.005,
+          "chirp_rad": 0.05
+        },
+        "transition": "both",
+        "start_tau_encoder": 6,
+        "router_tau_over_encoder": 1
+      },
+      "low_core_R": 0.8961368754394037,
+      "high_core_R": 0.8941832602466688,
+      "low_full_R": 0.825982009193879,
+      "high_full_R": 0.8181567179270576,
+      "high_with_original_core_R": 0.8916584391273901,
+      "high_with_original_full_R": 0.820778133813136,
+      "low_pass": true,
+      "high_pass": true,
+      "high_with_original_pass": true
+    },
+    {
+      "assembly": 5,
+      "condition": "baseline",
+      "specification": {},
+      "low_core_R": 0.9238805185114627,
+      "high_core_R": 0.9203470678270784,
+      "low_full_R": 0.6593796342781661,
+      "high_full_R": 0.6544274640619062,
+      "high_with_original_core_R": 0.9254198306804442,
+      "high_with_original_full_R": 0.664392585285648,
+      "low_pass": true,
+      "high_pass": true,
+      "high_with_original_pass": true
+    },
+    {
+      "assembly": 5,
+      "condition": "field6",
+      "specification": {
+        "source": {
+          "quantization": "field",
+          "bits": 6
+        }
+      },
+      "low_core_R": 0.9891789589784419,
+      "high_core_R": 0.9873035432588757,
+      "low_full_R": 0.8581447844215849,
+      "high_full_R": 0.8576639252189039,
+      "high_with_original_core_R": 0.9934950118950387,
+      "high_with_original_full_R": 0.8694544478469783,
+      "low_pass": true,
+      "high_pass": true,
+      "high_with_original_pass": true
+    },
+    {
+      "assembly": 5,
+      "condition": "loss3",
+      "specification": {
+        "loss_db": 3
+      },
+      "low_core_R": 0.9542826610860695,
+      "high_core_R": 0.9508930287546107,
+      "low_full_R": 0.7684943475112866,
+      "high_full_R": 0.7641171349770726,
+      "high_with_original_core_R": 0.956493941490351,
+      "high_with_original_full_R": 0.7746992582895887,
+      "low_pass": true,
+      "high_pass": true,
+      "high_with_original_pass": true
+    },
+    {
+      "assembly": 5,
+      "condition": "loss6",
+      "specification": {
+        "loss_db": 6
+      },
+      "low_core_R": 1.012869505250551,
+      "high_core_R": 1.0097463016690362,
+      "low_full_R": 0.9493690407219944,
+      "high_full_R": 0.9456398267047226,
+      "high_with_original_core_R": 1.0159686193804685,
+      "high_with_original_full_R": 0.9574065112196273,
+      "low_pass": false,
+      "high_pass": false,
+      "high_with_original_pass": false
+    },
+    {
+      "assembly": 5,
+      "condition": "phase_minus0.1",
+      "specification": {
+        "phase_rad": -0.1
+      },
+      "low_core_R": 0.9703002341274936,
+      "high_core_R": 0.9650345633443048,
+      "low_full_R": 0.678715463210238,
+      "high_full_R": 0.6730065897615525,
+      "high_with_original_core_R": 0.9685117112139414,
+      "high_with_original_full_R": 0.6819950580370576,
+      "low_pass": true,
+      "high_pass": true,
+      "high_with_original_pass": true
+    },
+    {
+      "assembly": 5,
+      "condition": "phase_plus0.1",
+      "specification": {
+        "phase_rad": 0.1
+      },
+      "low_core_R": 0.9961199898192934,
+      "high_core_R": 0.9872981364402652,
+      "low_full_R": 0.7013660360705454,
+      "high_full_R": 0.6850741293715359,
+      "high_with_original_core_R": 0.9871215142036194,
+      "high_with_original_full_R": 0.6827989817056054,
+      "low_pass": true,
+      "high_pass": true,
+      "high_with_original_pass": true
+    },
+    {
+      "assembly": 5,
+      "condition": "modest_steady",
+      "specification": {
+        "loss_db": 1,
+        "phase_rad": 0.025,
+        "additional_jitter_rad": 0.01,
+        "leakage_power": 0.001,
+        "source": {
+          "amplitude_sigma": 0.0025,
+          "channel_phase_sigma": 0.005,
+          "bias_rad": 0.002,
+          "chirp_rad": 0.025
+        }
+      },
+      "low_core_R": 0.9461816300925611,
+      "high_core_R": 0.9406011947199796,
+      "low_full_R": 0.7057064418689577,
+      "high_full_R": 0.6982389295713948,
+      "high_with_original_core_R": 0.9447749241853846,
+      "high_with_original_full_R": 0.7056283451591692,
+      "low_pass": true,
+      "high_pass": true,
+      "high_with_original_pass": true
+    },
+    {
+      "assembly": 5,
+      "condition": "modest_both_start4",
+      "specification": {
+        "loss_db": 1,
+        "phase_rad": 0.025,
+        "additional_jitter_rad": 0.01,
+        "leakage_power": 0.001,
+        "source": {
+          "amplitude_sigma": 0.0025,
+          "channel_phase_sigma": 0.005,
+          "bias_rad": 0.002,
+          "chirp_rad": 0.025
+        },
+        "transition": "both",
+        "start_tau_encoder": 4,
+        "router_tau_over_encoder": 1
+      },
+      "low_core_R": 0.9990235709573208,
+      "high_core_R": 0.9743905446396316,
+      "low_full_R": 0.8049163675245017,
+      "high_full_R": 0.7745962387150807,
+      "high_with_original_core_R": 0.9570341345267992,
+      "high_with_original_full_R": 0.756412039716787,
+      "low_pass": true,
+      "high_pass": true,
+      "high_with_original_pass": true
+    },
+    {
+      "assembly": 5,
+      "condition": "modest_both_start6",
+      "specification": {
+        "loss_db": 1,
+        "phase_rad": 0.025,
+        "additional_jitter_rad": 0.01,
+        "leakage_power": 0.001,
+        "source": {
+          "amplitude_sigma": 0.0025,
+          "channel_phase_sigma": 0.005,
+          "bias_rad": 0.002,
+          "chirp_rad": 0.025
+        },
+        "transition": "both",
+        "start_tau_encoder": 6,
+        "router_tau_over_encoder": 1
+      },
+      "low_core_R": 0.9502320404861091,
+      "high_core_R": 0.9421219199054951,
+      "low_full_R": 0.7117327799209803,
+      "high_full_R": 0.7005930422251041,
+      "high_with_original_core_R": 0.9429411969540978,
+      "high_with_original_full_R": 0.7039345446965674,
+      "low_pass": true,
+      "high_pass": true,
+      "high_with_original_pass": true
+    },
+    {
+      "assembly": 5,
+      "condition": "stressed_steady",
+      "specification": {
+        "loss_db": 3,
+        "phase_rad": 0.05,
+        "additional_jitter_rad": 0.03,
+        "leakage_power": 0.01,
+        "source": {
+          "amplitude_sigma": 0.005,
+          "channel_phase_sigma": 0.01,
+          "bias_rad": 0.005,
+          "chirp_rad": 0.05
+        }
+      },
+      "low_core_R": 1.013028407374127,
+      "high_core_R": 1.0038027856654352,
+      "low_full_R": 0.8449860295728908,
+      "high_full_R": 0.8319877403399274,
+      "high_with_original_core_R": 1.002592600631267,
+      "high_with_original_full_R": 0.833215049469511,
+      "low_pass": false,
+      "high_pass": false,
+      "high_with_original_pass": false
+    },
+    {
+      "assembly": 5,
+      "condition": "stressed_both_start4",
+      "specification": {
+        "loss_db": 3,
+        "phase_rad": 0.05,
+        "additional_jitter_rad": 0.03,
+        "leakage_power": 0.01,
+        "source": {
+          "amplitude_sigma": 0.005,
+          "channel_phase_sigma": 0.01,
+          "bias_rad": 0.005,
+          "chirp_rad": 0.05
+        },
+        "transition": "both",
+        "start_tau_encoder": 4,
+        "router_tau_over_encoder": 1
+      },
+      "low_core_R": 1.0750162722148928,
+      "high_core_R": 1.048094977626812,
+      "low_full_R": 0.9427477656792227,
+      "high_full_R": 0.9116051833933025,
+      "high_with_original_core_R": 1.026826268225339,
+      "high_with_original_full_R": 0.8917171178306957,
+      "low_pass": false,
+      "high_pass": false,
+      "high_with_original_pass": false
+    },
+    {
+      "assembly": 5,
+      "condition": "stressed_both_start6",
+      "specification": {
+        "loss_db": 3,
+        "phase_rad": 0.05,
+        "additional_jitter_rad": 0.03,
+        "leakage_power": 0.01,
+        "source": {
+          "amplitude_sigma": 0.005,
+          "channel_phase_sigma": 0.01,
+          "bias_rad": 0.005,
+          "chirp_rad": 0.05
+        },
+        "transition": "both",
+        "start_tau_encoder": 6,
+        "router_tau_over_encoder": 1
+      },
+      "low_core_R": 1.018690764180296,
+      "high_core_R": 1.00690478594366,
+      "low_full_R": 0.8519900436805786,
+      "high_full_R": 0.8360799056335335,
+      "high_with_original_core_R": 1.0026924169075047,
+      "high_with_original_full_R": 0.8340014857571117,
+      "low_pass": false,
+      "high_pass": false,
+      "high_with_original_pass": false
+    }
+  ],
+  "maximum_core_R_change": 0.02692129458808079,
+  "maximum_full_R_change": 0.03114258228592015,
+  "primary_classification_changes": 0,
+  "source_sha256": {
+    "scripts/audit_source_routing_resolution.py": "e7d9e88a46be4de429da7f80a80df07d630248c13514c241953d426d1e11cf54",
+    "configs/source_routing_r1.json": "7543b80cd492bd5c6870204fa84f2cebe89ef53a8965dc7916a6d500b8d87ce7",
+    "owc/source_routing.py": "905828360c893d516ff100a13a9ec526c36edcd76ddafc6e9cfc353e08098bef",
+    "scripts/study_source_routing.py": "c593d654a4fcddd7fb2b82b4b65423c2e8c12a8ea7423e50d05c043090a235fd",
+    "data/matrices/smollm2/L15_q_proj.pt": "8fd62cf985daf4837113f6f55099d60e9c9266618cedb9b931ea4cb08a06b9d5",
+    "data/acts/smollm2/L15_attn_in_train.pt": "0b800fc8c37628ed882eb0fe132192003b07ac00aa2c8ee1d3cf02da04900a27",
+    "data/acts/smollm2/L15_attn_in_eval.pt": "2bdc89a6f53abe633557f8f5fc452c20aa514974f2536213359c93cf25971701",
+    "reports/system_levers/module_m1/s4_a0_os8_p2_g1_nominal.json": "0abc7ad2dc823814c78aae24df8f7064a588176b0de0cd2428a5ff122aa52c94",
+    "runs/_shared_module/fbca06c0ee91/C.npy": "e8fb77eb1d2357425710d7f2142acfa6636ad523e9ca8c0386c34b864c0992e8",
+    "reports/system_levers/module_m1/s4_a0_os12_p2_g1_nominal.json": "885631dfd6d8e5e75b929e5cb1e6560549c1c8372ede7f4f0f428165e99eb3df",
+    "runs/_shared_module/e93b0913d149/C.npy": "4241c8b3d4bf7ecb049cb94ecfedfc65c32fa4c9b2572964bf069fc35daf3a43",
+    "reports/system_levers/source_routing_r1/assembly0_factory.json": "d9d31ab9fd5322fb2ac6c35db0c3939c5af0825cc3f2427b0a6e4f1122505758",
+    "reports/system_levers/module_m1/s4_a5_os8_p2_g1_nominal.json": "9ae4f2274461c16b3f01a0c90caea55c8f281e209158720f535dbf1567e064ac",
+    "runs/_shared_module/f50b47299e14/C.npy": "d01e2e311f06e4249ef31c456a5896e4eaae6195f104abb914e52e81bdadc19e",
+    "reports/system_levers/module_m1/s4_a5_os12_p2_g1_nominal.json": "efada83fab3b1f2bf006dbf65f2005c47af90be43fd9dd087097bcdae426d93a",
+    "runs/_shared_module/8728d3cec2fd/C.npy": "666184e464bd95ed2e6fa94667032470565d23e3049f41e3198516a3604e4cf2",
+    "reports/system_levers/source_routing_r1/assembly5_factory.json": "17fb2892496e2042207abf4b68b8ae8672e13e9a43e6e05fd9ba9a41359a8738"
+  },
+  "created_utc": "2026-11-16T04:32:00.209936+00:00",
+  "hardware_measurements": 0
+}

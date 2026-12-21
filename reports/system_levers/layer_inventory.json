@@ -1,0 +1,313 @@
+{
+  "evidence": "training_only_layer_inventory",
+  "shapes": {
+    "q_proj": [
+      576,
+      576
+    ],
+    "k_proj": [
+      192,
+      576
+    ],
+    "v_proj": [
+      192,
+      576
+    ],
+    "o_proj": [
+      576,
+      576
+    ],
+    "gate_proj": [
+      1536,
+      576
+    ],
+    "up_proj": [
+      1536,
+      576
+    ],
+    "down_proj": [
+      576,
+      1536
+    ]
+  },
+  "resources": {
+    "projections": 7,
+    "tiles": 864,
+    "weights": 3538944,
+    "phase_features": 14155776,
+    "plate_regions": 3456,
+    "scalar_detector_results": 55296,
+    "scalar_adc_values_after_analog_accumulation": 5184,
+    "digital_additions": 50112,
+    "post_readout_gain_multiplications": 55296,
+    "distinct_activation_scalars_with_input_reuse": 3264,
+    "launch_channel_values": 55296,
+    "physical_encoder_modes_if_shared": 64
+  },
+  "activation_structure": {
+    "down_in": {
+      "shape": [
+        8192,
+        1536
+      ],
+      "median_rank99": 62.0,
+      "maximum_rank99": 62,
+      "minimum_top16_energy": 0.5106722161288632
+    },
+    "mlp_in": {
+      "shape": [
+        8192,
+        576
+      ],
+      "median_rank99": 62.0,
+      "maximum_rank99": 63,
+      "minimum_top16_energy": 0.45654185894703464
+    },
+    "o_in": {
+      "shape": [
+        8192,
+        576
+      ],
+      "median_rank99": 59.0,
+      "maximum_rank99": 62,
+      "minimum_top16_energy": 0.5959921448474268
+    },
+    "attn_in": {
+      "shape": [
+        8192,
+        576
+      ],
+      "median_rank99": 61.0,
+      "maximum_rank99": 63,
+      "minimum_top16_energy": 0.49651730975350133
+    }
+  },
+  "pilot_tiles": [
+    {
+      "id": 21,
+      "name": "q_proj",
+      "row": 128,
+      "col": 192,
+      "m": 64,
+      "n": 64,
+      "training_target_energy": 1.6101927021765754,
+      "input_rank99": 34
+    },
+    {
+      "id": 15,
+      "name": "q_proj",
+      "row": 64,
+      "col": 384,
+      "m": 64,
+      "n": 64,
+      "training_target_energy": 0.08152490278000808,
+      "input_rank99": 60
+    },
+    {
+      "id": 59,
+      "name": "q_proj",
+      "row": 384,
+      "col": 320,
+      "m": 64,
+      "n": 64,
+      "training_target_energy": 0.12360892727381992,
+      "input_rank99": 63
+    },
+    {
+      "id": 84,
+      "name": "k_proj",
+      "row": 0,
+      "col": 192,
+      "m": 64,
+      "n": 64,
+      "training_target_energy": 2.2043479698810517,
+      "input_rank99": 34
+    },
+    {
+      "id": 96,
+      "name": "k_proj",
+      "row": 64,
+      "col": 384,
+      "m": 64,
+      "n": 64,
+      "training_target_energy": 0.11444955875254667,
+      "input_rank99": 60
+    },
+    {
+      "id": 107,
+      "name": "k_proj",
+      "row": 128,
+      "col": 512,
+      "m": 64,
+      "n": 64,
+      "training_target_energy": 0.08528271340605734,
+      "input_rank99": 63
+    },
+    {
+      "id": 129,
+      "name": "v_proj",
+      "row": 128,
+      "col": 192,
+      "m": 64,
+      "n": 64,
+      "training_target_energy": 0.16243568725757349,
+      "input_rank99": 34
+    },
+    {
+      "id": 111,
+      "name": "v_proj",
+      "row": 0,
+      "col": 192,
+      "m": 64,
+      "n": 64,
+      "training_target_energy": 0.052288822364437285,
+      "input_rank99": 34
+    },
+    {
+      "id": 122,
+      "name": "v_proj",
+      "row": 64,
+      "col": 320,
+      "m": 64,
+      "n": 64,
+      "training_target_energy": 0.05767485249386489,
+      "input_rank99": 63
+    },
+    {
+      "id": 167,
+      "name": "o_proj",
+      "row": 192,
+      "col": 320,
+      "m": 64,
+      "n": 64,
+      "training_target_energy": 0.4457117342717324,
+      "input_rank99": 59
+    },
+    {
+      "id": 197,
+      "name": "o_proj",
+      "row": 384,
+      "col": 512,
+      "m": 64,
+      "n": 64,
+      "training_target_energy": 0.13477362913062754,
+      "input_rank99": 58
+    },
+    {
+      "id": 155,
+      "name": "o_proj",
+      "row": 128,
+      "col": 128,
+      "m": 64,
+      "n": 64,
+      "training_target_energy": 0.1461675927197889,
+      "input_rank99": 62
+    },
+    {
+      "id": 291,
+      "name": "gate_proj",
+      "row": 512,
+      "col": 192,
+      "m": 64,
+      "n": 64,
+      "training_target_energy": 0.28792934761633016,
+      "input_rank99": 56
+    },
+    {
+      "id": 308,
+      "name": "gate_proj",
+      "row": 640,
+      "col": 128,
+      "m": 64,
+      "n": 64,
+      "training_target_energy": 0.030684252675940955,
+      "input_rank99": 63
+    },
+    {
+      "id": 251,
+      "name": "gate_proj",
+      "row": 192,
+      "col": 512,
+      "m": 64,
+      "n": 64,
+      "training_target_energy": 0.03728447922398232,
+      "input_rank99": 63
+    },
+    {
+      "id": 597,
+      "name": "up_proj",
+      "row": 1152,
+      "col": 192,
+      "m": 64,
+      "n": 64,
+      "training_target_energy": 0.22598644453304706,
+      "input_rank99": 56
+    },
+    {
+      "id": 515,
+      "name": "up_proj",
+      "row": 576,
+      "col": 128,
+      "m": 64,
+      "n": 64,
+      "training_target_energy": 0.029930486187890834,
+      "input_rank99": 63
+    },
+    {
+      "id": 524,
+      "name": "up_proj",
+      "row": 640,
+      "col": 128,
+      "m": 64,
+      "n": 64,
+      "training_target_energy": 0.03553086560948018,
+      "input_rank99": 63
+    },
+    {
+      "id": 822,
+      "name": "down_proj",
+      "row": 448,
+      "col": 384,
+      "m": 64,
+      "n": 64,
+      "training_target_energy": 0.16262408627273034,
+      "input_rank99": 61
+    },
+    {
+      "id": 753,
+      "name": "down_proj",
+      "row": 256,
+      "col": 576,
+      "m": 64,
+      "n": 64,
+      "training_target_energy": 0.06828845256211882,
+      "input_rank99": 62
+    },
+    {
+      "id": 834,
+      "name": "down_proj",
+      "row": 448,
+      "col": 1152,
+      "m": 64,
+      "n": 64,
+      "training_target_energy": 0.0996197622422019,
+      "input_rank99": 62
+    }
+  ],
+  "selection_rule": "Per projection: largest target energy, median target energy, highest input second-moment rank. Training vectors only.",
+  "source_sha256": {
+    "scripts/study_layer_frontend.py": "aa2a4a9b904aebd2b41687e34c61db45bcf3bde84e8e74a189e448263765b81f",
+    "owc/layer_tiles.py": "5bd8101a968bd59b088bb48ebb6ffeca4ae492612632c0ad67f82b041a96990c",
+    "data/matrices/smollm2/L15_q_proj.pt": "8fd62cf985daf4837113f6f55099d60e9c9266618cedb9b931ea4cb08a06b9d5",
+    "data/matrices/smollm2/L15_k_proj.pt": "cb2721c78b57679ef24da4036224f697bc83d4ab18e6d91a796a86c3f498a411",
+    "data/matrices/smollm2/L15_v_proj.pt": "c5f1e0cab18814c69a16453b2398ff11980653c9d98c68744a49c18a15ca77cb",
+    "data/matrices/smollm2/L15_o_proj.pt": "f223b7ca02c35c4801a737bb4ac2ea74b557f2244c2e65aa5b390f49845ffdb3",
+    "data/matrices/smollm2/L15_gate_proj.pt": "c889b3f79b17c7bc3683b26c9061a4344ee1b95fa6d123e908539adc542491ea",
+    "data/matrices/smollm2/L15_up_proj.pt": "4e0957c17816fcc8115c7bc38e6a533c6e81d8947f043e903316fe4ec3161292",
+    "data/matrices/smollm2/L15_down_proj.pt": "f4a04e09babe10e59dc9cd2d375209706a11fb81d6a09e8f389f2e3a82bcae0f",
+    "data/acts/smollm2/L15_down_in_train.pt": "bb6d3b3d612e41d3f58ec2a71b1da7ef936eeab6107fda6caa54f73217e370b8",
+    "data/acts/smollm2/L15_mlp_in_train.pt": "7749ea85a9bbe0dad2ad33dee115c47067e739d9bd894094b1c74cfe4aa71748",
+    "data/acts/smollm2/L15_o_in_train.pt": "dd8987f14ce99a7415be2125798ac3b2409a92d7136bc4ff2d88b31210d3aab5",
+    "data/acts/smollm2/L15_attn_in_train.pt": "0b800fc8c37628ed882eb0fe132192003b07ac00aa2c8ee1d3cf02da04900a27"
+  }
+}

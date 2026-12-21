@@ -1,0 +1,2024 @@
+{
+  "cases": {
+    "44136fa355b3": {},
+    "cfb2e2b90ac7": {
+      "loss_db": 0.5
+    },
+    "ed171e60ab9c": {
+      "loss_db": 1
+    },
+    "f3de37a4c16d": {
+      "loss_db": 2
+    },
+    "2bf5e3f76413": {
+      "loss_db": 3
+    },
+    "806507085b53": {
+      "loss_db": 6
+    },
+    "ab6b586ba11d": {
+      "loss_db": 9
+    },
+    "6c4ca2094def": {
+      "loss_db": 12
+    },
+    "538ce2318a70": {
+      "phase_rad": -0.4
+    },
+    "5abad1c7c9eb": {
+      "phase_rad": -0.2
+    },
+    "514cf451f08f": {
+      "phase_rad": -0.1
+    },
+    "b247146c6c90": {
+      "phase_rad": -0.05
+    },
+    "64e94fb7fe5b": {
+      "phase_rad": -0.025
+    },
+    "0494029a586c": {
+      "phase_rad": 0.025
+    },
+    "eb1c74b79b5f": {
+      "phase_rad": 0.05
+    },
+    "885a51b5c829": {
+      "phase_rad": 0.1
+    },
+    "1a8edf1a8e1c": {
+      "phase_rad": 0.2
+    },
+    "6225cf6b221c": {
+      "phase_rad": 0.4
+    },
+    "1041724957c0": {
+      "additional_jitter_rad": 0.01
+    },
+    "94a6601b2728": {
+      "additional_jitter_rad": 0.03
+    },
+    "04955c4226de": {
+      "additional_jitter_rad": 0.05
+    },
+    "277567dd0b7b": {
+      "additional_jitter_rad": 0.1
+    },
+    "3bcc076e86f6": {
+      "additional_jitter_rad": 0.2
+    },
+    "1fe8ee9a608f": {
+      "source": {
+        "amplitude_sigma": 0.0025
+      }
+    },
+    "8eb2e6ddcdda": {
+      "source": {
+        "amplitude_sigma": 0.005
+      }
+    },
+    "9a2ab11b8ee8": {
+      "source": {
+        "amplitude_sigma": 0.01
+      }
+    },
+    "00360ffc4953": {
+      "source": {
+        "amplitude_sigma": 0.02
+      }
+    },
+    "66d335f4507d": {
+      "source": {
+        "amplitude_sigma": 0.05
+      }
+    },
+    "046373cabbe6": {
+      "source": {
+        "amplitude_sigma": 0.1
+      }
+    },
+    "73db44e8bae8": {
+      "source": {
+        "channel_phase_sigma": 0.005
+      }
+    },
+    "2e3cf16ae655": {
+      "source": {
+        "channel_phase_sigma": 0.01
+      }
+    },
+    "0bf79197285d": {
+      "source": {
+        "channel_phase_sigma": 0.02
+      }
+    },
+    "b09eef58f9b2": {
+      "source": {
+        "channel_phase_sigma": 0.05
+      }
+    },
+    "2b84b53eec9c": {
+      "source": {
+        "channel_phase_sigma": 0.1
+      }
+    },
+    "26b8bc0288d2": {
+      "source": {
+        "gamma": 0.9
+      }
+    },
+    "4d44142d440a": {
+      "source": {
+        "gamma": 0.95
+      }
+    },
+    "8b5346fff896": {
+      "source": {
+        "gamma": 1.05
+      }
+    },
+    "f870837f6bad": {
+      "source": {
+        "gamma": 1.1
+      }
+    },
+    "e43329ea0289": {
+      "source": {
+        "gamma": 1.25
+      }
+    },
+    "34d75433ccb3": {
+      "source": {
+        "bias_rad": -0.05
+      }
+    },
+    "1c410224b9fe": {
+      "source": {
+        "bias_rad": -0.02
+      }
+    },
+    "f5a1715ab963": {
+      "source": {
+        "bias_rad": -0.01
+      }
+    },
+    "c53c30f17a80": {
+      "source": {
+        "bias_rad": -0.005
+      }
+    },
+    "8c466a4909ac": {
+      "source": {
+        "bias_rad": -0.002
+      }
+    },
+    "3caa245302b6": {
+      "source": {
+        "bias_rad": 0.002
+      }
+    },
+    "8dcffc16e994": {
+      "source": {
+        "bias_rad": 0.005
+      }
+    },
+    "36da4b7ee81e": {
+      "source": {
+        "bias_rad": 0.01
+      }
+    },
+    "41b3a2da1b8e": {
+      "source": {
+        "bias_rad": 0.02
+      }
+    },
+    "9506ebb93aaf": {
+      "source": {
+        "bias_rad": 0.05
+      }
+    },
+    "a38384a2b102": {
+      "source": {
+        "chirp_rad": 0.025
+      }
+    },
+    "3000d4d7f1a5": {
+      "source": {
+        "chirp_rad": 0.05
+      }
+    },
+    "5b41d1343ebc": {
+      "source": {
+        "chirp_rad": 0.1
+      }
+    },
+    "6f0077d0fe6c": {
+      "source": {
+        "chirp_rad": 0.2
+      }
+    },
+    "d5ff7e84902a": {
+      "source": {
+        "chirp_rad": 0.4
+      }
+    },
+    "530accdddee5": {
+      "source": {
+        "sign_phase_rad": 0.01
+      }
+    },
+    "69bca2445665": {
+      "source": {
+        "sign_phase_rad": 0.025
+      }
+    },
+    "e5e53d6e1449": {
+      "source": {
+        "sign_phase_rad": 0.05
+      }
+    },
+    "757dc725a78b": {
+      "source": {
+        "sign_phase_rad": 0.1
+      }
+    },
+    "e1fe7d70204b": {
+      "source": {
+        "sign_phase_rad": 0.2
+      }
+    },
+    "1d3bd69f45a4": {
+      "source": {
+        "sign_phase_rad": 0.4
+      }
+    },
+    "9f2d4262de30": {
+      "leakage_power": 0.001
+    },
+    "c86f69545583": {
+      "leakage_power": 0.01
+    },
+    "6b5d80103a6c": {
+      "leakage_power": 0.03
+    },
+    "256dbe8ca36a": {
+      "leakage_power": 0.1
+    },
+    "b2fb6a49d7f4": {
+      "leakage_power": 0.3
+    },
+    "66f46aa47e55": {
+      "source": {
+        "quantization": "field",
+        "bits": 4
+      }
+    },
+    "dde4bd7e07a4": {
+      "source": {
+        "quantization": "field",
+        "bits": 6
+      }
+    },
+    "b388e77d906f": {
+      "source": {
+        "quantization": "power",
+        "bits": 8
+      }
+    },
+    "7101df963ae1": {
+      "source": {
+        "architecture": "scaled"
+      }
+    },
+    "908fd9e2a6a4": {
+      "transition": "vector",
+      "start_tau_encoder": 0,
+      "router_tau_over_encoder": 0.25
+    },
+    "73f4d7c548f3": {
+      "transition": "vector",
+      "start_tau_encoder": 0.25,
+      "router_tau_over_encoder": 0.25
+    },
+    "5efa5c7a02cc": {
+      "transition": "vector",
+      "start_tau_encoder": 0.5,
+      "router_tau_over_encoder": 0.25
+    },
+    "353503df7d41": {
+      "transition": "vector",
+      "start_tau_encoder": 1,
+      "router_tau_over_encoder": 0.25
+    },
+    "5eae51886404": {
+      "transition": "vector",
+      "start_tau_encoder": 2,
+      "router_tau_over_encoder": 0.25
+    },
+    "7f888dfffe5c": {
+      "transition": "vector",
+      "start_tau_encoder": 3,
+      "router_tau_over_encoder": 0.25
+    },
+    "8a0314314c12": {
+      "transition": "vector",
+      "start_tau_encoder": 4,
+      "router_tau_over_encoder": 0.25
+    },
+    "8716a931acf8": {
+      "transition": "vector",
+      "start_tau_encoder": 6,
+      "router_tau_over_encoder": 0.25
+    },
+    "0893ec8d2b5e": {
+      "transition": "vector",
+      "start_tau_encoder": 8,
+      "router_tau_over_encoder": 0.25
+    },
+    "2720bb634f0c": {
+      "transition": "vector",
+      "start_tau_encoder": 12,
+      "router_tau_over_encoder": 0.25
+    },
+    "f7d55f3e1dd6": {
+      "transition": "route",
+      "start_tau_encoder": 0,
+      "router_tau_over_encoder": 0.25
+    },
+    "1670e74eeaea": {
+      "transition": "route",
+      "start_tau_encoder": 0.25,
+      "router_tau_over_encoder": 0.25
+    },
+    "2115907032b0": {
+      "transition": "route",
+      "start_tau_encoder": 0.5,
+      "router_tau_over_encoder": 0.25
+    },
+    "18b9839982fe": {
+      "transition": "route",
+      "start_tau_encoder": 1,
+      "router_tau_over_encoder": 0.25
+    },
+    "0cc6aa747f08": {
+      "transition": "route",
+      "start_tau_encoder": 2,
+      "router_tau_over_encoder": 0.25
+    },
+    "3729f9ca4191": {
+      "transition": "route",
+      "start_tau_encoder": 3,
+      "router_tau_over_encoder": 0.25
+    },
+    "981eb352001f": {
+      "transition": "route",
+      "start_tau_encoder": 4,
+      "router_tau_over_encoder": 0.25
+    },
+    "a02603c03c79": {
+      "transition": "route",
+      "start_tau_encoder": 6,
+      "router_tau_over_encoder": 0.25
+    },
+    "2c2f2f58c7ff": {
+      "transition": "route",
+      "start_tau_encoder": 8,
+      "router_tau_over_encoder": 0.25
+    },
+    "22c8ea362c7c": {
+      "transition": "route",
+      "start_tau_encoder": 12,
+      "router_tau_over_encoder": 0.25
+    },
+    "54cf734365e5": {
+      "transition": "both",
+      "start_tau_encoder": 0,
+      "router_tau_over_encoder": 0.25
+    },
+    "8a1f3e8c001b": {
+      "transition": "both",
+      "start_tau_encoder": 0.25,
+      "router_tau_over_encoder": 0.25
+    },
+    "6fc755f79650": {
+      "transition": "both",
+      "start_tau_encoder": 0.5,
+      "router_tau_over_encoder": 0.25
+    },
+    "f18f666375a5": {
+      "transition": "both",
+      "start_tau_encoder": 1,
+      "router_tau_over_encoder": 0.25
+    },
+    "36fc87037d13": {
+      "transition": "both",
+      "start_tau_encoder": 2,
+      "router_tau_over_encoder": 0.25
+    },
+    "a175038c829c": {
+      "transition": "both",
+      "start_tau_encoder": 3,
+      "router_tau_over_encoder": 0.25
+    },
+    "f0ec63c4efaa": {
+      "transition": "both",
+      "start_tau_encoder": 4,
+      "router_tau_over_encoder": 0.25
+    },
+    "8ce026423ef5": {
+      "transition": "both",
+      "start_tau_encoder": 6,
+      "router_tau_over_encoder": 0.25
+    },
+    "7e7565918714": {
+      "transition": "both",
+      "start_tau_encoder": 8,
+      "router_tau_over_encoder": 0.25
+    },
+    "e7d05aac090d": {
+      "transition": "both",
+      "start_tau_encoder": 12,
+      "router_tau_over_encoder": 0.25
+    },
+    "90fda918be2a": {
+      "transition": "vector",
+      "start_tau_encoder": 0,
+      "router_tau_over_encoder": 1
+    },
+    "fee9d561b9d2": {
+      "transition": "vector",
+      "start_tau_encoder": 0.25,
+      "router_tau_over_encoder": 1
+    },
+    "4648a9262be1": {
+      "transition": "vector",
+      "start_tau_encoder": 0.5,
+      "router_tau_over_encoder": 1
+    },
+    "91769bb53e6e": {
+      "transition": "vector",
+      "start_tau_encoder": 1,
+      "router_tau_over_encoder": 1
+    },
+    "d90ca4ae3aea": {
+      "transition": "vector",
+      "start_tau_encoder": 2,
+      "router_tau_over_encoder": 1
+    },
+    "4f8741a65283": {
+      "transition": "vector",
+      "start_tau_encoder": 3,
+      "router_tau_over_encoder": 1
+    },
+    "010fab9c4049": {
+      "transition": "vector",
+      "start_tau_encoder": 4,
+      "router_tau_over_encoder": 1
+    },
+    "c2b20c9d4b04": {
+      "transition": "vector",
+      "start_tau_encoder": 6,
+      "router_tau_over_encoder": 1
+    },
+    "e404c1181a15": {
+      "transition": "vector",
+      "start_tau_encoder": 8,
+      "router_tau_over_encoder": 1
+    },
+    "cf24d0589019": {
+      "transition": "vector",
+      "start_tau_encoder": 12,
+      "router_tau_over_encoder": 1
+    },
+    "96629f6080e2": {
+      "transition": "route",
+      "start_tau_encoder": 0,
+      "router_tau_over_encoder": 1
+    },
+    "cc1ab8426614": {
+      "transition": "route",
+      "start_tau_encoder": 0.25,
+      "router_tau_over_encoder": 1
+    },
+    "321e3efa4527": {
+      "transition": "route",
+      "start_tau_encoder": 0.5,
+      "router_tau_over_encoder": 1
+    },
+    "f177f5e3b666": {
+      "transition": "route",
+      "start_tau_encoder": 1,
+      "router_tau_over_encoder": 1
+    },
+    "99bc413c5480": {
+      "transition": "route",
+      "start_tau_encoder": 2,
+      "router_tau_over_encoder": 1
+    },
+    "061843ab98e2": {
+      "transition": "route",
+      "start_tau_encoder": 3,
+      "router_tau_over_encoder": 1
+    },
+    "b789b53ba8d5": {
+      "transition": "route",
+      "start_tau_encoder": 4,
+      "router_tau_over_encoder": 1
+    },
+    "b460c1ca2826": {
+      "transition": "route",
+      "start_tau_encoder": 6,
+      "router_tau_over_encoder": 1
+    },
+    "20d376ea6282": {
+      "transition": "route",
+      "start_tau_encoder": 8,
+      "router_tau_over_encoder": 1
+    },
+    "992059609cc2": {
+      "transition": "route",
+      "start_tau_encoder": 12,
+      "router_tau_over_encoder": 1
+    },
+    "c482d3df2d91": {
+      "transition": "both",
+      "start_tau_encoder": 0,
+      "router_tau_over_encoder": 1
+    },
+    "71af97a74cae": {
+      "transition": "both",
+      "start_tau_encoder": 0.25,
+      "router_tau_over_encoder": 1
+    },
+    "02769fcc3b1c": {
+      "transition": "both",
+      "start_tau_encoder": 0.5,
+      "router_tau_over_encoder": 1
+    },
+    "a46813adb036": {
+      "transition": "both",
+      "start_tau_encoder": 1,
+      "router_tau_over_encoder": 1
+    },
+    "a88593929ac7": {
+      "transition": "both",
+      "start_tau_encoder": 2,
+      "router_tau_over_encoder": 1
+    },
+    "0fe056df15b2": {
+      "transition": "both",
+      "start_tau_encoder": 3,
+      "router_tau_over_encoder": 1
+    },
+    "25ae39559fa6": {
+      "transition": "both",
+      "start_tau_encoder": 4,
+      "router_tau_over_encoder": 1
+    },
+    "b511764a1b22": {
+      "transition": "both",
+      "start_tau_encoder": 6,
+      "router_tau_over_encoder": 1
+    },
+    "6693cf8d0678": {
+      "transition": "both",
+      "start_tau_encoder": 8,
+      "router_tau_over_encoder": 1
+    },
+    "f2ab6f9ea4e1": {
+      "transition": "both",
+      "start_tau_encoder": 12,
+      "router_tau_over_encoder": 1
+    },
+    "acc38c2b2d06": {
+      "transition": "vector",
+      "start_tau_encoder": 0,
+      "router_tau_over_encoder": 4
+    },
+    "edcfe512618d": {
+      "transition": "vector",
+      "start_tau_encoder": 0.25,
+      "router_tau_over_encoder": 4
+    },
+    "82bbbb999a89": {
+      "transition": "vector",
+      "start_tau_encoder": 0.5,
+      "router_tau_over_encoder": 4
+    },
+    "079d1a3286d9": {
+      "transition": "vector",
+      "start_tau_encoder": 1,
+      "router_tau_over_encoder": 4
+    },
+    "b642f32d6db5": {
+      "transition": "vector",
+      "start_tau_encoder": 2,
+      "router_tau_over_encoder": 4
+    },
+    "5def9c870363": {
+      "transition": "vector",
+      "start_tau_encoder": 3,
+      "router_tau_over_encoder": 4
+    },
+    "cf336d4096bb": {
+      "transition": "vector",
+      "start_tau_encoder": 4,
+      "router_tau_over_encoder": 4
+    },
+    "567c5a332ff6": {
+      "transition": "vector",
+      "start_tau_encoder": 6,
+      "router_tau_over_encoder": 4
+    },
+    "c8d2c98368e6": {
+      "transition": "vector",
+      "start_tau_encoder": 8,
+      "router_tau_over_encoder": 4
+    },
+    "910ac93ac4f9": {
+      "transition": "vector",
+      "start_tau_encoder": 12,
+      "router_tau_over_encoder": 4
+    },
+    "b47a77776fd5": {
+      "transition": "route",
+      "start_tau_encoder": 0,
+      "router_tau_over_encoder": 4
+    },
+    "8150c4e0fc78": {
+      "transition": "route",
+      "start_tau_encoder": 0.25,
+      "router_tau_over_encoder": 4
+    },
+    "e76f508f96d5": {
+      "transition": "route",
+      "start_tau_encoder": 0.5,
+      "router_tau_over_encoder": 4
+    },
+    "a8986c0b3067": {
+      "transition": "route",
+      "start_tau_encoder": 1,
+      "router_tau_over_encoder": 4
+    },
+    "78e70fe7fc9c": {
+      "transition": "route",
+      "start_tau_encoder": 2,
+      "router_tau_over_encoder": 4
+    },
+    "dd9045550458": {
+      "transition": "route",
+      "start_tau_encoder": 3,
+      "router_tau_over_encoder": 4
+    },
+    "7c224b0dca3f": {
+      "transition": "route",
+      "start_tau_encoder": 4,
+      "router_tau_over_encoder": 4
+    },
+    "5bfd76912dfb": {
+      "transition": "route",
+      "start_tau_encoder": 6,
+      "router_tau_over_encoder": 4
+    },
+    "dcb40528ca46": {
+      "transition": "route",
+      "start_tau_encoder": 8,
+      "router_tau_over_encoder": 4
+    },
+    "504499e65d20": {
+      "transition": "route",
+      "start_tau_encoder": 12,
+      "router_tau_over_encoder": 4
+    },
+    "8b76bc987ad0": {
+      "transition": "both",
+      "start_tau_encoder": 0,
+      "router_tau_over_encoder": 4
+    },
+    "f11eb7e0a376": {
+      "transition": "both",
+      "start_tau_encoder": 0.25,
+      "router_tau_over_encoder": 4
+    },
+    "8dd4b0d3bf5e": {
+      "transition": "both",
+      "start_tau_encoder": 0.5,
+      "router_tau_over_encoder": 4
+    },
+    "21d3bd355726": {
+      "transition": "both",
+      "start_tau_encoder": 1,
+      "router_tau_over_encoder": 4
+    },
+    "34a5fa064a1f": {
+      "transition": "both",
+      "start_tau_encoder": 2,
+      "router_tau_over_encoder": 4
+    },
+    "b828181fbe02": {
+      "transition": "both",
+      "start_tau_encoder": 3,
+      "router_tau_over_encoder": 4
+    },
+    "0f8b5444f19c": {
+      "transition": "both",
+      "start_tau_encoder": 4,
+      "router_tau_over_encoder": 4
+    },
+    "33e25769ab5d": {
+      "transition": "both",
+      "start_tau_encoder": 6,
+      "router_tau_over_encoder": 4
+    },
+    "370acf8f433c": {
+      "transition": "both",
+      "start_tau_encoder": 8,
+      "router_tau_over_encoder": 4
+    },
+    "8b31188b0c15": {
+      "transition": "both",
+      "start_tau_encoder": 12,
+      "router_tau_over_encoder": 4
+    },
+    "8a973b09a9f5": {
+      "loss_db": 1,
+      "phase_rad": 0.025,
+      "additional_jitter_rad": 0.01,
+      "leakage_power": 0.001,
+      "source": {
+        "amplitude_sigma": 0.0025,
+        "channel_phase_sigma": 0.005,
+        "bias_rad": 0.002,
+        "chirp_rad": 0.025
+      }
+    },
+    "e64506b9b2da": {
+      "loss_db": 1,
+      "phase_rad": 0.025,
+      "additional_jitter_rad": 0.01,
+      "leakage_power": 0.001,
+      "source": {
+        "amplitude_sigma": 0.0025,
+        "channel_phase_sigma": 0.005,
+        "bias_rad": 0.002,
+        "chirp_rad": 0.025
+      },
+      "transition": "both",
+      "start_tau_encoder": 2,
+      "router_tau_over_encoder": 1
+    },
+    "f7cfcc26d84e": {
+      "loss_db": 1,
+      "phase_rad": 0.025,
+      "additional_jitter_rad": 0.01,
+      "leakage_power": 0.001,
+      "source": {
+        "amplitude_sigma": 0.0025,
+        "channel_phase_sigma": 0.005,
+        "bias_rad": 0.002,
+        "chirp_rad": 0.025
+      },
+      "transition": "both",
+      "start_tau_encoder": 4,
+      "router_tau_over_encoder": 1
+    },
+    "0f2a0d64f776": {
+      "loss_db": 1,
+      "phase_rad": 0.025,
+      "additional_jitter_rad": 0.01,
+      "leakage_power": 0.001,
+      "source": {
+        "amplitude_sigma": 0.0025,
+        "channel_phase_sigma": 0.005,
+        "bias_rad": 0.002,
+        "chirp_rad": 0.025
+      },
+      "transition": "both",
+      "start_tau_encoder": 6,
+      "router_tau_over_encoder": 1
+    },
+    "009835ed3eb4": {
+      "loss_db": 1,
+      "phase_rad": 0.025,
+      "additional_jitter_rad": 0.01,
+      "leakage_power": 0.001,
+      "source": {
+        "amplitude_sigma": 0.0025,
+        "channel_phase_sigma": 0.005,
+        "bias_rad": 0.002,
+        "chirp_rad": 0.025
+      },
+      "transition": "both",
+      "start_tau_encoder": 8,
+      "router_tau_over_encoder": 1
+    },
+    "68ae815a53f2": {
+      "loss_db": 3,
+      "phase_rad": 0.05,
+      "additional_jitter_rad": 0.03,
+      "leakage_power": 0.01,
+      "source": {
+        "amplitude_sigma": 0.005,
+        "channel_phase_sigma": 0.01,
+        "bias_rad": 0.005,
+        "chirp_rad": 0.05
+      }
+    },
+    "3a69da569700": {
+      "loss_db": 3,
+      "phase_rad": 0.05,
+      "additional_jitter_rad": 0.03,
+      "leakage_power": 0.01,
+      "source": {
+        "amplitude_sigma": 0.005,
+        "channel_phase_sigma": 0.01,
+        "bias_rad": 0.005,
+        "chirp_rad": 0.05
+      },
+      "transition": "both",
+      "start_tau_encoder": 2,
+      "router_tau_over_encoder": 1
+    },
+    "8573274c8244": {
+      "loss_db": 3,
+      "phase_rad": 0.05,
+      "additional_jitter_rad": 0.03,
+      "leakage_power": 0.01,
+      "source": {
+        "amplitude_sigma": 0.005,
+        "channel_phase_sigma": 0.01,
+        "bias_rad": 0.005,
+        "chirp_rad": 0.05
+      },
+      "transition": "both",
+      "start_tau_encoder": 4,
+      "router_tau_over_encoder": 1
+    },
+    "cf041155beef": {
+      "loss_db": 3,
+      "phase_rad": 0.05,
+      "additional_jitter_rad": 0.03,
+      "leakage_power": 0.01,
+      "source": {
+        "amplitude_sigma": 0.005,
+        "channel_phase_sigma": 0.01,
+        "bias_rad": 0.005,
+        "chirp_rad": 0.05
+      },
+      "transition": "both",
+      "start_tau_encoder": 6,
+      "router_tau_over_encoder": 1
+    },
+    "8b65556a3221": {
+      "loss_db": 3,
+      "phase_rad": 0.05,
+      "additional_jitter_rad": 0.03,
+      "leakage_power": 0.01,
+      "source": {
+        "amplitude_sigma": 0.005,
+        "channel_phase_sigma": 0.01,
+        "bias_rad": 0.005,
+        "chirp_rad": 0.05
+      },
+      "transition": "both",
+      "start_tau_encoder": 8,
+      "router_tau_over_encoder": 1
+    }
+  },
+  "index": {
+    "baseline": "44136fa355b3",
+    "axes": {
+      "loss_db": [
+        {
+          "value": 0,
+          "case": "44136fa355b3"
+        },
+        {
+          "value": 0.5,
+          "case": "cfb2e2b90ac7"
+        },
+        {
+          "value": 1,
+          "case": "ed171e60ab9c"
+        },
+        {
+          "value": 2,
+          "case": "f3de37a4c16d"
+        },
+        {
+          "value": 3,
+          "case": "2bf5e3f76413"
+        },
+        {
+          "value": 6,
+          "case": "806507085b53"
+        },
+        {
+          "value": 9,
+          "case": "ab6b586ba11d"
+        },
+        {
+          "value": 12,
+          "case": "6c4ca2094def"
+        }
+      ],
+      "phase_rad": [
+        {
+          "value": -0.4,
+          "case": "538ce2318a70"
+        },
+        {
+          "value": -0.2,
+          "case": "5abad1c7c9eb"
+        },
+        {
+          "value": -0.1,
+          "case": "514cf451f08f"
+        },
+        {
+          "value": -0.05,
+          "case": "b247146c6c90"
+        },
+        {
+          "value": -0.025,
+          "case": "64e94fb7fe5b"
+        },
+        {
+          "value": 0,
+          "case": "44136fa355b3"
+        },
+        {
+          "value": 0.025,
+          "case": "0494029a586c"
+        },
+        {
+          "value": 0.05,
+          "case": "eb1c74b79b5f"
+        },
+        {
+          "value": 0.1,
+          "case": "885a51b5c829"
+        },
+        {
+          "value": 0.2,
+          "case": "1a8edf1a8e1c"
+        },
+        {
+          "value": 0.4,
+          "case": "6225cf6b221c"
+        }
+      ],
+      "additional_jitter_rad": [
+        {
+          "value": 0,
+          "case": "44136fa355b3"
+        },
+        {
+          "value": 0.01,
+          "case": "1041724957c0"
+        },
+        {
+          "value": 0.03,
+          "case": "94a6601b2728"
+        },
+        {
+          "value": 0.05,
+          "case": "04955c4226de"
+        },
+        {
+          "value": 0.1,
+          "case": "277567dd0b7b"
+        },
+        {
+          "value": 0.2,
+          "case": "3bcc076e86f6"
+        }
+      ],
+      "amplitude_sigma": [
+        {
+          "value": 0,
+          "case": "44136fa355b3"
+        },
+        {
+          "value": 0.0025,
+          "case": "1fe8ee9a608f"
+        },
+        {
+          "value": 0.005,
+          "case": "8eb2e6ddcdda"
+        },
+        {
+          "value": 0.01,
+          "case": "9a2ab11b8ee8"
+        },
+        {
+          "value": 0.02,
+          "case": "00360ffc4953"
+        },
+        {
+          "value": 0.05,
+          "case": "66d335f4507d"
+        },
+        {
+          "value": 0.1,
+          "case": "046373cabbe6"
+        }
+      ],
+      "channel_phase_sigma": [
+        {
+          "value": 0,
+          "case": "44136fa355b3"
+        },
+        {
+          "value": 0.005,
+          "case": "73db44e8bae8"
+        },
+        {
+          "value": 0.01,
+          "case": "2e3cf16ae655"
+        },
+        {
+          "value": 0.02,
+          "case": "0bf79197285d"
+        },
+        {
+          "value": 0.05,
+          "case": "b09eef58f9b2"
+        },
+        {
+          "value": 0.1,
+          "case": "2b84b53eec9c"
+        }
+      ],
+      "gamma": [
+        {
+          "value": 0.9,
+          "case": "26b8bc0288d2"
+        },
+        {
+          "value": 0.95,
+          "case": "4d44142d440a"
+        },
+        {
+          "value": 1,
+          "case": "44136fa355b3"
+        },
+        {
+          "value": 1.05,
+          "case": "8b5346fff896"
+        },
+        {
+          "value": 1.1,
+          "case": "f870837f6bad"
+        },
+        {
+          "value": 1.25,
+          "case": "e43329ea0289"
+        }
+      ],
+      "bias_rad": [
+        {
+          "value": -0.05,
+          "case": "34d75433ccb3"
+        },
+        {
+          "value": -0.02,
+          "case": "1c410224b9fe"
+        },
+        {
+          "value": -0.01,
+          "case": "f5a1715ab963"
+        },
+        {
+          "value": -0.005,
+          "case": "c53c30f17a80"
+        },
+        {
+          "value": -0.002,
+          "case": "8c466a4909ac"
+        },
+        {
+          "value": 0,
+          "case": "44136fa355b3"
+        },
+        {
+          "value": 0.002,
+          "case": "3caa245302b6"
+        },
+        {
+          "value": 0.005,
+          "case": "8dcffc16e994"
+        },
+        {
+          "value": 0.01,
+          "case": "36da4b7ee81e"
+        },
+        {
+          "value": 0.02,
+          "case": "41b3a2da1b8e"
+        },
+        {
+          "value": 0.05,
+          "case": "9506ebb93aaf"
+        }
+      ],
+      "chirp_rad": [
+        {
+          "value": 0,
+          "case": "44136fa355b3"
+        },
+        {
+          "value": 0.025,
+          "case": "a38384a2b102"
+        },
+        {
+          "value": 0.05,
+          "case": "3000d4d7f1a5"
+        },
+        {
+          "value": 0.1,
+          "case": "5b41d1343ebc"
+        },
+        {
+          "value": 0.2,
+          "case": "6f0077d0fe6c"
+        },
+        {
+          "value": 0.4,
+          "case": "d5ff7e84902a"
+        }
+      ],
+      "sign_phase_rad": [
+        {
+          "value": 0,
+          "case": "44136fa355b3"
+        },
+        {
+          "value": 0.01,
+          "case": "530accdddee5"
+        },
+        {
+          "value": 0.025,
+          "case": "69bca2445665"
+        },
+        {
+          "value": 0.05,
+          "case": "e5e53d6e1449"
+        },
+        {
+          "value": 0.1,
+          "case": "757dc725a78b"
+        },
+        {
+          "value": 0.2,
+          "case": "e1fe7d70204b"
+        },
+        {
+          "value": 0.4,
+          "case": "1d3bd69f45a4"
+        }
+      ],
+      "leakage_power": [
+        {
+          "value": 0,
+          "case": "44136fa355b3"
+        },
+        {
+          "value": 0.001,
+          "case": "9f2d4262de30"
+        },
+        {
+          "value": 0.01,
+          "case": "c86f69545583"
+        },
+        {
+          "value": 0.03,
+          "case": "6b5d80103a6c"
+        },
+        {
+          "value": 0.1,
+          "case": "256dbe8ca36a"
+        },
+        {
+          "value": 0.3,
+          "case": "b2fb6a49d7f4"
+        }
+      ]
+    },
+    "coding": [
+      {
+        "quantization": "field",
+        "bits": 4,
+        "case": "66f46aa47e55"
+      },
+      {
+        "quantization": "field",
+        "bits": 6,
+        "case": "dde4bd7e07a4"
+      },
+      {
+        "quantization": "field",
+        "bits": 8,
+        "case": "44136fa355b3"
+      },
+      {
+        "quantization": "power",
+        "bits": 8,
+        "case": "b388e77d906f"
+      }
+    ],
+    "scaled_control": "7101df963ae1",
+    "settling": [
+      {
+        "condition": "hold",
+        "router_tau_over_encoder": 0.25,
+        "start_tau_encoder": 0,
+        "case": "44136fa355b3"
+      },
+      {
+        "condition": "hold",
+        "router_tau_over_encoder": 0.25,
+        "start_tau_encoder": 0.25,
+        "case": "44136fa355b3"
+      },
+      {
+        "condition": "hold",
+        "router_tau_over_encoder": 0.25,
+        "start_tau_encoder": 0.5,
+        "case": "44136fa355b3"
+      },
+      {
+        "condition": "hold",
+        "router_tau_over_encoder": 0.25,
+        "start_tau_encoder": 1,
+        "case": "44136fa355b3"
+      },
+      {
+        "condition": "hold",
+        "router_tau_over_encoder": 0.25,
+        "start_tau_encoder": 2,
+        "case": "44136fa355b3"
+      },
+      {
+        "condition": "hold",
+        "router_tau_over_encoder": 0.25,
+        "start_tau_encoder": 3,
+        "case": "44136fa355b3"
+      },
+      {
+        "condition": "hold",
+        "router_tau_over_encoder": 0.25,
+        "start_tau_encoder": 4,
+        "case": "44136fa355b3"
+      },
+      {
+        "condition": "hold",
+        "router_tau_over_encoder": 0.25,
+        "start_tau_encoder": 6,
+        "case": "44136fa355b3"
+      },
+      {
+        "condition": "hold",
+        "router_tau_over_encoder": 0.25,
+        "start_tau_encoder": 8,
+        "case": "44136fa355b3"
+      },
+      {
+        "condition": "hold",
+        "router_tau_over_encoder": 0.25,
+        "start_tau_encoder": 12,
+        "case": "44136fa355b3"
+      },
+      {
+        "condition": "vector",
+        "router_tau_over_encoder": 0.25,
+        "start_tau_encoder": 0,
+        "case": "908fd9e2a6a4"
+      },
+      {
+        "condition": "vector",
+        "router_tau_over_encoder": 0.25,
+        "start_tau_encoder": 0.25,
+        "case": "73f4d7c548f3"
+      },
+      {
+        "condition": "vector",
+        "router_tau_over_encoder": 0.25,
+        "start_tau_encoder": 0.5,
+        "case": "5efa5c7a02cc"
+      },
+      {
+        "condition": "vector",
+        "router_tau_over_encoder": 0.25,
+        "start_tau_encoder": 1,
+        "case": "353503df7d41"
+      },
+      {
+        "condition": "vector",
+        "router_tau_over_encoder": 0.25,
+        "start_tau_encoder": 2,
+        "case": "5eae51886404"
+      },
+      {
+        "condition": "vector",
+        "router_tau_over_encoder": 0.25,
+        "start_tau_encoder": 3,
+        "case": "7f888dfffe5c"
+      },
+      {
+        "condition": "vector",
+        "router_tau_over_encoder": 0.25,
+        "start_tau_encoder": 4,
+        "case": "8a0314314c12"
+      },
+      {
+        "condition": "vector",
+        "router_tau_over_encoder": 0.25,
+        "start_tau_encoder": 6,
+        "case": "8716a931acf8"
+      },
+      {
+        "condition": "vector",
+        "router_tau_over_encoder": 0.25,
+        "start_tau_encoder": 8,
+        "case": "0893ec8d2b5e"
+      },
+      {
+        "condition": "vector",
+        "router_tau_over_encoder": 0.25,
+        "start_tau_encoder": 12,
+        "case": "2720bb634f0c"
+      },
+      {
+        "condition": "route",
+        "router_tau_over_encoder": 0.25,
+        "start_tau_encoder": 0,
+        "case": "f7d55f3e1dd6"
+      },
+      {
+        "condition": "route",
+        "router_tau_over_encoder": 0.25,
+        "start_tau_encoder": 0.25,
+        "case": "1670e74eeaea"
+      },
+      {
+        "condition": "route",
+        "router_tau_over_encoder": 0.25,
+        "start_tau_encoder": 0.5,
+        "case": "2115907032b0"
+      },
+      {
+        "condition": "route",
+        "router_tau_over_encoder": 0.25,
+        "start_tau_encoder": 1,
+        "case": "18b9839982fe"
+      },
+      {
+        "condition": "route",
+        "router_tau_over_encoder": 0.25,
+        "start_tau_encoder": 2,
+        "case": "0cc6aa747f08"
+      },
+      {
+        "condition": "route",
+        "router_tau_over_encoder": 0.25,
+        "start_tau_encoder": 3,
+        "case": "3729f9ca4191"
+      },
+      {
+        "condition": "route",
+        "router_tau_over_encoder": 0.25,
+        "start_tau_encoder": 4,
+        "case": "981eb352001f"
+      },
+      {
+        "condition": "route",
+        "router_tau_over_encoder": 0.25,
+        "start_tau_encoder": 6,
+        "case": "a02603c03c79"
+      },
+      {
+        "condition": "route",
+        "router_tau_over_encoder": 0.25,
+        "start_tau_encoder": 8,
+        "case": "2c2f2f58c7ff"
+      },
+      {
+        "condition": "route",
+        "router_tau_over_encoder": 0.25,
+        "start_tau_encoder": 12,
+        "case": "22c8ea362c7c"
+      },
+      {
+        "condition": "both",
+        "router_tau_over_encoder": 0.25,
+        "start_tau_encoder": 0,
+        "case": "54cf734365e5"
+      },
+      {
+        "condition": "both",
+        "router_tau_over_encoder": 0.25,
+        "start_tau_encoder": 0.25,
+        "case": "8a1f3e8c001b"
+      },
+      {
+        "condition": "both",
+        "router_tau_over_encoder": 0.25,
+        "start_tau_encoder": 0.5,
+        "case": "6fc755f79650"
+      },
+      {
+        "condition": "both",
+        "router_tau_over_encoder": 0.25,
+        "start_tau_encoder": 1,
+        "case": "f18f666375a5"
+      },
+      {
+        "condition": "both",
+        "router_tau_over_encoder": 0.25,
+        "start_tau_encoder": 2,
+        "case": "36fc87037d13"
+      },
+      {
+        "condition": "both",
+        "router_tau_over_encoder": 0.25,
+        "start_tau_encoder": 3,
+        "case": "a175038c829c"
+      },
+      {
+        "condition": "both",
+        "router_tau_over_encoder": 0.25,
+        "start_tau_encoder": 4,
+        "case": "f0ec63c4efaa"
+      },
+      {
+        "condition": "both",
+        "router_tau_over_encoder": 0.25,
+        "start_tau_encoder": 6,
+        "case": "8ce026423ef5"
+      },
+      {
+        "condition": "both",
+        "router_tau_over_encoder": 0.25,
+        "start_tau_encoder": 8,
+        "case": "7e7565918714"
+      },
+      {
+        "condition": "both",
+        "router_tau_over_encoder": 0.25,
+        "start_tau_encoder": 12,
+        "case": "e7d05aac090d"
+      },
+      {
+        "condition": "hold",
+        "router_tau_over_encoder": 1,
+        "start_tau_encoder": 0,
+        "case": "44136fa355b3"
+      },
+      {
+        "condition": "hold",
+        "router_tau_over_encoder": 1,
+        "start_tau_encoder": 0.25,
+        "case": "44136fa355b3"
+      },
+      {
+        "condition": "hold",
+        "router_tau_over_encoder": 1,
+        "start_tau_encoder": 0.5,
+        "case": "44136fa355b3"
+      },
+      {
+        "condition": "hold",
+        "router_tau_over_encoder": 1,
+        "start_tau_encoder": 1,
+        "case": "44136fa355b3"
+      },
+      {
+        "condition": "hold",
+        "router_tau_over_encoder": 1,
+        "start_tau_encoder": 2,
+        "case": "44136fa355b3"
+      },
+      {
+        "condition": "hold",
+        "router_tau_over_encoder": 1,
+        "start_tau_encoder": 3,
+        "case": "44136fa355b3"
+      },
+      {
+        "condition": "hold",
+        "router_tau_over_encoder": 1,
+        "start_tau_encoder": 4,
+        "case": "44136fa355b3"
+      },
+      {
+        "condition": "hold",
+        "router_tau_over_encoder": 1,
+        "start_tau_encoder": 6,
+        "case": "44136fa355b3"
+      },
+      {
+        "condition": "hold",
+        "router_tau_over_encoder": 1,
+        "start_tau_encoder": 8,
+        "case": "44136fa355b3"
+      },
+      {
+        "condition": "hold",
+        "router_tau_over_encoder": 1,
+        "start_tau_encoder": 12,
+        "case": "44136fa355b3"
+      },
+      {
+        "condition": "vector",
+        "router_tau_over_encoder": 1,
+        "start_tau_encoder": 0,
+        "case": "90fda918be2a"
+      },
+      {
+        "condition": "vector",
+        "router_tau_over_encoder": 1,
+        "start_tau_encoder": 0.25,
+        "case": "fee9d561b9d2"
+      },
+      {
+        "condition": "vector",
+        "router_tau_over_encoder": 1,
+        "start_tau_encoder": 0.5,
+        "case": "4648a9262be1"
+      },
+      {
+        "condition": "vector",
+        "router_tau_over_encoder": 1,
+        "start_tau_encoder": 1,
+        "case": "91769bb53e6e"
+      },
+      {
+        "condition": "vector",
+        "router_tau_over_encoder": 1,
+        "start_tau_encoder": 2,
+        "case": "d90ca4ae3aea"
+      },
+      {
+        "condition": "vector",
+        "router_tau_over_encoder": 1,
+        "start_tau_encoder": 3,
+        "case": "4f8741a65283"
+      },
+      {
+        "condition": "vector",
+        "router_tau_over_encoder": 1,
+        "start_tau_encoder": 4,
+        "case": "010fab9c4049"
+      },
+      {
+        "condition": "vector",
+        "router_tau_over_encoder": 1,
+        "start_tau_encoder": 6,
+        "case": "c2b20c9d4b04"
+      },
+      {
+        "condition": "vector",
+        "router_tau_over_encoder": 1,
+        "start_tau_encoder": 8,
+        "case": "e404c1181a15"
+      },
+      {
+        "condition": "vector",
+        "router_tau_over_encoder": 1,
+        "start_tau_encoder": 12,
+        "case": "cf24d0589019"
+      },
+      {
+        "condition": "route",
+        "router_tau_over_encoder": 1,
+        "start_tau_encoder": 0,
+        "case": "96629f6080e2"
+      },
+      {
+        "condition": "route",
+        "router_tau_over_encoder": 1,
+        "start_tau_encoder": 0.25,
+        "case": "cc1ab8426614"
+      },
+      {
+        "condition": "route",
+        "router_tau_over_encoder": 1,
+        "start_tau_encoder": 0.5,
+        "case": "321e3efa4527"
+      },
+      {
+        "condition": "route",
+        "router_tau_over_encoder": 1,
+        "start_tau_encoder": 1,
+        "case": "f177f5e3b666"
+      },
+      {
+        "condition": "route",
+        "router_tau_over_encoder": 1,
+        "start_tau_encoder": 2,
+        "case": "99bc413c5480"
+      },
+      {
+        "condition": "route",
+        "router_tau_over_encoder": 1,
+        "start_tau_encoder": 3,
+        "case": "061843ab98e2"
+      },
+      {
+        "condition": "route",
+        "router_tau_over_encoder": 1,
+        "start_tau_encoder": 4,
+        "case": "b789b53ba8d5"
+      },
+      {
+        "condition": "route",
+        "router_tau_over_encoder": 1,
+        "start_tau_encoder": 6,
+        "case": "b460c1ca2826"
+      },
+      {
+        "condition": "route",
+        "router_tau_over_encoder": 1,
+        "start_tau_encoder": 8,
+        "case": "20d376ea6282"
+      },
+      {
+        "condition": "route",
+        "router_tau_over_encoder": 1,
+        "start_tau_encoder": 12,
+        "case": "992059609cc2"
+      },
+      {
+        "condition": "both",
+        "router_tau_over_encoder": 1,
+        "start_tau_encoder": 0,
+        "case": "c482d3df2d91"
+      },
+      {
+        "condition": "both",
+        "router_tau_over_encoder": 1,
+        "start_tau_encoder": 0.25,
+        "case": "71af97a74cae"
+      },
+      {
+        "condition": "both",
+        "router_tau_over_encoder": 1,
+        "start_tau_encoder": 0.5,
+        "case": "02769fcc3b1c"
+      },
+      {
+        "condition": "both",
+        "router_tau_over_encoder": 1,
+        "start_tau_encoder": 1,
+        "case": "a46813adb036"
+      },
+      {
+        "condition": "both",
+        "router_tau_over_encoder": 1,
+        "start_tau_encoder": 2,
+        "case": "a88593929ac7"
+      },
+      {
+        "condition": "both",
+        "router_tau_over_encoder": 1,
+        "start_tau_encoder": 3,
+        "case": "0fe056df15b2"
+      },
+      {
+        "condition": "both",
+        "router_tau_over_encoder": 1,
+        "start_tau_encoder": 4,
+        "case": "25ae39559fa6"
+      },
+      {
+        "condition": "both",
+        "router_tau_over_encoder": 1,
+        "start_tau_encoder": 6,
+        "case": "b511764a1b22"
+      },
+      {
+        "condition": "both",
+        "router_tau_over_encoder": 1,
+        "start_tau_encoder": 8,
+        "case": "6693cf8d0678"
+      },
+      {
+        "condition": "both",
+        "router_tau_over_encoder": 1,
+        "start_tau_encoder": 12,
+        "case": "f2ab6f9ea4e1"
+      },
+      {
+        "condition": "hold",
+        "router_tau_over_encoder": 4,
+        "start_tau_encoder": 0,
+        "case": "44136fa355b3"
+      },
+      {
+        "condition": "hold",
+        "router_tau_over_encoder": 4,
+        "start_tau_encoder": 0.25,
+        "case": "44136fa355b3"
+      },
+      {
+        "condition": "hold",
+        "router_tau_over_encoder": 4,
+        "start_tau_encoder": 0.5,
+        "case": "44136fa355b3"
+      },
+      {
+        "condition": "hold",
+        "router_tau_over_encoder": 4,
+        "start_tau_encoder": 1,
+        "case": "44136fa355b3"
+      },
+      {
+        "condition": "hold",
+        "router_tau_over_encoder": 4,
+        "start_tau_encoder": 2,
+        "case": "44136fa355b3"
+      },
+      {
+        "condition": "hold",
+        "router_tau_over_encoder": 4,
+        "start_tau_encoder": 3,
+        "case": "44136fa355b3"
+      },
+      {
+        "condition": "hold",
+        "router_tau_over_encoder": 4,
+        "start_tau_encoder": 4,
+        "case": "44136fa355b3"
+      },
+      {
+        "condition": "hold",
+        "router_tau_over_encoder": 4,
+        "start_tau_encoder": 6,
+        "case": "44136fa355b3"
+      },
+      {
+        "condition": "hold",
+        "router_tau_over_encoder": 4,
+        "start_tau_encoder": 8,
+        "case": "44136fa355b3"
+      },
+      {
+        "condition": "hold",
+        "router_tau_over_encoder": 4,
+        "start_tau_encoder": 12,
+        "case": "44136fa355b3"
+      },
+      {
+        "condition": "vector",
+        "router_tau_over_encoder": 4,
+        "start_tau_encoder": 0,
+        "case": "acc38c2b2d06"
+      },
+      {
+        "condition": "vector",
+        "router_tau_over_encoder": 4,
+        "start_tau_encoder": 0.25,
+        "case": "edcfe512618d"
+      },
+      {
+        "condition": "vector",
+        "router_tau_over_encoder": 4,
+        "start_tau_encoder": 0.5,
+        "case": "82bbbb999a89"
+      },
+      {
+        "condition": "vector",
+        "router_tau_over_encoder": 4,
+        "start_tau_encoder": 1,
+        "case": "079d1a3286d9"
+      },
+      {
+        "condition": "vector",
+        "router_tau_over_encoder": 4,
+        "start_tau_encoder": 2,
+        "case": "b642f32d6db5"
+      },
+      {
+        "condition": "vector",
+        "router_tau_over_encoder": 4,
+        "start_tau_encoder": 3,
+        "case": "5def9c870363"
+      },
+      {
+        "condition": "vector",
+        "router_tau_over_encoder": 4,
+        "start_tau_encoder": 4,
+        "case": "cf336d4096bb"
+      },
+      {
+        "condition": "vector",
+        "router_tau_over_encoder": 4,
+        "start_tau_encoder": 6,
+        "case": "567c5a332ff6"
+      },
+      {
+        "condition": "vector",
+        "router_tau_over_encoder": 4,
+        "start_tau_encoder": 8,
+        "case": "c8d2c98368e6"
+      },
+      {
+        "condition": "vector",
+        "router_tau_over_encoder": 4,
+        "start_tau_encoder": 12,
+        "case": "910ac93ac4f9"
+      },
+      {
+        "condition": "route",
+        "router_tau_over_encoder": 4,
+        "start_tau_encoder": 0,
+        "case": "b47a77776fd5"
+      },
+      {
+        "condition": "route",
+        "router_tau_over_encoder": 4,
+        "start_tau_encoder": 0.25,
+        "case": "8150c4e0fc78"
+      },
+      {
+        "condition": "route",
+        "router_tau_over_encoder": 4,
+        "start_tau_encoder": 0.5,
+        "case": "e76f508f96d5"
+      },
+      {
+        "condition": "route",
+        "router_tau_over_encoder": 4,
+        "start_tau_encoder": 1,
+        "case": "a8986c0b3067"
+      },
+      {
+        "condition": "route",
+        "router_tau_over_encoder": 4,
+        "start_tau_encoder": 2,
+        "case": "78e70fe7fc9c"
+      },
+      {
+        "condition": "route",
+        "router_tau_over_encoder": 4,
+        "start_tau_encoder": 3,
+        "case": "dd9045550458"
+      },
+      {
+        "condition": "route",
+        "router_tau_over_encoder": 4,
+        "start_tau_encoder": 4,
+        "case": "7c224b0dca3f"
+      },
+      {
+        "condition": "route",
+        "router_tau_over_encoder": 4,
+        "start_tau_encoder": 6,
+        "case": "5bfd76912dfb"
+      },
+      {
+        "condition": "route",
+        "router_tau_over_encoder": 4,
+        "start_tau_encoder": 8,
+        "case": "dcb40528ca46"
+      },
+      {
+        "condition": "route",
+        "router_tau_over_encoder": 4,
+        "start_tau_encoder": 12,
+        "case": "504499e65d20"
+      },
+      {
+        "condition": "both",
+        "router_tau_over_encoder": 4,
+        "start_tau_encoder": 0,
+        "case": "8b76bc987ad0"
+      },
+      {
+        "condition": "both",
+        "router_tau_over_encoder": 4,
+        "start_tau_encoder": 0.25,
+        "case": "f11eb7e0a376"
+      },
+      {
+        "condition": "both",
+        "router_tau_over_encoder": 4,
+        "start_tau_encoder": 0.5,
+        "case": "8dd4b0d3bf5e"
+      },
+      {
+        "condition": "both",
+        "router_tau_over_encoder": 4,
+        "start_tau_encoder": 1,
+        "case": "21d3bd355726"
+      },
+      {
+        "condition": "both",
+        "router_tau_over_encoder": 4,
+        "start_tau_encoder": 2,
+        "case": "34a5fa064a1f"
+      },
+      {
+        "condition": "both",
+        "router_tau_over_encoder": 4,
+        "start_tau_encoder": 3,
+        "case": "b828181fbe02"
+      },
+      {
+        "condition": "both",
+        "router_tau_over_encoder": 4,
+        "start_tau_encoder": 4,
+        "case": "0f8b5444f19c"
+      },
+      {
+        "condition": "both",
+        "router_tau_over_encoder": 4,
+        "start_tau_encoder": 6,
+        "case": "33e25769ab5d"
+      },
+      {
+        "condition": "both",
+        "router_tau_over_encoder": 4,
+        "start_tau_encoder": 8,
+        "case": "370acf8f433c"
+      },
+      {
+        "condition": "both",
+        "router_tau_over_encoder": 4,
+        "start_tau_encoder": 12,
+        "case": "8b31188b0c15"
+      }
+    ],
+    "joint": [
+      {
+        "id": "modest",
+        "transition": "steady",
+        "case": "8a973b09a9f5"
+      },
+      {
+        "id": "modest",
+        "transition": "both",
+        "start_tau_encoder": 2,
+        "case": "e64506b9b2da"
+      },
+      {
+        "id": "modest",
+        "transition": "both",
+        "start_tau_encoder": 4,
+        "case": "f7cfcc26d84e"
+      },
+      {
+        "id": "modest",
+        "transition": "both",
+        "start_tau_encoder": 6,
+        "case": "0f2a0d64f776"
+      },
+      {
+        "id": "modest",
+        "transition": "both",
+        "start_tau_encoder": 8,
+        "case": "009835ed3eb4"
+      },
+      {
+        "id": "stressed",
+        "transition": "steady",
+        "case": "68ae815a53f2"
+      },
+      {
+        "id": "stressed",
+        "transition": "both",
+        "start_tau_encoder": 2,
+        "case": "3a69da569700"
+      },
+      {
+        "id": "stressed",
+        "transition": "both",
+        "start_tau_encoder": 4,
+        "case": "8573274c8244"
+      },
+      {
+        "id": "stressed",
+        "transition": "both",
+        "start_tau_encoder": 6,
+        "case": "cf041155beef"
+      },
+      {
+        "id": "stressed",
+        "transition": "both",
+        "start_tau_encoder": 8,
+        "case": "8b65556a3221"
+      }
+    ]
+  },
+  "source_sha256": {
+    "scripts/study_source_routing.py": "c593d654a4fcddd7fb2b82b4b65423c2e8c12a8ea7423e50d05c043090a235fd",
+    "owc/source_routing.py": "905828360c893d516ff100a13a9ec526c36edcd76ddafc6e9cfc353e08098bef",
+    "configs/source_routing_r1.json": "7543b80cd492bd5c6870204fa84f2cebe89ef53a8965dc7916a6d500b8d87ce7",
+    "owc/baselines.py": "fa31ce1a3c7225114ca2ae3f50199840e80d7ad9a7f4a660d11f6fe3c6f00569",
+    "owc/levers.py": "b58d05b4c8e0b2eda69cf1cb0a945935b10b9da681e5145ce4d99993d34655ae",
+    "data/matrices/smollm2/L15_q_proj.pt": "8fd62cf985daf4837113f6f55099d60e9c9266618cedb9b931ea4cb08a06b9d5",
+    "data/acts/smollm2/L15_attn_in_train.pt": "0b800fc8c37628ed882eb0fe132192003b07ac00aa2c8ee1d3cf02da04900a27",
+    "data/acts/smollm2/L15_attn_in_eval.pt": "2bdc89a6f53abe633557f8f5fc452c20aa514974f2536213359c93cf25971701"
+  }
+}

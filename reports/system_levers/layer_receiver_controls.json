@@ -1,0 +1,354 @@
+{
+  "evidence": "ideal_transfer_training_tune_receiver_sweep",
+  "settings_base": {
+    "input_bits": 8,
+    "adc_bits": 8,
+    "adc_clip_rms": 8.0,
+    "photons": 1000.0,
+    "reference_jitter_rad": 0.02,
+    "read_noise": 0.25
+  },
+  "calibration": [
+    2304,
+    4352
+  ],
+  "tune": [
+    2048,
+    2304
+  ],
+  "rows": [
+    {
+      "name": "q_proj",
+      "input_bits": 8,
+      "adc_bits": 8,
+      "adc_clip_rms": 8.0,
+      "int4_error": 0.0886593366437316,
+      "error": 0.02358273182056357,
+      "int4_ratio": 0.265992649091526
+    },
+    {
+      "name": "q_proj",
+      "input_bits": 8,
+      "adc_bits": 8,
+      "adc_clip_rms": 16,
+      "int4_error": 0.0886593366437316,
+      "error": 0.03280014456035404,
+      "int4_ratio": 0.36995702654710844
+    },
+    {
+      "name": "q_proj",
+      "input_bits": 8,
+      "adc_bits": 10,
+      "adc_clip_rms": 16,
+      "int4_error": 0.0886593366437316,
+      "error": 0.02013801951490623,
+      "int4_ratio": 0.22713929832149302
+    },
+    {
+      "name": "q_proj",
+      "input_bits": 8,
+      "adc_bits": 10,
+      "adc_clip_rms": 32,
+      "int4_error": 0.0886593366437316,
+      "error": 0.023199356716510414,
+      "int4_ratio": 0.26166851224857046
+    },
+    {
+      "name": "q_proj",
+      "input_bits": 8,
+      "adc_bits": 12,
+      "adc_clip_rms": 32,
+      "int4_error": 0.0886593366437316,
+      "error": 0.019302148093719853,
+      "int4_ratio": 0.21771139763072606
+    },
+    {
+      "name": "k_proj",
+      "input_bits": 8,
+      "adc_bits": 8,
+      "adc_clip_rms": 8.0,
+      "int4_error": 0.07329800074107477,
+      "error": 0.03081953149708288,
+      "int4_ratio": 0.4204689239199428
+    },
+    {
+      "name": "k_proj",
+      "input_bits": 8,
+      "adc_bits": 8,
+      "adc_clip_rms": 16,
+      "int4_error": 0.07329800074107477,
+      "error": 0.03346495499238052,
+      "int4_ratio": 0.45656026977591785
+    },
+    {
+      "name": "k_proj",
+      "input_bits": 8,
+      "adc_bits": 10,
+      "adc_clip_rms": 16,
+      "int4_error": 0.07329800074107477,
+      "error": 0.0196553755829272,
+      "int4_ratio": 0.26815704909005394
+    },
+    {
+      "name": "k_proj",
+      "input_bits": 8,
+      "adc_bits": 10,
+      "adc_clip_rms": 32,
+      "int4_error": 0.07329800074107477,
+      "error": 0.02316187986068122,
+      "int4_ratio": 0.31599606573855366
+    },
+    {
+      "name": "k_proj",
+      "input_bits": 8,
+      "adc_bits": 12,
+      "adc_clip_rms": 32,
+      "int4_error": 0.07329800074107477,
+      "error": 0.018731980640162377,
+      "int4_ratio": 0.2555592301396202
+    },
+    {
+      "name": "v_proj",
+      "input_bits": 8,
+      "adc_bits": 8,
+      "adc_clip_rms": 8.0,
+      "int4_error": 0.17748114043679183,
+      "error": 0.04002492918151186,
+      "int4_ratio": 0.22551652013846704
+    },
+    {
+      "name": "v_proj",
+      "input_bits": 8,
+      "adc_bits": 8,
+      "adc_clip_rms": 16,
+      "int4_error": 0.17748114043679183,
+      "error": 0.05084047184740254,
+      "int4_ratio": 0.2864556297208879
+    },
+    {
+      "name": "v_proj",
+      "input_bits": 8,
+      "adc_bits": 10,
+      "adc_clip_rms": 16,
+      "int4_error": 0.17748114043679183,
+      "error": 0.03677485585321689,
+      "int4_ratio": 0.20720430217380698
+    },
+    {
+      "name": "v_proj",
+      "input_bits": 8,
+      "adc_bits": 10,
+      "adc_clip_rms": 32,
+      "int4_error": 0.17748114043679183,
+      "error": 0.040025438125591416,
+      "int4_ratio": 0.2255193877337411
+    },
+    {
+      "name": "v_proj",
+      "input_bits": 8,
+      "adc_bits": 12,
+      "adc_clip_rms": 32,
+      "int4_error": 0.17748114043679183,
+      "error": 0.035964504281230054,
+      "int4_ratio": 0.2026384560788782
+    },
+    {
+      "name": "o_proj",
+      "input_bits": 8,
+      "adc_bits": 8,
+      "adc_clip_rms": 8.0,
+      "int4_error": 0.09418200625625071,
+      "error": 0.05254046478788388,
+      "int4_ratio": 0.5578609638547262
+    },
+    {
+      "name": "o_proj",
+      "input_bits": 8,
+      "adc_bits": 8,
+      "adc_clip_rms": 16,
+      "int4_error": 0.09418200625625071,
+      "error": 0.04267527897990924,
+      "int4_ratio": 0.4531149916662234
+    },
+    {
+      "name": "o_proj",
+      "input_bits": 8,
+      "adc_bits": 10,
+      "adc_clip_rms": 16,
+      "int4_error": 0.09418200625625071,
+      "error": 0.027859215821715515,
+      "int4_ratio": 0.2958018938980347
+    },
+    {
+      "name": "o_proj",
+      "input_bits": 8,
+      "adc_bits": 10,
+      "adc_clip_rms": 32,
+      "int4_error": 0.09418200625625071,
+      "error": 0.02631402834451738,
+      "int4_ratio": 0.27939549591800034
+    },
+    {
+      "name": "o_proj",
+      "input_bits": 8,
+      "adc_bits": 12,
+      "adc_clip_rms": 32,
+      "int4_error": 0.09418200625625071,
+      "error": 0.020782989045350943,
+      "int4_ratio": 0.22066836194595937
+    },
+    {
+      "name": "gate_proj",
+      "input_bits": 8,
+      "adc_bits": 8,
+      "adc_clip_rms": 8.0,
+      "int4_error": 0.07986427562670168,
+      "error": 0.023902910149130246,
+      "int4_ratio": 0.29929414574366453
+    },
+    {
+      "name": "gate_proj",
+      "input_bits": 8,
+      "adc_bits": 8,
+      "adc_clip_rms": 16,
+      "int4_error": 0.07986427562670168,
+      "error": 0.034512641028775486,
+      "int4_ratio": 0.432141163967893
+    },
+    {
+      "name": "gate_proj",
+      "input_bits": 8,
+      "adc_bits": 10,
+      "adc_clip_rms": 16,
+      "int4_error": 0.07986427562670168,
+      "error": 0.019773829946531898,
+      "int4_ratio": 0.24759292927112897
+    },
+    {
+      "name": "gate_proj",
+      "input_bits": 8,
+      "adc_bits": 10,
+      "adc_clip_rms": 32,
+      "int4_error": 0.07986427562670168,
+      "error": 0.02346841670974121,
+      "int4_ratio": 0.293853747818816
+    },
+    {
+      "name": "gate_proj",
+      "input_bits": 8,
+      "adc_bits": 12,
+      "adc_clip_rms": 32,
+      "int4_error": 0.07986427562670168,
+      "error": 0.018730973585219638,
+      "int4_ratio": 0.23453507138499807
+    },
+    {
+      "name": "up_proj",
+      "input_bits": 8,
+      "adc_bits": 8,
+      "adc_clip_rms": 8.0,
+      "int4_error": 0.10745621882296522,
+      "error": 0.027140658817321063,
+      "int4_ratio": 0.25257410985245504
+    },
+    {
+      "name": "up_proj",
+      "input_bits": 8,
+      "adc_bits": 8,
+      "adc_clip_rms": 16,
+      "int4_error": 0.10745621882296522,
+      "error": 0.039038388337197145,
+      "int4_ratio": 0.3632957567724687
+    },
+    {
+      "name": "up_proj",
+      "input_bits": 8,
+      "adc_bits": 10,
+      "adc_clip_rms": 16,
+      "int4_error": 0.10745621882296522,
+      "error": 0.023119111767718813,
+      "int4_ratio": 0.21514912790489765
+    },
+    {
+      "name": "up_proj",
+      "input_bits": 8,
+      "adc_bits": 10,
+      "adc_clip_rms": 32,
+      "int4_error": 0.10745621882296522,
+      "error": 0.02706753127440619,
+      "int4_ratio": 0.2518935764806699
+    },
+    {
+      "name": "up_proj",
+      "input_bits": 8,
+      "adc_bits": 12,
+      "adc_clip_rms": 32,
+      "int4_error": 0.10745621882296522,
+      "error": 0.02203461609655737,
+      "int4_ratio": 0.20505668576389735
+    },
+    {
+      "name": "down_proj",
+      "input_bits": 8,
+      "adc_bits": 8,
+      "adc_clip_rms": 8.0,
+      "int4_error": 0.10940614070901736,
+      "error": 0.05484328118945758,
+      "int4_ratio": 0.5012815627536101
+    },
+    {
+      "name": "down_proj",
+      "input_bits": 8,
+      "adc_bits": 8,
+      "adc_clip_rms": 16,
+      "int4_error": 0.10940614070901736,
+      "error": 0.04201125874358953,
+      "int4_ratio": 0.3839936083233665
+    },
+    {
+      "name": "down_proj",
+      "input_bits": 8,
+      "adc_bits": 10,
+      "adc_clip_rms": 16,
+      "int4_error": 0.10940614070901736,
+      "error": 0.02570241716207696,
+      "int4_ratio": 0.2349266411876874
+    },
+    {
+      "name": "down_proj",
+      "input_bits": 8,
+      "adc_bits": 10,
+      "adc_clip_rms": 32,
+      "int4_error": 0.10940614070901736,
+      "error": 0.02795111204070214,
+      "int4_ratio": 0.25548028528894434
+    },
+    {
+      "name": "down_proj",
+      "input_bits": 8,
+      "adc_bits": 12,
+      "adc_clip_rms": 32,
+      "int4_error": 0.10940614070901736,
+      "error": 0.022473496954244842,
+      "int4_ratio": 0.20541348784083885
+    }
+  ],
+  "source_sha256": {
+    "scripts/study_decoder_receiver.py": "907c8773588917278909dd3717c6823b79512098611913a9b649eec880c4ebc0",
+    "owc/candidate.py": "e70a4f4ac9afd7994f7fc82f34799b157b0a478dbd991db7cbca2cd9633094c8",
+    "owc/projection.py": "e9f37b524534b68bcf526b93984a9cd973b4f3f41956ee91af07398244870817",
+    "owc/layer_tiles.py": "5bd8101a968bd59b088bb48ebb6ffeca4ae492612632c0ad67f82b041a96990c",
+    "owc/baselines.py": "fa31ce1a3c7225114ca2ae3f50199840e80d7ad9a7f4a660d11f6fe3c6f00569",
+    "data/matrices/smollm2/L15_q_proj.pt": "8fd62cf985daf4837113f6f55099d60e9c9266618cedb9b931ea4cb08a06b9d5",
+    "data/matrices/smollm2/L15_k_proj.pt": "cb2721c78b57679ef24da4036224f697bc83d4ab18e6d91a796a86c3f498a411",
+    "data/matrices/smollm2/L15_v_proj.pt": "c5f1e0cab18814c69a16453b2398ff11980653c9d98c68744a49c18a15ca77cb",
+    "data/matrices/smollm2/L15_o_proj.pt": "f223b7ca02c35c4801a737bb4ac2ea74b557f2244c2e65aa5b390f49845ffdb3",
+    "data/matrices/smollm2/L15_gate_proj.pt": "c889b3f79b17c7bc3683b26c9061a4344ee1b95fa6d123e908539adc542491ea",
+    "data/matrices/smollm2/L15_up_proj.pt": "4e0957c17816fcc8115c7bc38e6a533c6e81d8947f043e903316fe4ec3161292",
+    "data/matrices/smollm2/L15_down_proj.pt": "f4a04e09babe10e59dc9cd2d375209706a11fb81d6a09e8f389f2e3a82bcae0f",
+    "data/acts/smollm2/L15_mlp_in_train.pt": "7749ea85a9bbe0dad2ad33dee115c47067e739d9bd894094b1c74cfe4aa71748",
+    "data/acts/smollm2/L15_down_in_train.pt": "bb6d3b3d612e41d3f58ec2a71b1da7ef936eeab6107fda6caa54f73217e370b8",
+    "data/acts/smollm2/L15_o_in_train.pt": "dd8987f14ce99a7415be2125798ac3b2409a92d7136bc4ff2d88b31210d3aab5",
+    "data/acts/smollm2/L15_attn_in_train.pt": "0b800fc8c37628ed882eb0fe132192003b07ac00aa2c8ee1d3cf02da04900a27"
+  }
+}

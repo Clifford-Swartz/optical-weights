@@ -1,0 +1,297 @@
+{
+  "experiment_key": "88bdce9f8dcf",
+  "specification": {
+    "module": 6,
+    "oversample": 8,
+    "chunk_execution": 2,
+    "optics": {
+      "wavelength": 9.4e-07,
+      "pitch_wl": 16,
+      "P": 64,
+      "K": 4,
+      "oversample": 8,
+      "pad_factor": 2,
+      "d_rel": 1,
+      "d0_rel": null,
+      "dK_rel": null,
+      "band_limit": true,
+      "levels": 16,
+      "aperture": "opaque",
+      "encoding": "signed",
+      "in_arrangement": "square",
+      "pair_layout": "interleaved",
+      "in_fill": 0.5,
+      "out_fill": 0.5,
+      "out_arrangement": "square",
+      "ref_phase": 0.0,
+      "dtype": "complex64"
+    },
+    "tiles": [
+      {
+        "id": 96,
+        "name": "k_proj",
+        "row": 64,
+        "col": 384,
+        "m": 64,
+        "n": 64,
+        "module": 6,
+        "port": 0
+      },
+      {
+        "id": 97,
+        "name": "k_proj",
+        "row": 64,
+        "col": 448,
+        "m": 64,
+        "n": 64,
+        "module": 6,
+        "port": 1
+      },
+      {
+        "id": 98,
+        "name": "k_proj",
+        "row": 64,
+        "col": 512,
+        "m": 64,
+        "n": 64,
+        "module": 6,
+        "port": 2
+      },
+      {
+        "id": 99,
+        "name": "k_proj",
+        "row": 128,
+        "col": 0,
+        "m": 64,
+        "n": 64,
+        "module": 6,
+        "port": 3
+      },
+      {
+        "id": 100,
+        "name": "k_proj",
+        "row": 128,
+        "col": 64,
+        "m": 64,
+        "n": 64,
+        "module": 6,
+        "port": 4
+      },
+      {
+        "id": 101,
+        "name": "k_proj",
+        "row": 128,
+        "col": 128,
+        "m": 64,
+        "n": 64,
+        "module": 6,
+        "port": 5
+      },
+      {
+        "id": 102,
+        "name": "k_proj",
+        "row": 128,
+        "col": 192,
+        "m": 64,
+        "n": 64,
+        "module": 6,
+        "port": 6
+      },
+      {
+        "id": 103,
+        "name": "k_proj",
+        "row": 128,
+        "col": 256,
+        "m": 64,
+        "n": 64,
+        "module": 6,
+        "port": 7
+      },
+      {
+        "id": 104,
+        "name": "k_proj",
+        "row": 128,
+        "col": 320,
+        "m": 64,
+        "n": 64,
+        "module": 6,
+        "port": 8
+      },
+      {
+        "id": 105,
+        "name": "k_proj",
+        "row": 128,
+        "col": 384,
+        "m": 64,
+        "n": 64,
+        "module": 6,
+        "port": 9
+      },
+      {
+        "id": 106,
+        "name": "k_proj",
+        "row": 128,
+        "col": 448,
+        "m": 64,
+        "n": 64,
+        "module": 6,
+        "port": 10
+      },
+      {
+        "id": 107,
+        "name": "k_proj",
+        "row": 128,
+        "col": 512,
+        "m": 64,
+        "n": 64,
+        "module": 6,
+        "port": 11
+      },
+      {
+        "id": 108,
+        "name": "v_proj",
+        "row": 0,
+        "col": 0,
+        "m": 64,
+        "n": 64,
+        "module": 6,
+        "port": 12
+      },
+      {
+        "id": 109,
+        "name": "v_proj",
+        "row": 0,
+        "col": 64,
+        "m": 64,
+        "n": 64,
+        "module": 6,
+        "port": 13
+      },
+      {
+        "id": 110,
+        "name": "v_proj",
+        "row": 0,
+        "col": 128,
+        "m": 64,
+        "n": 64,
+        "module": 6,
+        "port": 14
+      },
+      {
+        "id": 111,
+        "name": "v_proj",
+        "row": 0,
+        "col": 192,
+        "m": 64,
+        "n": 64,
+        "module": 6,
+        "port": 15
+      }
+    ],
+    "source_sha256": {
+      "owc/system.py": "9b2d6a94a7f48aa6b2cfb150c418e957afb25931a417b2a053e0fb83e880a6d6",
+      "runs/_decoder_tiles/1b975b34d5f0/phase_tile109.npy": "7d6b8cb8bbeb283634f9dc5d351739cf7e3745731cb4c78b4feb42d6747799b1",
+      "owc/noise.py": "cc138606e4e95b4579ad904f21f583e385d4bc571a44d4364746c66f8e3ad8b6",
+      "runs/_decoder_tiles/1b975b34d5f0/phase_tile111.npy": "2eb6164e445de3caba87afe180435baec4750d88087f4d3678cda64b43c746df",
+      "runs/_decoder_tiles/1b975b34d5f0/phase_tile98.npy": "159a33916a771307a842d21f4c59c9b4a677c1abc049952ffefca9d9690ab5ea",
+      "owc/propagate.py": "2493d327e053924efba5ff6225bb75212102d4948424f18bff77413b39bf11c5",
+      "runs/_decoder_tiles/1b975b34d5f0/phase_tile100.npy": "15239ba5c352641513fe08c661f427a433ac4e94f92098160dd8336e3bf921fd",
+      "owc/config.py": "111bfe8530247acf2c3fea6482c928a9ffe5605ab6fdac081f3593348c1384b5",
+      "scripts/propagate_packed_layer.py": "1390d19850540c33f138f3b648b4a3f609459e63cee688b9936575a89413a4bd",
+      "runs/_decoder_tiles/1b975b34d5f0/phase_tile102.npy": "da5b0b825bf87862a17afdec9e51d1fa1f9122dbfad1864547da00e7115b095c",
+      "reports/system_levers/layer_inventory.json": "a61710d89ca5aad77de4eec47cc0d8def68f958cbd4c3a376dfd50c9dff902fc",
+      "runs/_decoder_tiles/1b975b34d5f0/phase_tile105.npy": "d2f0e6e24c45e22925922b3206371b7c5ddd7eeaaaf0c1ef4b3a6eceb441994d",
+      "runs/_decoder_tiles/1b975b34d5f0/phase_tile108.npy": "e77553ecc3b5b5e9a0b03a7f7cfffbb7f59d05d9356ece01767a51931f0e3188",
+      "runs/_decoder_tiles/1b975b34d5f0/phase_tile110.npy": "2296d77118c247d94693e24ef4296db61d8000514dec2f9374fd444d0b6fc0cc",
+      "owc/shared_module.py": "2c25995f96825b54610ad4667df9670807fa6560dea0f6a985a4c02cb5a322c0",
+      "owc/detect.py": "060330e3e737345221504cb6af0ead6ad1e36131dd0a63c5117ab091b6400747",
+      "runs/_decoder_tiles/1b975b34d5f0/phase_tile96.npy": "5fab5a42f3c60987a934f51add0f680d39ef7f9623a6d1dacac643662a44c85c",
+      "runs/_decoder_tiles/1b975b34d5f0/phase_tile106.npy": "c3905a6441c476bb7e0832d795c45648b2fde9cbe783496421aab669583ec158",
+      "owc/encode.py": "fb4d3ff9a873e6e92f8951e49ab1cf435dfd535831fa35503e8ef03facf5bddf",
+      "runs/_decoder_tiles/1b975b34d5f0/phase_tile99.npy": "131117b72c8c31502637f50f8aaf7fe355e395b2fbbc7949dce8c75e340e953e",
+      "runs/_decoder_tiles/1b975b34d5f0/phase_tile97.npy": "7e0a030341d5f76cb3cb1cb4c24966150eaa0e3da8664095337b908754bc6d3f",
+      "owc/utils.py": "f2399a2be901a98e123c074b9422ffb51f4071776fd76ff991e4da6e0391348a",
+      "configs/packed_layer_p2.json": "ff170e5bf003f55ca409e8620fdf11d85222f1c53e878e8168d3d4ce77e40f51",
+      "configs/candidate_c1.json": "05b55b90ca552241336c95770e0ab0d7dbd4138afbabbcdb55226a154bcd8176",
+      "runs/_decoder_tiles/1b975b34d5f0/phase_tile103.npy": "be79e9d9bfbc9ffb7b02d313d0eba1d2ed64bdca267ba1ebd9caccf2e24288fa",
+      "runs/_decoder_tiles/1b975b34d5f0/phase_tile104.npy": "c4feff8565a2fcd91db26f7d8d34f9b03a669c06bf28b86b039d979e6871a073",
+      "runs/_decoder_tiles/1b975b34d5f0/phase_tile107.npy": "405914100a11505b3877ec1d14498a804ae56e99252a745c5a9dd29dd0fe7463",
+      "owc/packed_layer.py": "d70d2a18cec6fd57cf6ef181dfc8074f94f3207b7d4e1dfe9ac8927e8bc5bc49",
+      "runs/_decoder_tiles/1b975b34d5f0/phase_tile101.npy": "3ccfff79ab1b6cd78c58352f2a3136bb7acbc05f524e620f3aa3fa72827b3c48",
+      "scripts/run_packed_wave_campaign.py": "97b2d4f488b12d6f70f48f64d1467effa5fc3cb58baa625520dfc63203fa88f5"
+    }
+  },
+  "source_sha256": {
+    "owc/system.py": "9b2d6a94a7f48aa6b2cfb150c418e957afb25931a417b2a053e0fb83e880a6d6",
+    "runs/_decoder_tiles/1b975b34d5f0/phase_tile109.npy": "7d6b8cb8bbeb283634f9dc5d351739cf7e3745731cb4c78b4feb42d6747799b1",
+    "owc/noise.py": "cc138606e4e95b4579ad904f21f583e385d4bc571a44d4364746c66f8e3ad8b6",
+    "runs/_decoder_tiles/1b975b34d5f0/phase_tile111.npy": "2eb6164e445de3caba87afe180435baec4750d88087f4d3678cda64b43c746df",
+    "runs/_decoder_tiles/1b975b34d5f0/phase_tile98.npy": "159a33916a771307a842d21f4c59c9b4a677c1abc049952ffefca9d9690ab5ea",
+    "owc/propagate.py": "2493d327e053924efba5ff6225bb75212102d4948424f18bff77413b39bf11c5",
+    "runs/_decoder_tiles/1b975b34d5f0/phase_tile100.npy": "15239ba5c352641513fe08c661f427a433ac4e94f92098160dd8336e3bf921fd",
+    "owc/config.py": "111bfe8530247acf2c3fea6482c928a9ffe5605ab6fdac081f3593348c1384b5",
+    "scripts/propagate_packed_layer.py": "1390d19850540c33f138f3b648b4a3f609459e63cee688b9936575a89413a4bd",
+    "runs/_decoder_tiles/1b975b34d5f0/phase_tile102.npy": "da5b0b825bf87862a17afdec9e51d1fa1f9122dbfad1864547da00e7115b095c",
+    "reports/system_levers/layer_inventory.json": "a61710d89ca5aad77de4eec47cc0d8def68f958cbd4c3a376dfd50c9dff902fc",
+    "runs/_decoder_tiles/1b975b34d5f0/phase_tile105.npy": "d2f0e6e24c45e22925922b3206371b7c5ddd7eeaaaf0c1ef4b3a6eceb441994d",
+    "runs/_decoder_tiles/1b975b34d5f0/phase_tile108.npy": "e77553ecc3b5b5e9a0b03a7f7cfffbb7f59d05d9356ece01767a51931f0e3188",
+    "runs/_decoder_tiles/1b975b34d5f0/phase_tile110.npy": "2296d77118c247d94693e24ef4296db61d8000514dec2f9374fd444d0b6fc0cc",
+    "owc/shared_module.py": "2c25995f96825b54610ad4667df9670807fa6560dea0f6a985a4c02cb5a322c0",
+    "owc/detect.py": "060330e3e737345221504cb6af0ead6ad1e36131dd0a63c5117ab091b6400747",
+    "runs/_decoder_tiles/1b975b34d5f0/phase_tile96.npy": "5fab5a42f3c60987a934f51add0f680d39ef7f9623a6d1dacac643662a44c85c",
+    "runs/_decoder_tiles/1b975b34d5f0/phase_tile106.npy": "c3905a6441c476bb7e0832d795c45648b2fde9cbe783496421aab669583ec158",
+    "owc/encode.py": "fb4d3ff9a873e6e92f8951e49ab1cf435dfd535831fa35503e8ef03facf5bddf",
+    "runs/_decoder_tiles/1b975b34d5f0/phase_tile99.npy": "131117b72c8c31502637f50f8aaf7fe355e395b2fbbc7949dce8c75e340e953e",
+    "runs/_decoder_tiles/1b975b34d5f0/phase_tile97.npy": "7e0a030341d5f76cb3cb1cb4c24966150eaa0e3da8664095337b908754bc6d3f",
+    "owc/utils.py": "f2399a2be901a98e123c074b9422ffb51f4071776fd76ff991e4da6e0391348a",
+    "configs/packed_layer_p2.json": "ff170e5bf003f55ca409e8620fdf11d85222f1c53e878e8168d3d4ce77e40f51",
+    "configs/candidate_c1.json": "05b55b90ca552241336c95770e0ab0d7dbd4138afbabbcdb55226a154bcd8176",
+    "runs/_decoder_tiles/1b975b34d5f0/phase_tile103.npy": "be79e9d9bfbc9ffb7b02d313d0eba1d2ed64bdca267ba1ebd9caccf2e24288fa",
+    "runs/_decoder_tiles/1b975b34d5f0/phase_tile104.npy": "c4feff8565a2fcd91db26f7d8d34f9b03a669c06bf28b86b039d979e6871a073",
+    "runs/_decoder_tiles/1b975b34d5f0/phase_tile107.npy": "405914100a11505b3877ec1d14498a804ae56e99252a745c5a9dd29dd0fe7463",
+    "owc/packed_layer.py": "d70d2a18cec6fd57cf6ef181dfc8074f94f3207b7d4e1dfe9ac8927e8bc5bc49",
+    "runs/_decoder_tiles/1b975b34d5f0/phase_tile101.npy": "3ccfff79ab1b6cd78c58352f2a3136bb7acbc05f524e620f3aa3fa72827b3c48",
+    "scripts/run_packed_wave_campaign.py": "97b2d4f488b12d6f70f48f64d1467effa5fc3cb58baa625520dfc63203fa88f5"
+  },
+  "transfer": "runs/_packed_p2/88bdce9f8dcf/C.npy",
+  "transfer_sha256": "d2078653051ab297b67c22d64436a6739603a548bad575ac7769fcbe0c92a54a",
+  "complete": true,
+  "maximum_singular_value": 0.059857405722141266,
+  "shared_shifts": [
+    [
+      -0.01480953145181324,
+      -0.02231904021042782
+    ],
+    [
+      -0.019722434855511305,
+      -0.014708775691956832
+    ],
+    [
+      0.007221534070825951,
+      0.014602570959782409
+    ],
+    [
+      -0.029302384672142398,
+      -0.005829264661973373
+    ]
+  ],
+  "shared_rotations": [
+    -3.510775805274113e-05,
+    5.431895332732817e-05,
+    -0.00023210431188994764,
+    -0.00018899541874665445
+  ],
+  "physical_gaps_m": [
+    0.015402009898838269,
+    0.01540026902823649,
+    0.015400335684734066,
+    0.015402118858154162,
+    0.015401217472755755
+  ],
+  "wavelength_m": 9.400214923602497e-07,
+  "modeled_carrier_phase_rad": 2.207821128705484,
+  "peak_gpu_gb": 5.9083147048950195,
+  "seconds": 144.7187876701355,
+  "anchor_reused": false,
+  "created_utc": "2026-11-16T05:47:24.859321+00:00"
+}

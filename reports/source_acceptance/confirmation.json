@@ -1,0 +1,196 @@
+{
+  "spectral_refinement": [
+    {
+      "bandwidth_nm": 2.0,
+      "coarse_error": 0.06407072891806904,
+      "refined": {
+        "error": 0.06326907322311955,
+        "fixed_gain_error": 0.1045562708404716,
+        "gain": -624.5724410843518,
+        "eta_signal": 7.55173125193835e-05,
+        "output_energy_ratio": 0.9977896082623062
+      },
+      "nodes_nm": [
+        -1.0,
+        -0.75,
+        -0.5,
+        -0.375,
+        -0.25,
+        -0.175,
+        -0.1,
+        -0.05,
+        0.0,
+        0.05,
+        0.1,
+        0.175,
+        0.25,
+        0.375,
+        0.5,
+        0.75,
+        1.0
+      ]
+    },
+    {
+      "bandwidth_nm": 4.0,
+      "coarse_error": 0.14868647132470234,
+      "refined": {
+        "error": 0.14979666492189547,
+        "fixed_gain_error": 0.30831771696800814,
+        "gain": -788.1754434807393,
+        "eta_signal": 4.668443543563584e-05,
+        "output_energy_ratio": 0.982301317675149
+      },
+      "nodes_nm": [
+        -2.0,
+        -1.5,
+        -1.0,
+        -0.75,
+        -0.5,
+        -0.375,
+        -0.25,
+        -0.175,
+        -0.1,
+        -0.05,
+        0.0,
+        0.05,
+        0.1,
+        0.175,
+        0.25,
+        0.375,
+        0.5,
+        0.75,
+        1.0,
+        1.5,
+        2.0
+      ]
+    }
+  ],
+  "projected_reference_angular": [
+    {
+      "radius_mrad": 0.0,
+      "reference_power_fraction": 1.0,
+      "result": {
+        "error": 0.04907138608532284,
+        "fixed_gain_error": 0.049071386053735226,
+        "gain": -571.9608885679404,
+        "eta_signal": 9.009936729044362e-05,
+        "output_energy_ratio": 0.9983463200842938
+      }
+    },
+    {
+      "radius_mrad": 0.03,
+      "reference_power_fraction": 0.9921761259220384,
+      "result": {
+        "error": 0.049117009975423946,
+        "fixed_gain_error": 0.049513094811470544,
+        "gain": -575.799756581828,
+        "eta_signal": 8.890535689834146e-05,
+        "output_energy_ratio": 0.9983842000868594
+      }
+    },
+    {
+      "radius_mrad": 0.1,
+      "reference_power_fraction": 0.9168661351418194,
+      "result": {
+        "error": 0.051304954614741924,
+        "fixed_gain_error": 0.08711457930229771,
+        "gain": -615.7116534446104,
+        "eta_signal": 7.77669735588781e-05,
+        "output_energy_ratio": 0.9985659677865553
+      }
+    },
+    {
+      "radius_mrad": 0.3,
+      "reference_power_fraction": 0.4811739945675155,
+      "result": {
+        "error": 0.11754019054750102,
+        "fixed_gain_error": 0.4695494747205546,
+        "gain": -1056.4075190547726,
+        "eta_signal": 2.616728670711334e-05,
+        "output_energy_ratio": 0.9891188445736318
+      }
+    },
+    {
+      "radius_mrad": 1.0,
+      "reference_power_fraction": 0.05437968813362833,
+      "result": {
+        "error": 0.10614428293910236,
+        "fixed_gain_error": 0.9434131615478335,
+        "gain": -10029.688812809978,
+        "eta_signal": 2.9247051705843023e-07,
+        "output_energy_ratio": 0.9965149669024651
+      }
+    },
+    {
+      "radius_mrad": 4.65,
+      "reference_power_fraction": 0.0027214817475281713,
+      "result": {
+        "error": 0.05543605720919045,
+        "fixed_gain_error": 0.997237987415509,
+        "gain": -206565.7311529086,
+        "eta_signal": 6.906087805976583e-10,
+        "output_energy_ratio": 0.998103229443041
+      }
+    }
+  ],
+  "covariance_grid_convergence": {
+    "radius_mrad": 4.65,
+    "reference_power_fraction": 0.002721437030597917,
+    "result": {
+      "error": 0.05543378963715905,
+      "fixed_gain_error": 0.9972379691800151,
+      "gain": -206564.34382750967,
+      "eta_signal": 6.906177254634262e-10,
+      "output_energy_ratio": 0.9981027500811912
+    }
+  },
+  "joint_source": [
+    {
+      "spectral_nodes": 3,
+      "bandwidth_nm": 2.0,
+      "radius_mrad": 0.1,
+      "reference_power_fraction": 0.9168660515671653,
+      "result": {
+        "error": 0.06482284633459183,
+        "fixed_gain_error": 0.16052467840669477,
+        "gain": -671.3892800063197,
+        "eta_signal": 6.536414324016703e-05,
+        "output_energy_ratio": 0.9979647332971475
+      }
+    },
+    {
+      "spectral_nodes": 5,
+      "bandwidth_nm": 2.0,
+      "radius_mrad": 0.1,
+      "reference_power_fraction": 0.9168660515671655,
+      "result": {
+        "error": 0.06488815083735959,
+        "fixed_gain_error": 0.16058667977660737,
+        "gain": -671.4176378928966,
+        "eta_signal": 6.535751403978966e-05,
+        "output_energy_ratio": 0.9979478167320683
+      }
+    }
+  ],
+  "validation_error_target": 0.09013173667834459,
+  "model": "Uniform square-aperture reference-mode projection; analytic uniform-disk mutual coherence",
+  "limitations": [
+    "Scalar nondispersive frozen plates; no detector/photon/fabrication noise.",
+    "Reference fraction is the fraction of reference-arm light surviving projection, not total-system optical efficiency.",
+    "Accepting extra angles can preserve mean accuracy while adding unreferenced signal/background noise.",
+    "A real reference relay, solar radiometry and a noise model must be specified before revising exposure times."
+  ],
+  "full_solar_disk_joint": {
+    "bandwidth_nm": 2.0,
+    "radius_mrad": 4.65,
+    "spectral_nodes": 5,
+    "reference_power_fraction": 0.0027214821279382497,
+    "result": {
+      "error": 0.06827138387423157,
+      "fixed_gain_error": 0.9974701083955378,
+      "gain": -225268.3302074065,
+      "eta_signal": 5.803339482233356e-10,
+      "output_energy_ratio": 0.9974820109409506
+    }
+  }
+}

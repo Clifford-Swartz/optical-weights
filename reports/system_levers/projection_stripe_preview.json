@@ -1,0 +1,9 @@
+{
+  "scope": "First 64 output rows of the 576x576 projection; nine compiled optical tiles",
+  "subset_ratio": 0.577927360313898,
+  "full_R_lower_bound": 0.20551832175587023,
+  "completed_tiles": 27,
+  "subset_passes": true,
+  "note": "Subset success is not a full-projection pass; the lower bound cannot establish success.",
+  "hardware_measurements": 0
+}

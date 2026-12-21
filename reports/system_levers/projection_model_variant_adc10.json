@@ -1,0 +1,31 @@
+{
+  "name": "Monolithic 576 / input10 ADC10",
+  "input_bits": 10,
+  "adc_bits": 10,
+  "photons": 1000,
+  "ppl": 17.477055606023786,
+  "baseline_ppl": 17.463197575068815,
+  "delta_ppl": 0.013858030954970957,
+  "int4_full_q_proj_ppl": 17.47113664221336,
+  "matches_int4_q_proj_ppl": false,
+  "predicted_tokens": 303831,
+  "windows": 297,
+  "optical_weight_fraction_of_q_proj": 1.0,
+  "new_masks": false,
+  "operating_point_selected_on": "Additional validation vectors; model test does not refit masks or calibration",
+  "hardware_measurements": 0,
+  "signal_source_joule_per_calibration_vector_floor": 9.350264864147847e-10,
+  "detected_quadrature_fraction": 0.9432190622300468,
+  "excludes": "LO, routing/encoder loss, wall efficiency and electronics",
+  "physical_readout": "Serial tile launches; independent reference jitter per readout",
+  "source_sha256": {
+    "scripts/audit_projection_variant.py": "ccbcd9430fe11b23baa05e5f9f91cc3ae364ca10572b3c59f3a467cfe2bc5316",
+    "reports/system_levers/projection_full_audit.json": "b8117f11671b253cdd5e998d1d8464c7ac389ebf6ff4183ad02aae51bc53f55a",
+    "data/matrices/smollm2/L15_q_proj.pt": "8fd62cf985daf4837113f6f55099d60e9c9266618cedb9b931ea4cb08a06b9d5",
+    "data/acts/smollm2/L15_attn_in_train.pt": "0b800fc8c37628ed882eb0fe132192003b07ac00aa2c8ee1d3cf02da04900a27",
+    "scripts/audit_full_projection.py": "86f118737541ffa74ea279c3d402df6ecaedaf897d5538c17a823ee3cc8f2e6f",
+    "reports/system_levers/projection_envelope_mono.json": "b3452439de4e6e3884f5004066e7152f34664034545ba969ab0e7c809c245624",
+    "runs/_projection_monolith/5c24664bab36/C_os8_constructed_0.npy": "a7dc4c61afbf63c7544591f3f86a33fd6d43902edfa6f9a32037b9db5e60d3ac",
+    "reports/system_levers/projection_mono_compiled.json": "9dd8cadeac298d578dc7dba821a8b657b4500c1cedd879137a6de0745c764eb0"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "training": [
+    {
+      "tiles": 27,
+      "oversample": 2,
+      "batch": 16,
+      "seconds_per_step": 0.1284945011138916,
+      "peak_gb": 2.8888649940490723
+    },
+    {
+      "tiles": 27,
+      "oversample": 4,
+      "batch": 8,
+      "seconds_per_step": 0.2104346752166748,
+      "peak_gb": 5.286566257476807
+    },
+    {
+      "tiles": 54,
+      "oversample": 2,
+      "batch": 16,
+      "seconds_per_step": 0.2568192481994629,
+      "peak_gb": 5.775300025939941
+    },
+    {
+      "tiles": 54,
+      "oversample": 4,
+      "batch": 8,
+      "seconds_per_step": 0.41941380500793457,
+      "peak_gb": 10.572415351867676
+    },
+    {
+      "tiles": 81,
+      "oversample": 2,
+      "batch": 16,
+      "seconds_per_step": 0.3818340301513672,
+      "peak_gb": 8.658059120178223
+    },
+    {
+      "tiles": 81,
+      "oversample": 4,
+      "batch": 8,
+      "seconds_per_step": 0.6235933303833008,
+      "peak_gb": 15.856785774230957
+    }
+  ]
+}

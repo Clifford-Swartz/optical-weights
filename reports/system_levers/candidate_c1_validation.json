@@ -1,0 +1,22 @@
+{
+  "candidate": "C1",
+  "passes_prespecified_gate": true,
+  "frozen_sources_verified": 21,
+  "fresh_positions_disjoint": true,
+  "fresh_positions": 4096,
+  "fresh_assemblies_per_compile": 32,
+  "compile_replicas": 3,
+  "phase_masks_match_checkpoint": true,
+  "exported_transfer_relative_error": 0.0,
+  "factory_calibration_round_trip": true,
+  "model_predicted_tokens": 303831,
+  "model_scope": "One 64x64 tile, 1.235% of one q_proj matrix; remainder digital.",
+  "hardware_measurements": 0,
+  "created_utc": "2026-11-15T13:30:00.356079+00:00",
+  "source_sha256": {
+    "scripts/check_candidate_c1.py": "14e5e80a076f2ed9a9170de320e8e2a73f75693482cbb08a82cfb0e69a33f0ac",
+    "configs/candidate_c1.json": "05b55b90ca552241336c95770e0ab0d7dbd4138afbabbcdb55226a154bcd8176",
+    "reports/system_levers/candidate_c1_audit.json": "1e704cde194bfb5e2f45887b1aed2a52136a7aaff4fec0d5b146d095b687fee0",
+    "reports/system_levers/candidate_c1_model.json": "83cc139f2c90ab8bc5308dc83d6a74b77ab113625cd71543ad23c8f03c5b96cd"
+  }
+}

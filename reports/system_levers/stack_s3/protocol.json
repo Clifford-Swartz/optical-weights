@@ -1,0 +1,18 @@
+{
+  "source_sha256": {
+    "scripts/check_stack_s3.py": "ef562a870e96323326db59b7f6e96f8590f041d992ba11436a9b957edc7151d9",
+    "scripts/compile_stack_s3.py": "29b38dc381e19c35c31c3d2ecd7acf7c78b58b3af742deaf5271773fd91b4473",
+    "owc/stacked_layer.py": "f83d429a1c49b2fa3b51b2e5da3013a7d577aedbcd055f1361ddec4cc53a9e30",
+    "scripts/finer_stack_s3.py": "b5306d0f0fdb5dee9e1c2df4d297ed733b960b8ab29d1b7bb324a8949ee3c429",
+    "scripts/model_stack_s3.py": "665a41d06224a8ebfa4b023498a74b22426522d57e3f0027128a7925040a1c8c",
+    "scripts/collect_stack_s3.py": "f2393b607b38f45cc1ef3b32342e71e9cfdf3bd1f607dd6eeaa337455fe49dfc",
+    "scripts/study_stack_s3.py": "ae489290a1725491a049ceec07ebbb98e20a7c1bac339375e3fab4239a283685",
+    "configs/stack_s3.json": "fcef21911f1eaba847909c3e0e07e96b6abc7076a26db487db6703af0c3defaf",
+    "scripts/stack_s3_common.py": "199e9713bf87acd96c4158271e7a59aa022c9e72edaa3679338818534e6301f9",
+    "scripts/propagate_stack_s3.py": "35205e312142731f5e73bac4a7ad5ebed24cabf8899c4306e7f84f6f01ce83c4",
+    "scripts/run_stack_s3.py": "2d23a964d429a84b4fe557484a7e8ef3dc4c46288e387b0f0df18e4a9e2eff3b",
+    "scripts/prepare_stack_s3.py": "221286543237cc7c408cfaa428a8f3f80e13b970ac6a4ed534603b60a5376485"
+  },
+  "created_utc": "2026-11-16T20:09:25.188627+00:00",
+  "policy": "Declared before compilation and S3 acceptance; separate diagnostic banks and phase offsets never replace primary"
+}

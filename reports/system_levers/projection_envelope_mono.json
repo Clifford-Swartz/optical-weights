@@ -1,0 +1,101 @@
+{
+  "evidence": "fixed_assembly_full_projection_operating_envelope",
+  "architecture": "Monolithic 576",
+  "rows": [
+    {
+      "input_bits": 8,
+      "adc_bits": 8,
+      "photons": 1000,
+      "int4_ratio": 1.0293342365387834,
+      "passes": false
+    },
+    {
+      "input_bits": 8,
+      "adc_bits": 8,
+      "photons": 3000,
+      "int4_ratio": 1.015744007038749,
+      "passes": false
+    },
+    {
+      "input_bits": 8,
+      "adc_bits": 8,
+      "photons": 10000,
+      "int4_ratio": 1.0109250328348163,
+      "passes": false
+    },
+    {
+      "input_bits": 8,
+      "adc_bits": 10,
+      "photons": 1000,
+      "int4_ratio": 1.010440263441095,
+      "passes": false
+    },
+    {
+      "input_bits": 8,
+      "adc_bits": 10,
+      "photons": 3000,
+      "int4_ratio": 0.9966893260546116,
+      "passes": true
+    },
+    {
+      "input_bits": 8,
+      "adc_bits": 10,
+      "photons": 10000,
+      "int4_ratio": 0.9918707790372087,
+      "passes": true
+    },
+    {
+      "input_bits": 10,
+      "adc_bits": 8,
+      "photons": 1000,
+      "int4_ratio": 0.9663378589862278,
+      "passes": true
+    },
+    {
+      "input_bits": 10,
+      "adc_bits": 8,
+      "photons": 3000,
+      "int4_ratio": 0.9520347890878623,
+      "passes": true
+    },
+    {
+      "input_bits": 10,
+      "adc_bits": 8,
+      "photons": 10000,
+      "int4_ratio": 0.9469010288698063,
+      "passes": true
+    },
+    {
+      "input_bits": 10,
+      "adc_bits": 10,
+      "photons": 1000,
+      "int4_ratio": 0.9463397272851213,
+      "passes": true
+    },
+    {
+      "input_bits": 10,
+      "adc_bits": 10,
+      "photons": 3000,
+      "int4_ratio": 0.9316716643899091,
+      "passes": true
+    },
+    {
+      "input_bits": 10,
+      "adc_bits": 10,
+      "photons": 10000,
+      "int4_ratio": 0.9264119496539257,
+      "passes": true
+    }
+  ],
+  "caveat": "One frozen assembly, reused additional validation inputs. Exploratory operating points, not an independent model gate.",
+  "source_sha256": {
+    "scripts/study_projection_envelope.py": "f8b5d1fa651ad79aca47f81fbaf39925d701efc35868d318e259f1e9b7f84dba",
+    "scripts/audit_full_projection.py": "86f118737541ffa74ea279c3d402df6ecaedaf897d5538c17a823ee3cc8f2e6f",
+    "owc/candidate.py": "e70a4f4ac9afd7994f7fc82f34799b157b0a478dbd991db7cbca2cd9633094c8",
+    "data/matrices/smollm2/L15_q_proj.pt": "8fd62cf985daf4837113f6f55099d60e9c9266618cedb9b931ea4cb08a06b9d5",
+    "data/acts/smollm2/L15_attn_in_train.pt": "0b800fc8c37628ed882eb0fe132192003b07ac00aa2c8ee1d3cf02da04900a27",
+    "data/candidates/c1_fresh_validation.pt": "19dc61d2581531a0abc16962344e56d5c563501e560fd064d460ab2819b03d48",
+    "runs/_projection_monolith/5c24664bab36/C_os8_constructed_0.npy": "a7dc4c61afbf63c7544591f3f86a33fd6d43902edfa6f9a32037b9db5e60d3ac",
+    "reports/system_levers/projection_mono_compiled.json": "9dd8cadeac298d578dc7dba821a8b657b4500c1cedd879137a6de0745c764eb0"
+  }
+}

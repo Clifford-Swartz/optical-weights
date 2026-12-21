@@ -1,0 +1,116 @@
+{
+  "candidate": "L1",
+  "archive_crc_and_hashes_pass": true,
+  "phase_masks": 864,
+  "projection_replays": 14,
+  "maximum_ratio_difference": 0.0,
+  "rows": [
+    {
+      "receiver": "primary",
+      "name": "q_proj",
+      "int4_ratio": 0.5840475708765878,
+      "expected_ratio": 0.5840475708765878,
+      "absolute_difference": 0.0
+    },
+    {
+      "receiver": "primary",
+      "name": "k_proj",
+      "int4_ratio": 0.7449041614520601,
+      "expected_ratio": 0.7449041614520601,
+      "absolute_difference": 0.0
+    },
+    {
+      "receiver": "primary",
+      "name": "v_proj",
+      "int4_ratio": 0.6199441843911196,
+      "expected_ratio": 0.6199441843911196,
+      "absolute_difference": 0.0
+    },
+    {
+      "receiver": "primary",
+      "name": "o_proj",
+      "int4_ratio": 0.9855839243862092,
+      "expected_ratio": 0.9855839243862092,
+      "absolute_difference": 0.0
+    },
+    {
+      "receiver": "primary",
+      "name": "gate_proj",
+      "int4_ratio": 0.8188684029275257,
+      "expected_ratio": 0.8188684029275257,
+      "absolute_difference": 0.0
+    },
+    {
+      "receiver": "primary",
+      "name": "up_proj",
+      "int4_ratio": 0.788668186819044,
+      "expected_ratio": 0.788668186819044,
+      "absolute_difference": 0.0
+    },
+    {
+      "receiver": "primary",
+      "name": "down_proj",
+      "int4_ratio": 0.9349322847212038,
+      "expected_ratio": 0.9349322847212038,
+      "absolute_difference": 0.0
+    },
+    {
+      "receiver": "receiver_option",
+      "name": "q_proj",
+      "int4_ratio": 0.5668806938034961,
+      "expected_ratio": 0.5668806938034961,
+      "absolute_difference": 0.0
+    },
+    {
+      "receiver": "receiver_option",
+      "name": "k_proj",
+      "int4_ratio": 0.6683626042567676,
+      "expected_ratio": 0.6683626042567676,
+      "absolute_difference": 0.0
+    },
+    {
+      "receiver": "receiver_option",
+      "name": "v_proj",
+      "int4_ratio": 0.6135792669227226,
+      "expected_ratio": 0.6135792669227226,
+      "absolute_difference": 0.0
+    },
+    {
+      "receiver": "receiver_option",
+      "name": "o_proj",
+      "int4_ratio": 0.8172529108194614,
+      "expected_ratio": 0.8172529108194614,
+      "absolute_difference": 0.0
+    },
+    {
+      "receiver": "receiver_option",
+      "name": "gate_proj",
+      "int4_ratio": 0.8015553880429881,
+      "expected_ratio": 0.8015553880429881,
+      "absolute_difference": 0.0
+    },
+    {
+      "receiver": "receiver_option",
+      "name": "up_proj",
+      "int4_ratio": 0.7774278068571858,
+      "expected_ratio": 0.7774278068571858,
+      "absolute_difference": 0.0
+    },
+    {
+      "receiver": "receiver_option",
+      "name": "down_proj",
+      "int4_ratio": 0.825089627058159,
+      "expected_ratio": 0.825089627058159,
+      "absolute_difference": 0.0
+    }
+  ],
+  "hardware_measurements": 0,
+  "source_sha256": {
+    "scripts/check_decoder_package.py": "ae3770432dc9118e7c7f16a327be904d570f38635514c4aa23a285b8c345968e",
+    "reports/system_levers/layer_package.json": "ac85e0b7b44029f2cf338b320c891903e879fa9566a13d26d615b201b75b011b",
+    "artifacts/candidate-l1/1b975b34d5f0/manifest.json": "f35c7fa4c3196fba4ca091efacc8c3f91939ba1e8c111819155596a5fb7a6842",
+    "artifacts/candidate-l1/1b975b34d5f0/load_runtime.py": "32178face244e5a067c9408ba82d8094decdbc5a7d37d7b755611ed3f74320fc",
+    "artifacts/candidate-l1/1b975b34d5f0/runtime.py": "e70a4f4ac9afd7994f7fc82f34799b157b0a478dbd991db7cbca2cd9633094c8",
+    "artifacts/candidate-l1/1b975b34d5f0/projection_runtime.py": "e9f37b524534b68bcf526b93984a9cd973b4f3f41956ee91af07398244870817"
+  }
+}

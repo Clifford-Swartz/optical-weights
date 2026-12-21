@@ -1,0 +1,12 @@
+{
+  "candidate": "C1",
+  "archive_sha256": "a579314958721b97d91187013e246db89c5d9c90ed318d06024b328dc2b2a26c",
+  "extracted_cli_passed": true,
+  "output_shape": [
+    8,
+    64
+  ],
+  "runtime_output_exactly_matches_frozen_source": true,
+  "dependencies": "NumPy and PyTorch; CPU; no model download",
+  "hardware_measurements": 0
+}

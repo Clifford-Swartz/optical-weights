@@ -1,0 +1,8 @@
+{
+  "candidate": "C1",
+  "archive": "artifacts/candidate-c1.zip",
+  "bytes": 140026,
+  "sha256": "a579314958721b97d91187013e246db89c5d9c90ed318d06024b328dc2b2a26c",
+  "files": 12,
+  "runtime_matches_frozen_source": true
+}

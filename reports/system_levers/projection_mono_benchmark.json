@@ -1,0 +1,14 @@
+[
+  {
+    "oversample": 2,
+    "batch": 16,
+    "seconds_per_step": 0.4054257869720459,
+    "peak_gb": 5.350049018859863
+  },
+  {
+    "oversample": 4,
+    "batch": 8,
+    "seconds_per_step": 1.3655657768249512,
+    "peak_gb": 8.783960819244385
+  }
+]

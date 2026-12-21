@@ -1,0 +1,315 @@
+{
+  "stage": "complete",
+  "completed": [
+    "s2_a0_os4_p2_g1_nominal.json",
+    "s2_a0_os8_p2_g1_nominal.json",
+    "s4_a0_os4_p2_g1_nominal.json",
+    "s4_a0_os8_p2_g1_nominal.json",
+    "s2_a1_os4_p2_g1_nominal.json",
+    "s2_a1_os8_p2_g1_nominal.json",
+    "s4_a1_os4_p2_g1_nominal.json",
+    "s4_a1_os8_p2_g1_nominal.json",
+    "s2_a2_os4_p2_g1_nominal.json",
+    "s2_a2_os8_p2_g1_nominal.json",
+    "s4_a2_os4_p2_g1_nominal.json",
+    "s4_a2_os8_p2_g1_nominal.json",
+    "s2_a3_os4_p2_g1_nominal.json",
+    "s2_a3_os8_p2_g1_nominal.json",
+    "s4_a3_os4_p2_g1_nominal.json",
+    "s4_a3_os8_p2_g1_nominal.json",
+    "s2_a4_os4_p2_g1_nominal.json",
+    "s2_a4_os8_p2_g1_nominal.json",
+    "s4_a4_os4_p2_g1_nominal.json",
+    "s4_a4_os8_p2_g1_nominal.json",
+    "s2_a5_os4_p2_g1_nominal.json",
+    "s2_a5_os8_p2_g1_nominal.json",
+    "s4_a5_os4_p2_g1_nominal.json",
+    "s4_a5_os8_p2_g1_nominal.json",
+    "s2_a6_os4_p2_g1_nominal.json",
+    "s2_a6_os8_p2_g1_nominal.json",
+    "s4_a6_os4_p2_g1_nominal.json",
+    "s4_a6_os8_p2_g1_nominal.json",
+    "s2_a7_os4_p2_g1_nominal.json",
+    "s2_a7_os8_p2_g1_nominal.json",
+    "s4_a7_os4_p2_g1_nominal.json",
+    "s4_a7_os8_p2_g1_nominal.json",
+    "s4_a0_os12_p2_g1_nominal.json",
+    "s4_a0_os4_p4_g1_nominal.json",
+    "s2_a0_os8_p2_g1_drift.json",
+    "s4_a0_os8_p2_g1_drift.json",
+    "s4_a0_os8_p2_g1_clear.json",
+    "s4_a0_os8_p2_g1_isolated.json"
+  ],
+  "jobs": [
+    {
+      "side": 2,
+      "assembly": 0,
+      "os": 4,
+      "pad": 2,
+      "condition": "nominal"
+    },
+    {
+      "side": 2,
+      "assembly": 0,
+      "os": 8,
+      "pad": 2,
+      "condition": "nominal"
+    },
+    {
+      "side": 4,
+      "assembly": 0,
+      "os": 4,
+      "pad": 2,
+      "condition": "nominal"
+    },
+    {
+      "side": 4,
+      "assembly": 0,
+      "os": 8,
+      "pad": 2,
+      "condition": "nominal"
+    },
+    {
+      "side": 2,
+      "assembly": 1,
+      "os": 4,
+      "pad": 2,
+      "condition": "nominal"
+    },
+    {
+      "side": 2,
+      "assembly": 1,
+      "os": 8,
+      "pad": 2,
+      "condition": "nominal"
+    },
+    {
+      "side": 4,
+      "assembly": 1,
+      "os": 4,
+      "pad": 2,
+      "condition": "nominal"
+    },
+    {
+      "side": 4,
+      "assembly": 1,
+      "os": 8,
+      "pad": 2,
+      "condition": "nominal"
+    },
+    {
+      "side": 2,
+      "assembly": 2,
+      "os": 4,
+      "pad": 2,
+      "condition": "nominal"
+    },
+    {
+      "side": 2,
+      "assembly": 2,
+      "os": 8,
+      "pad": 2,
+      "condition": "nominal"
+    },
+    {
+      "side": 4,
+      "assembly": 2,
+      "os": 4,
+      "pad": 2,
+      "condition": "nominal"
+    },
+    {
+      "side": 4,
+      "assembly": 2,
+      "os": 8,
+      "pad": 2,
+      "condition": "nominal"
+    },
+    {
+      "side": 2,
+      "assembly": 3,
+      "os": 4,
+      "pad": 2,
+      "condition": "nominal"
+    },
+    {
+      "side": 2,
+      "assembly": 3,
+      "os": 8,
+      "pad": 2,
+      "condition": "nominal"
+    },
+    {
+      "side": 4,
+      "assembly": 3,
+      "os": 4,
+      "pad": 2,
+      "condition": "nominal"
+    },
+    {
+      "side": 4,
+      "assembly": 3,
+      "os": 8,
+      "pad": 2,
+      "condition": "nominal"
+    },
+    {
+      "side": 2,
+      "assembly": 4,
+      "os": 4,
+      "pad": 2,
+      "condition": "nominal"
+    },
+    {
+      "side": 2,
+      "assembly": 4,
+      "os": 8,
+      "pad": 2,
+      "condition": "nominal"
+    },
+    {
+      "side": 4,
+      "assembly": 4,
+      "os": 4,
+      "pad": 2,
+      "condition": "nominal"
+    },
+    {
+      "side": 4,
+      "assembly": 4,
+      "os": 8,
+      "pad": 2,
+      "condition": "nominal"
+    },
+    {
+      "side": 2,
+      "assembly": 5,
+      "os": 4,
+      "pad": 2,
+      "condition": "nominal"
+    },
+    {
+      "side": 2,
+      "assembly": 5,
+      "os": 8,
+      "pad": 2,
+      "condition": "nominal"
+    },
+    {
+      "side": 4,
+      "assembly": 5,
+      "os": 4,
+      "pad": 2,
+      "condition": "nominal"
+    },
+    {
+      "side": 4,
+      "assembly": 5,
+      "os": 8,
+      "pad": 2,
+      "condition": "nominal"
+    },
+    {
+      "side": 2,
+      "assembly": 6,
+      "os": 4,
+      "pad": 2,
+      "condition": "nominal"
+    },
+    {
+      "side": 2,
+      "assembly": 6,
+      "os": 8,
+      "pad": 2,
+      "condition": "nominal"
+    },
+    {
+      "side": 4,
+      "assembly": 6,
+      "os": 4,
+      "pad": 2,
+      "condition": "nominal"
+    },
+    {
+      "side": 4,
+      "assembly": 6,
+      "os": 8,
+      "pad": 2,
+      "condition": "nominal"
+    },
+    {
+      "side": 2,
+      "assembly": 7,
+      "os": 4,
+      "pad": 2,
+      "condition": "nominal"
+    },
+    {
+      "side": 2,
+      "assembly": 7,
+      "os": 8,
+      "pad": 2,
+      "condition": "nominal"
+    },
+    {
+      "side": 4,
+      "assembly": 7,
+      "os": 4,
+      "pad": 2,
+      "condition": "nominal"
+    },
+    {
+      "side": 4,
+      "assembly": 7,
+      "os": 8,
+      "pad": 2,
+      "condition": "nominal"
+    },
+    {
+      "side": 4,
+      "assembly": 0,
+      "os": 12,
+      "pad": 2,
+      "condition": "nominal"
+    },
+    {
+      "side": 4,
+      "assembly": 0,
+      "os": 4,
+      "pad": 4,
+      "condition": "nominal"
+    },
+    {
+      "side": 2,
+      "assembly": 0,
+      "os": 8,
+      "pad": 2,
+      "condition": "drift"
+    },
+    {
+      "side": 4,
+      "assembly": 0,
+      "os": 8,
+      "pad": 2,
+      "condition": "drift"
+    },
+    {
+      "side": 4,
+      "assembly": 0,
+      "os": 8,
+      "pad": 2,
+      "condition": "clear"
+    },
+    {
+      "side": 4,
+      "assembly": 0,
+      "os": 8,
+      "pad": 2,
+      "condition": "isolated",
+      "sources": "0,1,4,5,10,15"
+    }
+  ],
+  "source_sha256": "f08739706550cac3f6141bed7664402a7733981867528693b85a083e29eaf9b7",
+  "elapsed_seconds": 3919.9028866291046,
+  "updated_utc": "2026-11-16T03:28:06.610067+00:00"
+}

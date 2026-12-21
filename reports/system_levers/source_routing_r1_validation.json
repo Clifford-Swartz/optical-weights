@@ -1,0 +1,17 @@
+{
+  "source_files_verified": 24,
+  "assessment_files_verified": 1352,
+  "maximum_loss_photon_scaling_relative_error": 2.220446049250313e-16,
+  "largest_selected_detector_energy_fraction": 0.0008646678867890534,
+  "largest_fixed_source_used_carrier_fraction": 0.1402134293559228,
+  "full_input_bank_quadrature_probes": 6,
+  "quadrature_nodes": 24,
+  "maximum_complex_field_difference": 1.409778145841563e-17,
+  "maximum_output_power_difference": 1.3023131564034868e-20,
+  "maximum_incident_power_difference": 1.1102230246251565e-15,
+  "assessment_replays": 1352,
+  "maximum_replay_difference": 0,
+  "joint_assessment_replays": 208,
+  "numerical_control_pairs": 24,
+  "numerical_classification_changes": 0
+}

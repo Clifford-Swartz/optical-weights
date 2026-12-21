@@ -1,0 +1,2788 @@
+{
+  "evidence": "training_tune_only_shared_sheet_coordinate_pilot",
+  "compiled_masks": 21,
+  "layout": {
+    "columns": 30,
+    "rows": 29,
+    "tile_centre_spacing_phase_pixels": 128,
+    "active_region_width_mm": 0.96256,
+    "sheet_width_mm": 57.7536,
+    "sheet_height_mm": 55.82848
+  },
+  "scope": "Independent local propagation with shared rigid transforms; no inter-tile optical crosstalk or whole-layer claim",
+  "factory_calibration": [
+    2304,
+    4352
+  ],
+  "tune": [
+    2048,
+    2304
+  ],
+  "rows": [
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.0,
+      "tile_id": 21,
+      "name": "q_proj",
+      "tile_centre_yx_mm": [
+        -26.95168,
+        12.51328
+      ],
+      "largest_local_shift_axis_um": 0.40232453395107576,
+      "construction_ratio": 0.44785007212990624,
+      "receiver10_ratio": 0.5201626320516044
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.0,
+      "tile_id": 15,
+      "name": "q_proj",
+      "tile_centre_yx_mm": [
+        -26.95168,
+        0.96256
+      ],
+      "largest_local_shift_axis_um": 0.40232453395107576,
+      "construction_ratio": 0.7195342282992385,
+      "receiver10_ratio": 0.7507667789970164
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.0,
+      "tile_id": 59,
+      "name": "q_proj",
+      "tile_centre_yx_mm": [
+        -25.02656,
+        27.91424
+      ],
+      "largest_local_shift_axis_um": 0.40232453395107576,
+      "construction_ratio": 0.7483420200083364,
+      "receiver10_ratio": 0.7884000702249551
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.0,
+      "tile_id": 84,
+      "name": "k_proj",
+      "tile_centre_yx_mm": [
+        -23.10144,
+        18.288639999999997
+      ],
+      "largest_local_shift_axis_um": 0.40232453395107576,
+      "construction_ratio": 0.5124882477454605,
+      "receiver10_ratio": 0.5880767617446374
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.0,
+      "tile_id": 96,
+      "name": "k_proj",
+      "tile_centre_yx_mm": [
+        -21.176319999999997,
+        -16.36352
+      ],
+      "largest_local_shift_axis_um": 0.40232453395107576,
+      "construction_ratio": 0.7918481271285716,
+      "receiver10_ratio": 0.837533556075064
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.0,
+      "tile_id": 107,
+      "name": "k_proj",
+      "tile_centre_yx_mm": [
+        -21.176319999999997,
+        4.8128
+      ],
+      "largest_local_shift_axis_um": 0.40232453395107576,
+      "construction_ratio": 0.8259517655443048,
+      "receiver10_ratio": 0.8731828330241229
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.0,
+      "tile_id": 129,
+      "name": "v_proj",
+      "tile_centre_yx_mm": [
+        -19.2512,
+        -10.588159999999998
+      ],
+      "largest_local_shift_axis_um": 0.40232453395107576,
+      "construction_ratio": 0.34739552963247516,
+      "receiver10_ratio": 0.3998016056270359
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.0,
+      "tile_id": 111,
+      "name": "v_proj",
+      "tile_centre_yx_mm": [
+        -21.176319999999997,
+        12.51328
+      ],
+      "largest_local_shift_axis_um": 0.40232453395107576,
+      "construction_ratio": 0.34632749307428307,
+      "receiver10_ratio": 0.39063010281245375
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.0,
+      "tile_id": 122,
+      "name": "v_proj",
+      "tile_centre_yx_mm": [
+        -19.2512,
+        -24.064
+      ],
+      "largest_local_shift_axis_um": 0.40232453395107576,
+      "construction_ratio": 0.8667972538179703,
+      "receiver10_ratio": 0.9025733362381121
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.0,
+      "tile_id": 167,
+      "name": "o_proj",
+      "tile_centre_yx_mm": [
+        -17.32608,
+        4.8128
+      ],
+      "largest_local_shift_axis_um": 0.40232453395107576,
+      "construction_ratio": 0.7506243151155004,
+      "receiver10_ratio": 0.7921409576916562
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.0,
+      "tile_id": 197,
+      "name": "o_proj",
+      "tile_centre_yx_mm": [
+        -15.40096,
+        4.8128
+      ],
+      "largest_local_shift_axis_um": 0.40232453395107576,
+      "construction_ratio": 0.8793325069283164,
+      "receiver10_ratio": 0.9350884985239274
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.0,
+      "tile_id": 155,
+      "name": "o_proj",
+      "tile_centre_yx_mm": [
+        -17.32608,
+        -18.288639999999997
+      ],
+      "largest_local_shift_axis_um": 0.40232453395107576,
+      "construction_ratio": 0.8247380410912085,
+      "receiver10_ratio": 0.8682836228424441
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.0,
+      "tile_id": 291,
+      "name": "gate_proj",
+      "tile_centre_yx_mm": [
+        -9.6256,
+        12.51328
+      ],
+      "largest_local_shift_axis_um": 0.40232453395107576,
+      "construction_ratio": 0.5840410675176888,
+      "receiver10_ratio": 0.6548639852476352
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.0,
+      "tile_id": 308,
+      "name": "gate_proj",
+      "tile_centre_yx_mm": [
+        -7.70048,
+        -12.51328
+      ],
+      "largest_local_shift_axis_um": 0.40232453395107576,
+      "construction_ratio": 0.7746043922265547,
+      "receiver10_ratio": 0.8113143207489578
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.0,
+      "tile_id": 251,
+      "name": "gate_proj",
+      "tile_centre_yx_mm": [
+        -11.55072,
+        -6.73792
+      ],
+      "largest_local_shift_axis_um": 0.40232453395107576,
+      "construction_ratio": 0.9366820041762884,
+      "receiver10_ratio": 0.9764384060242318
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.0,
+      "tile_id": 597,
+      "name": "up_proj",
+      "tile_centre_yx_mm": [
+        9.6256,
+        24.064
+      ],
+      "largest_local_shift_axis_um": 0.40232453395107576,
+      "construction_ratio": 0.6594449181535855,
+      "receiver10_ratio": 0.7288954404176954
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.0,
+      "tile_id": 515,
+      "name": "up_proj",
+      "tile_centre_yx_mm": [
+        5.77536,
+        -18.288639999999997
+      ],
+      "largest_local_shift_axis_um": 0.40232453395107576,
+      "construction_ratio": 0.8107817532175083,
+      "receiver10_ratio": 0.8568352541312052
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.0,
+      "tile_id": 524,
+      "name": "up_proj",
+      "tile_centre_yx_mm": [
+        5.77536,
+        -0.96256
+      ],
+      "largest_local_shift_axis_um": 0.40232453395107576,
+      "construction_ratio": 0.876608455296113,
+      "receiver10_ratio": 0.913927748993288
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.0,
+      "tile_id": 822,
+      "name": "down_proj",
+      "tile_centre_yx_mm": [
+        25.02656,
+        -4.8128
+      ],
+      "largest_local_shift_axis_um": 0.40232453395107576,
+      "construction_ratio": 0.7728615786093344,
+      "receiver10_ratio": 1.205217044028412
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.0,
+      "tile_id": 753,
+      "name": "down_proj",
+      "tile_centre_yx_mm": [
+        21.176319999999997,
+        -22.13888
+      ],
+      "largest_local_shift_axis_um": 0.40232453395107576,
+      "construction_ratio": 0.7826680660099432,
+      "receiver10_ratio": 0.8253018674933363
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.0,
+      "tile_id": 834,
+      "name": "down_proj",
+      "tile_centre_yx_mm": [
+        25.02656,
+        18.288639999999997
+      ],
+      "largest_local_shift_axis_um": 0.40232453395107576,
+      "construction_ratio": 0.7602634750865211,
+      "receiver10_ratio": 0.8007606692320786
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.005,
+      "tile_id": 21,
+      "name": "q_proj",
+      "tile_centre_yx_mm": [
+        -26.95168,
+        12.51328
+      ],
+      "largest_local_shift_axis_um": 0.4373007608812089,
+      "construction_ratio": 0.4478533105695116,
+      "receiver10_ratio": 0.5197978033401517
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.005,
+      "tile_id": 15,
+      "name": "q_proj",
+      "tile_centre_yx_mm": [
+        -26.95168,
+        0.96256
+      ],
+      "largest_local_shift_axis_um": 0.389754666228046,
+      "construction_ratio": 0.7096294571074231,
+      "receiver10_ratio": 0.7405647260253073
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.005,
+      "tile_id": 59,
+      "name": "q_proj",
+      "tile_centre_yx_mm": [
+        -25.02656,
+        27.91424
+      ],
+      "largest_local_shift_axis_um": 0.5006955374426881,
+      "construction_ratio": 0.7483703189857478,
+      "receiver10_ratio": 0.7881646130227681
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.005,
+      "tile_id": 84,
+      "name": "k_proj",
+      "tile_centre_yx_mm": [
+        -23.10144,
+        18.288639999999997
+      ],
+      "largest_local_shift_axis_um": 0.46107377558898116,
+      "construction_ratio": 0.5127355133368624,
+      "receiver10_ratio": 0.5880996976317284
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.005,
+      "tile_id": 96,
+      "name": "k_proj",
+      "tile_centre_yx_mm": [
+        -21.176319999999997,
+        -16.36352
+      ],
+      "largest_local_shift_axis_um": 0.33330909934987396,
+      "construction_ratio": 0.7817468054998965,
+      "receiver10_ratio": 0.8273653038007857
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.005,
+      "tile_id": 107,
+      "name": "k_proj",
+      "tile_centre_yx_mm": [
+        -21.176319999999997,
+        4.8128
+      ],
+      "largest_local_shift_axis_um": 0.40560331551755313,
+      "construction_ratio": 0.818985856972678,
+      "receiver10_ratio": 0.866505634434583
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.005,
+      "tile_id": 129,
+      "name": "v_proj",
+      "tile_centre_yx_mm": [
+        -19.2512,
+        -10.588159999999998
+      ],
+      "largest_local_shift_axis_um": 0.3422085063372647,
+      "construction_ratio": 0.34639168588331504,
+      "receiver10_ratio": 0.3984888064396182
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.005,
+      "tile_id": 111,
+      "name": "v_proj",
+      "tile_centre_yx_mm": [
+        -21.176319999999997,
+        12.51328
+      ],
+      "largest_local_shift_axis_um": 0.4373007119529951,
+      "construction_ratio": 0.34536486637901415,
+      "receiver10_ratio": 0.38968901021797364
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.005,
+      "tile_id": 122,
+      "name": "v_proj",
+      "tile_centre_yx_mm": [
+        -19.2512,
+        -24.064
+      ],
+      "largest_local_shift_axis_um": 0.34087672158718524,
+      "construction_ratio": 0.8575937947625654,
+      "receiver10_ratio": 0.8943843596651536
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.005,
+      "tile_id": 167,
+      "name": "o_proj",
+      "tile_centre_yx_mm": [
+        -17.32608,
+        4.8128
+      ],
+      "largest_local_shift_axis_um": 0.4056032828987439,
+      "construction_ratio": 0.7479656972066585,
+      "receiver10_ratio": 0.7901254561300968
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.005,
+      "tile_id": 197,
+      "name": "o_proj",
+      "tile_centre_yx_mm": [
+        -15.40096,
+        4.8128
+      ],
+      "largest_local_shift_axis_um": 0.4056032665893393,
+      "construction_ratio": 0.8746452586979997,
+      "receiver10_ratio": 0.9311558056093779
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.005,
+      "tile_id": 155,
+      "name": "o_proj",
+      "tile_centre_yx_mm": [
+        -17.32608,
+        -18.288639999999997
+      ],
+      "largest_local_shift_axis_um": 0.33520100653623097,
+      "construction_ratio": 0.8167381592460055,
+      "receiver10_ratio": 0.8592484032554188
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.005,
+      "tile_id": 291,
+      "name": "gate_proj",
+      "tile_centre_yx_mm": [
+        -9.6256,
+        12.51328
+      ],
+      "largest_local_shift_axis_um": 0.4373006140965675,
+      "construction_ratio": 0.5825816666741118,
+      "receiver10_ratio": 0.654569477411501
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.005,
+      "tile_id": 308,
+      "name": "gate_proj",
+      "tile_centre_yx_mm": [
+        -7.70048,
+        -12.51328
+      ],
+      "largest_local_shift_axis_um": 0.37062703150450393,
+      "construction_ratio": 0.7677440955678837,
+      "receiver10_ratio": 0.8041594886689772
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.005,
+      "tile_id": 251,
+      "name": "gate_proj",
+      "tile_centre_yx_mm": [
+        -11.55072,
+        -6.73792
+      ],
+      "largest_local_shift_axis_um": 0.3580571393173672,
+      "construction_ratio": 0.9288800252791098,
+      "receiver10_ratio": 0.9698907907917071
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.005,
+      "tile_id": 597,
+      "name": "up_proj",
+      "tile_centre_yx_mm": [
+        9.6256,
+        24.064
+      ],
+      "largest_local_shift_axis_um": 0.48484654565568436,
+      "construction_ratio": 0.6647859790088674,
+      "receiver10_ratio": 0.7325513953431225
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.005,
+      "tile_id": 515,
+      "name": "up_proj",
+      "tile_centre_yx_mm": [
+        5.77536,
+        -18.288639999999997
+      ],
+      "largest_local_shift_axis_um": 0.4260974263383135,
+      "construction_ratio": 0.8110481843123941,
+      "receiver10_ratio": 0.8572369046918011
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.005,
+      "tile_id": 524,
+      "name": "up_proj",
+      "tile_centre_yx_mm": [
+        5.77536,
+        -0.96256
+      ],
+      "largest_local_shift_axis_um": 0.4260975731229549,
+      "construction_ratio": 0.8786815808254435,
+      "receiver10_ratio": 0.9159721775866358
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.005,
+      "tile_id": 822,
+      "name": "down_proj",
+      "tile_centre_yx_mm": [
+        25.02656,
+        -4.8128
+      ],
+      "largest_local_shift_axis_um": 0.5053410315927506,
+      "construction_ratio": 0.7813969790453766,
+      "receiver10_ratio": 1.21053178010734
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.005,
+      "tile_id": 753,
+      "name": "down_proj",
+      "tile_centre_yx_mm": [
+        21.176319999999997,
+        -22.13888
+      ],
+      "largest_local_shift_axis_um": 0.4894921865903882,
+      "construction_ratio": 0.7857867381675868,
+      "receiver10_ratio": 0.8282231315170883
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.005,
+      "tile_id": 834,
+      "name": "down_proj",
+      "tile_centre_yx_mm": [
+        25.02656,
+        18.288639999999997
+      ],
+      "largest_local_shift_axis_um": 0.5053412273056058,
+      "construction_ratio": 0.7769651872162145,
+      "receiver10_ratio": 0.8157853269306573
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.01,
+      "tile_id": 21,
+      "name": "q_proj",
+      "tile_centre_yx_mm": [
+        -26.95168,
+        12.51328
+      ],
+      "largest_local_shift_axis_um": 0.48880971508591475,
+      "construction_ratio": 0.4491431484261484,
+      "receiver10_ratio": 0.5206534436296163
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.01,
+      "tile_id": 15,
+      "name": "q_proj",
+      "tile_centre_yx_mm": [
+        -26.95168,
+        0.96256
+      ],
+      "largest_local_shift_axis_um": 0.39371752578039454,
+      "construction_ratio": 0.702902699320046,
+      "receiver10_ratio": 0.7335994799954558
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.01,
+      "tile_id": 59,
+      "name": "q_proj",
+      "tile_centre_yx_mm": [
+        -25.02656,
+        27.91424
+      ],
+      "largest_local_shift_axis_um": 0.6155992355887762,
+      "construction_ratio": 0.7553256892687982,
+      "receiver10_ratio": 0.7951947581355886
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.01,
+      "tile_id": 84,
+      "name": "k_proj",
+      "tile_centre_yx_mm": [
+        -23.10144,
+        18.288639999999997
+      ],
+      "largest_local_shift_axis_um": 0.5363556792630105,
+      "construction_ratio": 0.5138395406973618,
+      "receiver10_ratio": 0.5899182512944408
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.01,
+      "tile_id": 96,
+      "name": "k_proj",
+      "tile_centre_yx_mm": [
+        -21.176319999999997,
+        -16.36352
+      ],
+      "largest_local_shift_axis_um": 0.34939026395204714,
+      "construction_ratio": 0.7749961183899943,
+      "receiver10_ratio": 0.8204257424398816
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.01,
+      "tile_id": 107,
+      "name": "k_proj",
+      "tile_centre_yx_mm": [
+        -21.176319999999997,
+        4.8128
+      ],
+      "largest_local_shift_axis_um": 0.4254147265020715,
+      "construction_ratio": 0.8149330412469897,
+      "receiver10_ratio": 0.8637740575658727
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.01,
+      "tile_id": 129,
+      "name": "v_proj",
+      "tile_centre_yx_mm": [
+        -19.2512,
+        -10.588159999999998
+      ],
+      "largest_local_shift_axis_um": 0.3380388357091784,
+      "construction_ratio": 0.34593474170849087,
+      "receiver10_ratio": 0.3981289394754927
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.01,
+      "tile_id": 111,
+      "name": "v_proj",
+      "tile_centre_yx_mm": [
+        -21.176319999999997,
+        12.51328
+      ],
+      "largest_local_shift_axis_um": 0.48880951937241834,
+      "construction_ratio": 0.3450508652149322,
+      "receiver10_ratio": 0.38949962543345273
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.01,
+      "tile_id": 122,
+      "name": "v_proj",
+      "tile_centre_yx_mm": [
+        -19.2512,
+        -24.064
+      ],
+      "largest_local_shift_axis_um": 0.3645255102856969,
+      "construction_ratio": 0.8539767537801901,
+      "receiver10_ratio": 0.8916466841350656
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.01,
+      "tile_id": 167,
+      "name": "o_proj",
+      "tile_centre_yx_mm": [
+        -17.32608,
+        4.8128
+      ],
+      "largest_local_shift_axis_um": 0.42541459602640724,
+      "construction_ratio": 0.7466085283342587,
+      "receiver10_ratio": 0.7891411982422628
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.01,
+      "tile_id": 197,
+      "name": "o_proj",
+      "tile_centre_yx_mm": [
+        -15.40096,
+        4.8128
+      ],
+      "largest_local_shift_axis_um": 0.42541453078857516,
+      "construction_ratio": 0.871156925228263,
+      "receiver10_ratio": 0.9271489309960326
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.01,
+      "tile_id": 155,
+      "name": "o_proj",
+      "tile_centre_yx_mm": [
+        -17.32608,
+        -18.288639999999997
+      ],
+      "largest_local_shift_axis_um": 0.35317408204282824,
+      "construction_ratio": 0.8123183596796582,
+      "receiver10_ratio": 0.8542460816289722
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.01,
+      "tile_id": 291,
+      "name": "gate_proj",
+      "tile_centre_yx_mm": [
+        -9.6256,
+        12.51328
+      ],
+      "largest_local_shift_axis_um": 0.4888091279454255,
+      "construction_ratio": 0.5818388017689858,
+      "receiver10_ratio": 0.6535390064530977
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.01,
+      "tile_id": 308,
+      "name": "gate_proj",
+      "tile_centre_yx_mm": [
+        -7.70048,
+        -12.51328
+      ],
+      "largest_local_shift_axis_um": 0.34182266867394506,
+      "construction_ratio": 0.7620162649559887,
+      "receiver10_ratio": 0.7993135395748321
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.01,
+      "tile_id": 251,
+      "name": "gate_proj",
+      "tile_centre_yx_mm": [
+        -11.55072,
+        -6.73792
+      ],
+      "largest_local_shift_axis_um": 0.33047122927558725,
+      "construction_ratio": 0.9221493242254375,
+      "receiver10_ratio": 0.9634996171913529
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.01,
+      "tile_id": 597,
+      "name": "up_proj",
+      "tile_centre_yx_mm": [
+        9.6256,
+        24.064
+      ],
+      "largest_local_shift_axis_um": 0.5839006648726245,
+      "construction_ratio": 0.6721007263941067,
+      "receiver10_ratio": 0.7400387340150094
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.01,
+      "tile_id": 515,
+      "name": "up_proj",
+      "tile_centre_yx_mm": [
+        5.77536,
+        -18.288639999999997
+      ],
+      "largest_local_shift_axis_um": 0.4498700088444306,
+      "construction_ratio": 0.8134063453432833,
+      "receiver10_ratio": 0.8598094271926553
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.01,
+      "tile_id": 524,
+      "name": "up_proj",
+      "tile_centre_yx_mm": [
+        5.77536,
+        -0.96256
+      ],
+      "largest_local_shift_axis_um": 0.4498705959849198,
+      "construction_ratio": 0.8809422597780776,
+      "receiver10_ratio": 0.9182003149709516
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.01,
+      "tile_id": 822,
+      "name": "down_proj",
+      "tile_centre_yx_mm": [
+        25.02656,
+        -4.8128
+      ],
+      "largest_local_shift_axis_um": 0.6083574476851225,
+      "construction_ratio": 0.7930394925966306,
+      "receiver10_ratio": 1.2181783428916115
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.01,
+      "tile_id": 753,
+      "name": "down_proj",
+      "tile_centre_yx_mm": [
+        21.176319999999997,
+        -22.13888
+      ],
+      "largest_local_shift_axis_um": 0.5766594641094599,
+      "construction_ratio": 0.7938818831245462,
+      "receiver10_ratio": 0.8359193740475854
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.01,
+      "tile_id": 834,
+      "name": "down_proj",
+      "tile_centre_yx_mm": [
+        25.02656,
+        18.288639999999997
+      ],
+      "largest_local_shift_axis_um": 0.6083582305391081,
+      "construction_ratio": 0.7980323791618344,
+      "receiver10_ratio": 0.8367809205079637
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.025,
+      "tile_id": 21,
+      "name": "q_proj",
+      "tile_centre_yx_mm": [
+        -26.95168,
+        12.51328
+      ],
+      "largest_local_shift_axis_um": 0.6433393176720255,
+      "construction_ratio": 0.4566625686388588,
+      "receiver10_ratio": 0.526762136604859
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.025,
+      "tile_id": 15,
+      "name": "q_proj",
+      "tile_centre_yx_mm": [
+        -26.95168,
+        0.96256
+      ],
+      "largest_local_shift_axis_um": 0.40560884442232337,
+      "construction_ratio": 0.7002369646624167,
+      "receiver10_ratio": 0.731093725272627
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.025,
+      "tile_id": 59,
+      "name": "q_proj",
+      "tile_centre_yx_mm": [
+        -25.02656,
+        27.91424
+      ],
+      "largest_local_shift_axis_um": 0.9603128742685646,
+      "construction_ratio": 0.8145822716872608,
+      "receiver10_ratio": 0.8526977022260813
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.025,
+      "tile_id": 84,
+      "name": "k_proj",
+      "tile_centre_yx_mm": [
+        -23.10144,
+        18.288639999999997
+      ],
+      "largest_local_shift_axis_um": 0.762203738824082,
+      "construction_ratio": 0.5206348445789042,
+      "receiver10_ratio": 0.5939291606420923
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.025,
+      "tile_id": 96,
+      "name": "k_proj",
+      "tile_centre_yx_mm": [
+        -21.176319999999997,
+        -16.36352
+      ],
+      "largest_local_shift_axis_um": 0.3976336350432358,
+      "construction_ratio": 0.7738431380348396,
+      "receiver10_ratio": 0.8206436358014539
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.025,
+      "tile_id": 107,
+      "name": "k_proj",
+      "tile_centre_yx_mm": [
+        -21.176319999999997,
+        4.8128
+      ],
+      "largest_local_shift_axis_um": 0.4848511122963652,
+      "construction_ratio": 0.8197145584262463,
+      "receiver10_ratio": 0.8675365952950562
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.025,
+      "tile_id": 129,
+      "name": "v_proj",
+      "tile_centre_yx_mm": [
+        -19.2512,
+        -10.588159999999998
+      ],
+      "largest_local_shift_axis_um": 0.3692550783806282,
+      "construction_ratio": 0.34711849466068145,
+      "receiver10_ratio": 0.399121058415218
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.025,
+      "tile_id": 111,
+      "name": "v_proj",
+      "tile_centre_yx_mm": [
+        -21.176319999999997,
+        12.51328
+      ],
+      "largest_local_shift_axis_um": 0.6433380944628334,
+      "construction_ratio": 0.3475031562691898,
+      "receiver10_ratio": 0.391400425499229
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.025,
+      "tile_id": 122,
+      "name": "v_proj",
+      "tile_centre_yx_mm": [
+        -19.2512,
+        -24.064
+      ],
+      "largest_local_shift_axis_um": 0.4354717648217006,
+      "construction_ratio": 0.8757936963045347,
+      "receiver10_ratio": 0.9132758584897183
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.025,
+      "tile_id": 167,
+      "name": "o_proj",
+      "tile_centre_yx_mm": [
+        -17.32608,
+        4.8128
+      ],
+      "largest_local_shift_axis_um": 0.48485029682357045,
+      "construction_ratio": 0.7486522578331201,
+      "receiver10_ratio": 0.7895232472627807
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.025,
+      "tile_id": 197,
+      "name": "o_proj",
+      "tile_centre_yx_mm": [
+        -15.40096,
+        4.8128
+      ],
+      "largest_local_shift_axis_um": 0.4848498890871731,
+      "construction_ratio": 0.8672716309984808,
+      "receiver10_ratio": 0.9245182126488024
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.025,
+      "tile_id": 155,
+      "name": "o_proj",
+      "tile_centre_yx_mm": [
+        -17.32608,
+        -18.288639999999997
+      ],
+      "largest_local_shift_axis_um": 0.407093208159093,
+      "construction_ratio": 0.8203894187153621,
+      "receiver10_ratio": 0.8628488008191091
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.025,
+      "tile_id": 291,
+      "name": "gate_proj",
+      "tile_centre_yx_mm": [
+        -9.6256,
+        12.51328
+      ],
+      "largest_local_shift_axis_um": 0.643335648044449,
+      "construction_ratio": 0.5828446938737901,
+      "receiver10_ratio": 0.6524875663804351
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.025,
+      "tile_id": 308,
+      "name": "gate_proj",
+      "tile_centre_yx_mm": [
+        -7.70048,
+        -12.51328
+      ],
+      "largest_local_shift_axis_um": 0.37871474445932235,
+      "construction_ratio": 0.7518106288288315,
+      "receiver10_ratio": 0.7901273550920187
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.025,
+      "tile_id": 251,
+      "name": "gate_proj",
+      "tile_centre_yx_mm": [
+        -11.55072,
+        -6.73792
+      ],
+      "largest_local_shift_axis_um": 0.35033611807458725,
+      "construction_ratio": 0.908461220171715,
+      "receiver10_ratio": 0.9506531614761485
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.025,
+      "tile_id": 597,
+      "name": "up_proj",
+      "tile_centre_yx_mm": [
+        9.6256,
+        24.064
+      ],
+      "largest_local_shift_axis_um": 0.8810620439301774,
+      "construction_ratio": 0.7067032997109879,
+      "receiver10_ratio": 0.7711082773171348
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.025,
+      "tile_id": 515,
+      "name": "up_proj",
+      "tile_centre_yx_mm": [
+        5.77536,
+        -18.288639999999997
+      ],
+      "largest_local_shift_axis_um": 0.5211858970801516,
+      "construction_ratio": 0.8327891748503581,
+      "receiver10_ratio": 0.8772655058992154
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.025,
+      "tile_id": 524,
+      "name": "up_proj",
+      "tile_centre_yx_mm": [
+        5.77536,
+        -0.96256
+      ],
+      "largest_local_shift_axis_um": 0.5211895667077281,
+      "construction_ratio": 0.8888298941032662,
+      "receiver10_ratio": 0.9261483431149543
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.025,
+      "tile_id": 822,
+      "name": "down_proj",
+      "tile_centre_yx_mm": [
+        25.02656,
+        -4.8128
+      ],
+      "largest_local_shift_axis_um": 0.9174062066511038,
+      "construction_ratio": 0.8453390766803879,
+      "receiver10_ratio": 1.2528317207602349
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.025,
+      "tile_id": 753,
+      "name": "down_proj",
+      "tile_centre_yx_mm": [
+        21.176319999999997,
+        -22.13888
+      ],
+      "largest_local_shift_axis_um": 0.8381590459402931,
+      "construction_ratio": 0.8460635863102596,
+      "receiver10_ratio": 0.8853475518493539
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.025,
+      "tile_id": 834,
+      "name": "down_proj",
+      "tile_centre_yx_mm": [
+        25.02656,
+        18.288639999999997
+      ],
+      "largest_local_shift_axis_um": 0.9174110994878726,
+      "construction_ratio": 0.8845220294963391,
+      "receiver10_ratio": 0.9190212272670143
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.05,
+      "tile_id": 21,
+      "name": "q_proj",
+      "tile_centre_yx_mm": [
+        -26.95168,
+        12.51328
+      ],
+      "largest_local_shift_axis_um": 0.9008977885091412,
+      "construction_ratio": 0.48782986425545805,
+      "receiver10_ratio": 0.5536919047650634
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.05,
+      "tile_id": 15,
+      "name": "q_proj",
+      "tile_centre_yx_mm": [
+        -26.95168,
+        0.96256
+      ],
+      "largest_local_shift_axis_um": 0.707083525506543,
+      "construction_ratio": 0.7561204840465607,
+      "receiver10_ratio": 0.786395965801172
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.05,
+      "tile_id": 59,
+      "name": "q_proj",
+      "tile_centre_yx_mm": [
+        -25.02656,
+        27.91424
+      ],
+      "largest_local_shift_axis_um": 1.5348440860953692,
+      "construction_ratio": 1.018480641991677,
+      "receiver10_ratio": 1.0502421756925768
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.05,
+      "tile_id": 84,
+      "name": "k_proj",
+      "tile_centre_yx_mm": [
+        -23.10144,
+        18.288639999999997
+      ],
+      "largest_local_shift_axis_um": 1.138624999817741,
+      "construction_ratio": 0.5471781070629319,
+      "receiver10_ratio": 0.6136322170683366
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.05,
+      "tile_id": 96,
+      "name": "k_proj",
+      "tile_centre_yx_mm": [
+        -21.176319999999997,
+        -16.36352
+      ],
+      "largest_local_shift_axis_um": 0.4780388444859195,
+      "construction_ratio": 0.8323606293478315,
+      "receiver10_ratio": 0.8763998147308052
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.05,
+      "tile_id": 107,
+      "name": "k_proj",
+      "tile_centre_yx_mm": [
+        -21.176319999999997,
+        4.8128
+      ],
+      "largest_local_shift_axis_um": 0.5839189314072117,
+      "construction_ratio": 0.8829075747935664,
+      "receiver10_ratio": 0.9292429224171331
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.05,
+      "tile_id": 129,
+      "name": "v_proj",
+      "tile_centre_yx_mm": [
+        -19.2512,
+        -10.588159999999998
+      ],
+      "largest_local_shift_axis_um": 0.4212817776432355,
+      "construction_ratio": 0.35849234607625896,
+      "receiver10_ratio": 0.4073273314226244
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.05,
+      "tile_id": 111,
+      "name": "v_proj",
+      "tile_centre_yx_mm": [
+        -21.176319999999997,
+        12.51328
+      ],
+      "largest_local_shift_axis_um": 0.9008928956730137,
+      "construction_ratio": 0.3624759162746631,
+      "receiver10_ratio": 0.40478019418576744
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.05,
+      "tile_id": 122,
+      "name": "v_proj",
+      "tile_centre_yx_mm": [
+        -19.2512,
+        -24.064
+      ],
+      "largest_local_shift_axis_um": 0.6047350655349213,
+      "construction_ratio": 1.009443583343363,
+      "receiver10_ratio": 1.04552984031799
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.05,
+      "tile_id": 167,
+      "name": "o_proj",
+      "tile_centre_yx_mm": [
+        -17.32608,
+        4.8128
+      ],
+      "largest_local_shift_axis_um": 0.58391566951646,
+      "construction_ratio": 0.7704359427885226,
+      "receiver10_ratio": 0.8110468574619174
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.05,
+      "tile_id": 197,
+      "name": "o_proj",
+      "tile_centre_yx_mm": [
+        -15.40096,
+        4.8128
+      ],
+      "largest_local_shift_axis_um": 0.5839140385710843,
+      "construction_ratio": 0.8817752489701979,
+      "receiver10_ratio": 0.9368362551929602
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.05,
+      "tile_id": 155,
+      "name": "o_proj",
+      "tile_centre_yx_mm": [
+        -17.32608,
+        -18.288639999999997
+      ],
+      "largest_local_shift_axis_um": 0.49695808368109734,
+      "construction_ratio": 0.893741333814547,
+      "receiver10_ratio": 0.9332295752719079
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.05,
+      "tile_id": 291,
+      "name": "gate_proj",
+      "tile_centre_yx_mm": [
+        -9.6256,
+        12.51328
+      ],
+      "largest_local_shift_axis_um": 0.9008831100007587,
+      "construction_ratio": 0.5986273868476745,
+      "receiver10_ratio": 0.6675483937230345
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.05,
+      "tile_id": 308,
+      "name": "gate_proj",
+      "tile_centre_yx_mm": [
+        -7.70048,
+        -12.51328
+      ],
+      "largest_local_shift_axis_um": 0.44020138869147035,
+      "construction_ratio": 0.7564196205701478,
+      "receiver10_ratio": 0.7935827202410997
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.05,
+      "tile_id": 251,
+      "name": "gate_proj",
+      "tile_centre_yx_mm": [
+        -11.55072,
+        -6.73792
+      ],
+      "largest_local_shift_axis_um": 0.38344404295899365,
+      "construction_ratio": 0.9061084245596672,
+      "receiver10_ratio": 0.9494483463506851
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.05,
+      "tile_id": 597,
+      "name": "up_proj",
+      "tile_centre_yx_mm": [
+        9.6256,
+        24.064
+      ],
+      "largest_local_shift_axis_um": 1.3763277469457031,
+      "construction_ratio": 0.8016388902760172,
+      "receiver10_ratio": 0.8562843496362349
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.05,
+      "tile_id": 515,
+      "name": "up_proj",
+      "tile_centre_yx_mm": [
+        5.77536,
+        -18.288639999999997
+      ],
+      "largest_local_shift_axis_um": 0.6400395131693567,
+      "construction_ratio": 0.8998588944640901,
+      "receiver10_ratio": 0.9411496470510167
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.05,
+      "tile_id": 524,
+      "name": "up_proj",
+      "tile_centre_yx_mm": [
+        5.77536,
+        -0.96256
+      ],
+      "largest_local_shift_axis_um": 0.6400541916777392,
+      "construction_ratio": 0.9055799434755364,
+      "receiver10_ratio": 0.9415644821175925
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.05,
+      "tile_id": 822,
+      "name": "down_proj",
+      "tile_centre_yx_mm": [
+        25.02656,
+        -4.8128
+      ],
+      "largest_local_shift_axis_um": 1.4324858404514924,
+      "construction_ratio": 0.9809584282437157,
+      "receiver10_ratio": 1.3494456143431075
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.05,
+      "tile_id": 753,
+      "name": "down_proj",
+      "tile_centre_yx_mm": [
+        21.176319999999997,
+        -22.13888
+      ],
+      "largest_local_shift_axis_um": 1.273984179810209,
+      "construction_ratio": 1.0107330717974017,
+      "receiver10_ratio": 1.042121329383933
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.05,
+      "tile_id": 834,
+      "name": "down_proj",
+      "tile_centre_yx_mm": [
+        25.02656,
+        18.288639999999997
+      ],
+      "largest_local_shift_axis_um": 1.4325054117960025,
+      "construction_ratio": 1.088316670666702,
+      "receiver10_ratio": 1.114289701261719
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 21,
+      "name": "q_proj",
+      "tile_centre_yx_mm": [
+        -26.95168,
+        12.51328
+      ],
+      "largest_local_shift_axis_um": 5.144454774492727,
+      "construction_ratio": 1.772217623907806,
+      "receiver10_ratio": 1.7792014054938183
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 15,
+      "name": "q_proj",
+      "tile_centre_yx_mm": [
+        -26.95168,
+        0.96256
+      ],
+      "largest_local_shift_axis_um": 5.1446994162888435,
+      "construction_ratio": 2.59565382281112,
+      "receiver10_ratio": 2.615971875992931
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 59,
+      "name": "q_proj",
+      "tile_centre_yx_mm": [
+        -25.02656,
+        27.91424
+      ],
+      "largest_local_shift_axis_um": 6.131475383946571,
+      "construction_ratio": 4.649324436977568,
+      "receiver10_ratio": 4.657040242928999
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 84,
+      "name": "k_proj",
+      "tile_centre_yx_mm": [
+        -23.10144,
+        18.288639999999997
+      ],
+      "largest_local_shift_axis_um": 4.351897548300918,
+      "construction_ratio": 1.6594841880199103,
+      "receiver10_ratio": 1.6697261512119124
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 96,
+      "name": "k_proj",
+      "tile_centre_yx_mm": [
+        -21.176319999999997,
+        -16.36352
+      ],
+      "largest_local_shift_axis_um": 3.9564140210423906,
+      "construction_ratio": 3.0022441102553934,
+      "receiver10_ratio": 3.030226029870716
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 107,
+      "name": "k_proj",
+      "tile_centre_yx_mm": [
+        -21.176319999999997,
+        4.8128
+      ],
+      "largest_local_shift_axis_um": 3.955965511082844,
+      "construction_ratio": 2.668496706258386,
+      "receiver10_ratio": 2.6848581484089316
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 129,
+      "name": "v_proj",
+      "tile_centre_yx_mm": [
+        -19.2512,
+        -10.588159999999998
+      ],
+      "largest_local_shift_axis_um": 3.560074247497456,
+      "construction_ratio": 0.8483855042699872,
+      "receiver10_ratio": 0.8671117232354182
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 111,
+      "name": "v_proj",
+      "tile_centre_yx_mm": [
+        -21.176319999999997,
+        12.51328
+      ],
+      "largest_local_shift_axis_um": 3.9558024165521,
+      "construction_ratio": 0.9259094504448904,
+      "receiver10_ratio": 0.9393407277584362
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 122,
+      "name": "v_proj",
+      "tile_centre_yx_mm": [
+        -19.2512,
+        -24.064
+      ],
+      "largest_local_shift_axis_um": 4.566518158417136,
+      "construction_ratio": 3.9558354476687803,
+      "receiver10_ratio": 3.971438267881596
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 167,
+      "name": "o_proj",
+      "tile_centre_yx_mm": [
+        -17.32608,
+        4.8128
+      ],
+      "largest_local_shift_axis_um": 3.163530605789092,
+      "construction_ratio": 1.670928370953129,
+      "receiver10_ratio": 1.6903491003715143
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 197,
+      "name": "o_proj",
+      "tile_centre_yx_mm": [
+        -15.40096,
+        4.8128
+      ],
+      "largest_local_shift_axis_um": 2.7673131531422164,
+      "construction_ratio": 1.8048813592603923,
+      "receiver10_ratio": 1.8303541741447975
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 155,
+      "name": "o_proj",
+      "tile_centre_yx_mm": [
+        -17.32608,
+        -18.288639999999997
+      ],
+      "largest_local_shift_axis_um": 3.3779065741091947,
+      "construction_ratio": 2.922770581370692,
+      "receiver10_ratio": 2.9357440202107425
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 291,
+      "name": "gate_proj",
+      "tile_centre_yx_mm": [
+        -9.6256,
+        12.51328
+      ],
+      "largest_local_shift_axis_um": 2.9614095737100747,
+      "construction_ratio": 1.2142840385728852,
+      "receiver10_ratio": 1.240384886459116
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 308,
+      "name": "gate_proj",
+      "tile_centre_yx_mm": [
+        -7.70048,
+        -12.51328
+      ],
+      "largest_local_shift_axis_um": 2.189458084331998,
+      "construction_ratio": 1.5090888874768955,
+      "receiver10_ratio": 1.5289107548292287
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 251,
+      "name": "gate_proj",
+      "tile_centre_yx_mm": [
+        -11.55072,
+        -6.73792
+      ],
+      "largest_local_shift_axis_um": 1.975122889644581,
+      "construction_ratio": 1.6651752366419474,
+      "receiver10_ratio": 1.6904703134139725
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 597,
+      "name": "up_proj",
+      "tile_centre_yx_mm": [
+        9.6256,
+        24.064
+      ],
+      "largest_local_shift_axis_um": 5.33830655326447,
+      "construction_ratio": 2.572829328432168,
+      "receiver10_ratio": 2.5785976427002915
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 515,
+      "name": "up_proj",
+      "tile_centre_yx_mm": [
+        5.77536,
+        -18.288639999999997
+      ],
+      "largest_local_shift_axis_um": 3.3783958577014275,
+      "construction_ratio": 2.3434094215503465,
+      "receiver10_ratio": 2.3605444441157304
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 524,
+      "name": "up_proj",
+      "tile_centre_yx_mm": [
+        5.77536,
+        -0.96256
+      ],
+      "largest_local_shift_axis_um": 1.5909565050753605,
+      "construction_ratio": 1.1725463735380939,
+      "receiver10_ratio": 1.1998478866739963
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 822,
+      "name": "down_proj",
+      "tile_centre_yx_mm": [
+        25.02656,
+        -4.8128
+      ],
+      "largest_local_shift_axis_um": 5.5530494842787474,
+      "construction_ratio": 3.15842739906393,
+      "receiver10_ratio": 3.3068234549948596
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 753,
+      "name": "down_proj",
+      "tile_centre_yx_mm": [
+        21.176319999999997,
+        -22.13888
+      ],
+      "largest_local_shift_axis_um": 4.760247616290821,
+      "construction_ratio": 3.996057151197509,
+      "receiver10_ratio": 3.992665430750744
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 834,
+      "name": "down_proj",
+      "tile_centre_yx_mm": [
+        25.02656,
+        18.288639999999997
+      ],
+      "largest_local_shift_axis_um": 5.55353876787098,
+      "construction_ratio": 3.9923560456098484,
+      "receiver10_ratio": 3.99755449981476
+    },
+    {
+      "module_side_tiles": 2,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 21,
+      "name": "q_proj",
+      "tile_centre_yx_mm": [
+        -0.96256,
+        0.96256
+      ],
+      "largest_local_shift_axis_um": 0.5839213764817323,
+      "construction_ratio": 0.4500680589087467,
+      "receiver10_ratio": 0.5206047309542525
+    },
+    {
+      "module_side_tiles": 2,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 15,
+      "name": "q_proj",
+      "tile_centre_yx_mm": [
+        0.96256,
+        0.96256
+      ],
+      "largest_local_shift_axis_um": 0.6004536470908568,
+      "construction_ratio": 0.758166192028037,
+      "receiver10_ratio": 0.7874617520974547
+    },
+    {
+      "module_side_tiles": 2,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 59,
+      "name": "q_proj",
+      "tile_centre_yx_mm": [
+        0.96256,
+        0.96256
+      ],
+      "largest_local_shift_axis_um": 0.6004536470908568,
+      "construction_ratio": 0.7836977361670953,
+      "receiver10_ratio": 0.8213099500759351
+    },
+    {
+      "module_side_tiles": 2,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 84,
+      "name": "k_proj",
+      "tile_centre_yx_mm": [
+        -0.96256,
+        -0.96256
+      ],
+      "largest_local_shift_axis_um": 0.3645243854118166,
+      "construction_ratio": 0.5133590731999501,
+      "receiver10_ratio": 0.5890190162220016
+    },
+    {
+      "module_side_tiles": 2,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 96,
+      "name": "k_proj",
+      "tile_centre_yx_mm": [
+        -0.96256,
+        -0.96256
+      ],
+      "largest_local_shift_axis_um": 0.3645243854118166,
+      "construction_ratio": 0.7746864249398668,
+      "receiver10_ratio": 0.8219152044546599
+    },
+    {
+      "module_side_tiles": 2,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 107,
+      "name": "k_proj",
+      "tile_centre_yx_mm": [
+        0.96256,
+        0.96256
+      ],
+      "largest_local_shift_axis_um": 0.6004536470908568,
+      "construction_ratio": 0.8678856948915952,
+      "receiver10_ratio": 0.9136201772904841
+    },
+    {
+      "module_side_tiles": 2,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 129,
+      "name": "v_proj",
+      "tile_centre_yx_mm": [
+        -0.96256,
+        0.96256
+      ],
+      "largest_local_shift_axis_um": 0.5839213764817323,
+      "construction_ratio": 0.3473283723026759,
+      "receiver10_ratio": 0.3991260056151522
+    },
+    {
+      "module_side_tiles": 2,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 111,
+      "name": "v_proj",
+      "tile_centre_yx_mm": [
+        0.96256,
+        0.96256
+      ],
+      "largest_local_shift_axis_um": 0.6004536470908568,
+      "construction_ratio": 0.35552112994139845,
+      "receiver10_ratio": 0.39829514849110215
+    },
+    {
+      "module_side_tiles": 2,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 122,
+      "name": "v_proj",
+      "tile_centre_yx_mm": [
+        0.96256,
+        -0.96256
+      ],
+      "largest_local_shift_axis_um": 0.6004128734581706,
+      "construction_ratio": 0.8944283672501417,
+      "receiver10_ratio": 0.9300738962878426
+    },
+    {
+      "module_side_tiles": 2,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 167,
+      "name": "o_proj",
+      "tile_centre_yx_mm": [
+        0.96256,
+        0.96256
+      ],
+      "largest_local_shift_axis_um": 0.6004536470908568,
+      "construction_ratio": 0.7808879146066932,
+      "receiver10_ratio": 0.823486268709461
+    },
+    {
+      "module_side_tiles": 2,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 197,
+      "name": "o_proj",
+      "tile_centre_yx_mm": [
+        -0.96256,
+        0.96256
+      ],
+      "largest_local_shift_axis_um": 0.5839213764817323,
+      "construction_ratio": 0.8818466097067978,
+      "receiver10_ratio": 0.9379986348095936
+    },
+    {
+      "module_side_tiles": 2,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 155,
+      "name": "o_proj",
+      "tile_centre_yx_mm": [
+        0.96256,
+        0.96256
+      ],
+      "largest_local_shift_axis_um": 0.6004536470908568,
+      "construction_ratio": 0.8644895249268434,
+      "receiver10_ratio": 0.9070904318355328
+    },
+    {
+      "module_side_tiles": 2,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 291,
+      "name": "gate_proj",
+      "tile_centre_yx_mm": [
+        0.96256,
+        0.96256
+      ],
+      "largest_local_shift_axis_um": 0.6004536470908568,
+      "construction_ratio": 0.6058065351736763,
+      "receiver10_ratio": 0.6725952962867618
+    },
+    {
+      "module_side_tiles": 2,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 308,
+      "name": "gate_proj",
+      "tile_centre_yx_mm": [
+        -0.96256,
+        -0.96256
+      ],
+      "largest_local_shift_axis_um": 0.3645243854118166,
+      "construction_ratio": 0.7500389480069596,
+      "receiver10_ratio": 0.7872038102346872
+    },
+    {
+      "module_side_tiles": 2,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 251,
+      "name": "gate_proj",
+      "tile_centre_yx_mm": [
+        0.96256,
+        0.96256
+      ],
+      "largest_local_shift_axis_um": 0.6004536470908568,
+      "construction_ratio": 0.9900234127094599,
+      "receiver10_ratio": 1.0283972651124864
+    },
+    {
+      "module_side_tiles": 2,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 597,
+      "name": "up_proj",
+      "tile_centre_yx_mm": [
+        -0.96256,
+        0.96256
+      ],
+      "largest_local_shift_axis_um": 0.5839213764817323,
+      "construction_ratio": 0.6608691503580333,
+      "receiver10_ratio": 0.7285549423272273
+    },
+    {
+      "module_side_tiles": 2,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 515,
+      "name": "up_proj",
+      "tile_centre_yx_mm": [
+        0.96256,
+        0.96256
+      ],
+      "largest_local_shift_axis_um": 0.6004536470908568,
+      "construction_ratio": 0.8553166292835005,
+      "receiver10_ratio": 0.8977006600982554
+    },
+    {
+      "module_side_tiles": 2,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 524,
+      "name": "up_proj",
+      "tile_centre_yx_mm": [
+        -0.96256,
+        -0.96256
+      ],
+      "largest_local_shift_axis_um": 0.3645243854118166,
+      "construction_ratio": 0.8531424569374979,
+      "receiver10_ratio": 0.8931474933829107
+    },
+    {
+      "module_side_tiles": 2,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 822,
+      "name": "down_proj",
+      "tile_centre_yx_mm": [
+        0.96256,
+        -0.96256
+      ],
+      "largest_local_shift_axis_um": 0.6004128734581706,
+      "construction_ratio": 0.7884390790062517,
+      "receiver10_ratio": 1.2144751965106313
+    },
+    {
+      "module_side_tiles": 2,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 753,
+      "name": "down_proj",
+      "tile_centre_yx_mm": [
+        -0.96256,
+        0.96256
+      ],
+      "largest_local_shift_axis_um": 0.5839213764817323,
+      "construction_ratio": 0.7926738214024022,
+      "receiver10_ratio": 0.8349708180410549
+    },
+    {
+      "module_side_tiles": 2,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 834,
+      "name": "down_proj",
+      "tile_centre_yx_mm": [
+        0.96256,
+        -0.96256
+      ],
+      "largest_local_shift_axis_um": 0.6004128734581706,
+      "construction_ratio": 0.7843683519935098,
+      "receiver10_ratio": 0.8234507694463654
+    },
+    {
+      "module_side_tiles": 4,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 21,
+      "name": "q_proj",
+      "tile_centre_yx_mm": [
+        -0.96256,
+        -0.96256
+      ],
+      "largest_local_shift_axis_um": 0.3645243854118166,
+      "construction_ratio": 0.44205408858022277,
+      "receiver10_ratio": 0.5147610906275727
+    },
+    {
+      "module_side_tiles": 4,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 15,
+      "name": "q_proj",
+      "tile_centre_yx_mm": [
+        2.88768,
+        2.88768
+      ],
+      "largest_local_shift_axis_um": 0.9967118733704189,
+      "construction_ratio": 0.8816265049091617,
+      "receiver10_ratio": 0.9091666021857913
+    },
+    {
+      "module_side_tiles": 4,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 59,
+      "name": "q_proj",
+      "tile_centre_yx_mm": [
+        0.96256,
+        2.88768
+      ],
+      "largest_local_shift_axis_um": 0.9800980554959221,
+      "construction_ratio": 0.8425625869925369,
+      "receiver10_ratio": 0.8770130187567197
+    },
+    {
+      "module_side_tiles": 4,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 84,
+      "name": "k_proj",
+      "tile_centre_yx_mm": [
+        -0.96256,
+        -2.88768
+      ],
+      "largest_local_shift_axis_um": 0.4591196517185199,
+      "construction_ratio": 0.5217924090906173,
+      "receiver10_ratio": 0.5967726732312214
+    },
+    {
+      "module_side_tiles": 4,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 96,
+      "name": "k_proj",
+      "tile_centre_yx_mm": [
+        -2.88768,
+        -2.88768
+      ],
+      "largest_local_shift_axis_um": 0.4591173276388372,
+      "construction_ratio": 0.8011890288469573,
+      "receiver10_ratio": 0.8477436704141813
+    },
+    {
+      "module_side_tiles": 4,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 107,
+      "name": "k_proj",
+      "tile_centre_yx_mm": [
+        0.96256,
+        2.88768
+      ],
+      "largest_local_shift_axis_um": 0.9800980554959221,
+      "construction_ratio": 0.927811280371279,
+      "receiver10_ratio": 0.9678955137930998
+    },
+    {
+      "module_side_tiles": 4,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 129,
+      "name": "v_proj",
+      "tile_centre_yx_mm": [
+        -2.88768,
+        -0.96256
+      ],
+      "largest_local_shift_axis_um": 0.3645220613321339,
+      "construction_ratio": 0.3499990423379395,
+      "receiver10_ratio": 0.4004810685435987
+    },
+    {
+      "module_side_tiles": 4,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 111,
+      "name": "v_proj",
+      "tile_centre_yx_mm": [
+        2.88768,
+        2.88768
+      ],
+      "largest_local_shift_axis_um": 0.9967118733704189,
+      "construction_ratio": 0.3892372459476613,
+      "receiver10_ratio": 0.427677768811339
+    },
+    {
+      "module_side_tiles": 4,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 122,
+      "name": "v_proj",
+      "tile_centre_yx_mm": [
+        0.96256,
+        0.96256
+      ],
+      "largest_local_shift_axis_um": 0.6004536470908568,
+      "construction_ratio": 0.906667136047693,
+      "receiver10_ratio": 0.9414646760279555
+    },
+    {
+      "module_side_tiles": 4,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 167,
+      "name": "o_proj",
+      "tile_centre_yx_mm": [
+        -0.96256,
+        2.88768
+      ],
+      "largest_local_shift_axis_um": 0.9801388291286081,
+      "construction_ratio": 0.8098779608267055,
+      "receiver10_ratio": 0.8496271604070824
+    },
+    {
+      "module_side_tiles": 4,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 197,
+      "name": "o_proj",
+      "tile_centre_yx_mm": [
+        -0.96256,
+        -0.96256
+      ],
+      "largest_local_shift_axis_um": 0.3645243854118166,
+      "construction_ratio": 0.8526524858730133,
+      "receiver10_ratio": 0.9103297249889882
+    },
+    {
+      "module_side_tiles": 4,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 155,
+      "name": "o_proj",
+      "tile_centre_yx_mm": [
+        0.96256,
+        2.88768
+      ],
+      "largest_local_shift_axis_um": 0.9800980554959221,
+      "construction_ratio": 0.9118920036429897,
+      "receiver10_ratio": 0.9515402663720676
+    },
+    {
+      "module_side_tiles": 4,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 291,
+      "name": "gate_proj",
+      "tile_centre_yx_mm": [
+        -2.88768,
+        2.88768
+      ],
+      "largest_local_shift_axis_um": 0.9801796027612942,
+      "construction_ratio": 0.6106358699394355,
+      "receiver10_ratio": 0.678819772784199
+    },
+    {
+      "module_side_tiles": 4,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 308,
+      "name": "gate_proj",
+      "tile_centre_yx_mm": [
+        -0.96256,
+        -2.88768
+      ],
+      "largest_local_shift_axis_um": 0.4591196517185199,
+      "construction_ratio": 0.7667722063209023,
+      "receiver10_ratio": 0.8050966628662907
+    },
+    {
+      "module_side_tiles": 4,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 251,
+      "name": "gate_proj",
+      "tile_centre_yx_mm": [
+        0.96256,
+        2.88768
+      ],
+      "largest_local_shift_axis_um": 0.9800980554959221,
+      "construction_ratio": 1.0642795315372082,
+      "receiver10_ratio": 1.0988738293489528
+    },
+    {
+      "module_side_tiles": 4,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 597,
+      "name": "up_proj",
+      "tile_centre_yx_mm": [
+        -0.96256,
+        -0.96256
+      ],
+      "largest_local_shift_axis_um": 0.3645243854118166,
+      "construction_ratio": 0.6522950565522833,
+      "receiver10_ratio": 0.7225316777933875
+    },
+    {
+      "module_side_tiles": 4,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 515,
+      "name": "up_proj",
+      "tile_centre_yx_mm": [
+        -2.88768,
+        2.88768
+      ],
+      "largest_local_shift_axis_um": 0.9801796027612942,
+      "construction_ratio": 0.8812921425128832,
+      "receiver10_ratio": 0.923155522590861
+    },
+    {
+      "module_side_tiles": 4,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 524,
+      "name": "up_proj",
+      "tile_centre_yx_mm": [
+        2.88768,
+        -2.88768
+      ],
+      "largest_local_shift_axis_um": 0.9965895524723606,
+      "construction_ratio": 0.9949149936802412,
+      "receiver10_ratio": 1.0288227834885595
+    },
+    {
+      "module_side_tiles": 4,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 822,
+      "name": "down_proj",
+      "tile_centre_yx_mm": [
+        -0.96256,
+        0.96256
+      ],
+      "largest_local_shift_axis_um": 0.5839213764817323,
+      "construction_ratio": 0.7819158442397143,
+      "receiver10_ratio": 1.2121174166064
+    },
+    {
+      "module_side_tiles": 4,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 753,
+      "name": "down_proj",
+      "tile_centre_yx_mm": [
+        -2.88768,
+        -0.96256
+      ],
+      "largest_local_shift_axis_um": 0.3645220613321339,
+      "construction_ratio": 0.7762331947373703,
+      "receiver10_ratio": 0.8185655162552921
+    },
+    {
+      "module_side_tiles": 4,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 834,
+      "name": "down_proj",
+      "tile_centre_yx_mm": [
+        -2.88768,
+        0.96256
+      ],
+      "largest_local_shift_axis_um": 0.5839621501144183,
+      "construction_ratio": 0.7622972396553456,
+      "receiver10_ratio": 0.8015841976062349
+    },
+    {
+      "module_side_tiles": 8,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 21,
+      "name": "q_proj",
+      "tile_centre_yx_mm": [
+        -2.88768,
+        2.88768
+      ],
+      "largest_local_shift_axis_um": 0.9801796027612942,
+      "construction_ratio": 0.4736037111891026,
+      "receiver10_ratio": 0.540707651402395
+    },
+    {
+      "module_side_tiles": 8,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 15,
+      "name": "q_proj",
+      "tile_centre_yx_mm": [
+        -4.8128,
+        6.73792
+      ],
+      "largest_local_shift_axis_um": 1.7726552816877321,
+      "construction_ratio": 0.9990087288964038,
+      "receiver10_ratio": 1.0238608621872798
+    },
+    {
+      "module_side_tiles": 8,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 59,
+      "name": "q_proj",
+      "tile_centre_yx_mm": [
+        6.73792,
+        -0.96256
+      ],
+      "largest_local_shift_axis_um": 1.7890652313987985,
+      "construction_ratio": 1.0790229203695663,
+      "receiver10_ratio": 1.1057401865322556
+    },
+    {
+      "module_side_tiles": 8,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 84,
+      "name": "k_proj",
+      "tile_centre_yx_mm": [
+        -2.88768,
+        0.96256
+      ],
+      "largest_local_shift_axis_um": 0.5839621501144183,
+      "construction_ratio": 0.5190723391324038,
+      "receiver10_ratio": 0.5936824535853876
+    },
+    {
+      "module_side_tiles": 8,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 96,
+      "name": "k_proj",
+      "tile_centre_yx_mm": [
+        0.96256,
+        -6.73792
+      ],
+      "largest_local_shift_axis_um": 1.0009892077384575,
+      "construction_ratio": 1.0179148902213895,
+      "receiver10_ratio": 1.0557205537698602
+    },
+    {
+      "module_side_tiles": 8,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 107,
+      "name": "k_proj",
+      "tile_centre_yx_mm": [
+        2.88768,
+        -0.96256
+      ],
+      "largest_local_shift_axis_um": 0.9966303261050468,
+      "construction_ratio": 0.9490318992031718,
+      "receiver10_ratio": 0.9908676677611339
+    },
+    {
+      "module_side_tiles": 8,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 129,
+      "name": "v_proj",
+      "tile_centre_yx_mm": [
+        -6.73792,
+        -4.8128
+      ],
+      "largest_local_shift_axis_um": 0.9845384843947051,
+      "construction_ratio": 0.41133704771822954,
+      "receiver10_ratio": 0.4542856380898629
+    },
+    {
+      "module_side_tiles": 8,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 111,
+      "name": "v_proj",
+      "tile_centre_yx_mm": [
+        2.88768,
+        6.73792
+      ],
+      "largest_local_shift_axis_um": 1.7724921871569879,
+      "construction_ratio": 0.4459397407450422,
+      "receiver10_ratio": 0.4786272035328322
+    },
+    {
+      "module_side_tiles": 8,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 122,
+      "name": "v_proj",
+      "tile_centre_yx_mm": [
+        6.73792,
+        -2.88768
+      ],
+      "largest_local_shift_axis_um": 1.7890244577661123,
+      "construction_ratio": 1.3010399385967084,
+      "receiver10_ratio": 1.3245537836032242
+    },
+    {
+      "module_side_tiles": 8,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 167,
+      "name": "o_proj",
+      "tile_centre_yx_mm": [
+        0.96256,
+        6.73792
+      ],
+      "largest_local_shift_axis_um": 1.772532960789674,
+      "construction_ratio": 1.019135922796602,
+      "receiver10_ratio": 1.0527219581892646
+    },
+    {
+      "module_side_tiles": 8,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 197,
+      "name": "o_proj",
+      "tile_centre_yx_mm": [
+        -6.73792,
+        2.88768
+      ],
+      "largest_local_shift_axis_um": 0.9843753898639609,
+      "construction_ratio": 1.057910254580733,
+      "receiver10_ratio": 1.1021918528185968
+    },
+    {
+      "module_side_tiles": 8,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 155,
+      "name": "o_proj",
+      "tile_centre_yx_mm": [
+        -0.96256,
+        -0.96256
+      ],
+      "largest_local_shift_axis_um": 0.3645243854118166,
+      "construction_ratio": 0.8115758196560341,
+      "receiver10_ratio": 0.855281289057633
+    },
+    {
+      "module_side_tiles": 8,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 291,
+      "name": "gate_proj",
+      "tile_centre_yx_mm": [
+        0.96256,
+        -0.96256
+      ],
+      "largest_local_shift_axis_um": 0.6004128734581706,
+      "construction_ratio": 0.6019204630675327,
+      "receiver10_ratio": 0.6697773393680063
+    },
+    {
+      "module_side_tiles": 8,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 308,
+      "name": "gate_proj",
+      "tile_centre_yx_mm": [
+        4.8128,
+        0.96256
+      ],
+      "largest_local_shift_axis_um": 1.3928885523846084,
+      "construction_ratio": 1.026811779277177,
+      "receiver10_ratio": 1.0533147885296534
+    },
+    {
+      "module_side_tiles": 8,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 251,
+      "name": "gate_proj",
+      "tile_centre_yx_mm": [
+        6.73792,
+        -0.96256
+      ],
+      "largest_local_shift_axis_um": 1.7890652313987985,
+      "construction_ratio": 1.3734116853949585,
+      "receiver10_ratio": 1.3995769267502007
+    },
+    {
+      "module_side_tiles": 8,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 597,
+      "name": "up_proj",
+      "tile_centre_yx_mm": [
+        -2.88768,
+        2.88768
+      ],
+      "largest_local_shift_axis_um": 0.9801796027612942,
+      "construction_ratio": 0.7008222698430047,
+      "receiver10_ratio": 0.7617551410112534
+    },
+    {
+      "module_side_tiles": 8,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 515,
+      "name": "up_proj",
+      "tile_centre_yx_mm": [
+        -6.73792,
+        -0.96256
+      ],
+      "largest_local_shift_axis_um": 0.984456937129333,
+      "construction_ratio": 0.9535013522168297,
+      "receiver10_ratio": 0.9957602158838261
+    },
+    {
+      "module_side_tiles": 8,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 524,
+      "name": "up_proj",
+      "tile_centre_yx_mm": [
+        -4.8128,
+        0.96256
+      ],
+      "largest_local_shift_axis_um": 0.5881987108497709,
+      "construction_ratio": 0.9471254541001998,
+      "receiver10_ratio": 0.982185224568773
+    },
+    {
+      "module_side_tiles": 8,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 822,
+      "name": "down_proj",
+      "tile_centre_yx_mm": [
+        4.8128,
+        4.8128
+      ],
+      "largest_local_shift_axis_um": 1.3929700996499805,
+      "construction_ratio": 1.1350605382443237,
+      "receiver10_ratio": 1.465726031742181
+    },
+    {
+      "module_side_tiles": 8,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 753,
+      "name": "down_proj",
+      "tile_centre_yx_mm": [
+        4.8128,
+        -4.8128
+      ],
+      "largest_local_shift_axis_um": 1.39276623148655,
+      "construction_ratio": 1.0615226848765917,
+      "receiver10_ratio": 1.090378908951891
+    },
+    {
+      "module_side_tiles": 8,
+      "rotation_bound_mrad": 0.25,
+      "tile_id": 834,
+      "name": "down_proj",
+      "tile_centre_yx_mm": [
+        -6.73792,
+        -2.88768
+      ],
+      "largest_local_shift_axis_um": 0.984497710762019,
+      "construction_ratio": 0.8981590522680436,
+      "receiver10_ratio": 0.9347881849472727
+    }
+  ],
+  "hardware_measurements": 0,
+  "case_summaries": [
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.0,
+      "median_receiver_ratio": 0.8113143207489578,
+      "maximum_receiver_ratio": 1.205217044028412,
+      "local_passes": 20,
+      "largest_layout_shift_axis_um": 0.40232453395107576
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.005,
+      "median_receiver_ratio": 0.8157853269306573,
+      "maximum_receiver_ratio": 1.21053178010734,
+      "local_passes": 20,
+      "largest_layout_shift_axis_um": 0.5132655601050615
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.01,
+      "median_receiver_ratio": 0.8204257424398816,
+      "maximum_receiver_ratio": 1.2181783428916115,
+      "local_passes": 20,
+      "largest_layout_shift_axis_um": 0.6242068635188627
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.025,
+      "median_receiver_ratio": 0.8526977022260813,
+      "maximum_receiver_ratio": 1.2528317207602349,
+      "local_passes": 20,
+      "largest_layout_shift_axis_um": 0.960313282004962
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.05,
+      "median_receiver_ratio": 0.9292429224171331,
+      "maximum_receiver_ratio": 1.3494456143431075,
+      "local_passes": 16,
+      "largest_layout_shift_axis_um": 1.5348457170407448
+    },
+    {
+      "module_side_tiles": 30,
+      "rotation_bound_mrad": 0.25,
+      "median_receiver_ratio": 2.3605444441157304,
+      "maximum_receiver_ratio": 4.657040242928999,
+      "local_passes": 2,
+      "largest_layout_shift_axis_um": 6.131516157579258
+    },
+    {
+      "module_side_tiles": 2,
+      "rotation_bound_mrad": 0.25,
+      "median_receiver_ratio": 0.8234507694463654,
+      "maximum_receiver_ratio": 1.2144751965106313,
+      "local_passes": 19,
+      "largest_layout_shift_axis_um": 0.6004536470908568
+    },
+    {
+      "module_side_tiles": 4,
+      "rotation_bound_mrad": 0.25,
+      "median_receiver_ratio": 0.8496271604070824,
+      "maximum_receiver_ratio": 1.2121174166064,
+      "local_passes": 18,
+      "largest_layout_shift_axis_um": 0.9967118733704189
+    },
+    {
+      "module_side_tiles": 8,
+      "rotation_bound_mrad": 0.25,
+      "median_receiver_ratio": 0.9957602158838261,
+      "maximum_receiver_ratio": 1.465726031742181,
+      "local_passes": 11,
+      "largest_layout_shift_axis_um": 1.7892283259295427
+    }
+  ],
+  "source_sha256": {
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.05_tile834.npy": "df4ffe8a045ab758b32e4f0953bba4b92831399b1602d0ae51ffd2a5fc0a9523",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.25_tile251.npy": "6d3564fdd96b12a873586e8403c0773fad08f5b7e2218e511898d8710f87e78b",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.05_tile129.npy": "5b72e41b5f54d8efe2fe768c5d22ed5cdd27be80cd5fb9feaa56dad833c4e503",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.25_tile308.npy": "93f830758d3aa47097b96c532e2dbef1231cacbd1c243ddb54ab7550592038c0",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.025_tile15.npy": "cf9c657ccfd59dbb1ccdecc223f01afd11fd37a7e830d2d4949517722b399949",
+    "runs/_decoder_tiles/3775529b65ec/phase_tile167.npy": "bfc3ea112db6d2a7a450643954d956a1d14768ecd912cdf817c395a3ae53bc09",
+    "runs/_plate_packing/3775529b65ec/C_side2_bound0.25_tile524.npy": "5834153046f3f66444b1ea78cef9b20e01577016fb67a2de96d6ea2a4f80c247",
+    "runs/_plate_packing/3775529b65ec/C_side2_bound0.25_tile59.npy": "7a3a8432073b78e5492822e668795e18f5657dc834432071a629b962939f21d1",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.01_tile822.npy": "ef3822710a2051dc577694a6bd103fb3c9c89a0ca0d14ee6f7110bea9103492a",
+    "runs/_decoder_tiles/3775529b65ec/phase_tile84.npy": "f7a71fc2962ff686c81b2a18cb7f7c695506b493fd67849e1aee6906cf942179",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.01_tile251.npy": "c24f116e3d2f6562ceb93652d5ac7b807eecaa4da98a3d963093b9f5082680b5",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.25_tile122.npy": "e5c15e4519c16dabe2becb5d4a1964c9e98340f01b5c04e65089f2b52483f739",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.05_tile15.npy": "fc2db83e9da450e089927878edb39343213ef3b26f288b11eb14da9bd90c7047",
+    "runs/_plate_packing/3775529b65ec/C_side4_bound0.25_tile96.npy": "8e1712497c852627f1d00c35651b276252c6c068b432d1ba823599e4de849e20",
+    "runs/_plate_packing/3775529b65ec/C_side8_bound0.25_tile84.npy": "03136ffdf080471290b032c19b53421f34543a1b7d01ee1ad7281dd57afa4285",
+    "runs/_plate_packing/3775529b65ec/C_side8_bound0.25_tile107.npy": "f65a4d97704dc0628fddb8a72d648910b8ae6d1855f8d9e67492db3d031d20c7",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.025_tile251.npy": "3d7e6de2017e26689324a433e70caed7c30f7e28c4720e1c5663c288e99a25af",
+    "runs/_plate_packing/3775529b65ec/C_side4_bound0.25_tile84.npy": "b486ef707f989ebec101b506be1af97221fcde5e80d76391694cf957086afeed",
+    "data/matrices/smollm2/L15_k_proj.pt": "cb2721c78b57679ef24da4036224f697bc83d4ab18e6d91a796a86c3f498a411",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.05_tile291.npy": "95e1a6e00870b92aa7832e9e42307c704ebea17d224b35ffabafe0a18a9d0594",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.005_tile291.npy": "1cad8fd40a26c60aff0bcd14d335efffa3ed4630b43a71e30712487790922697",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.025_tile111.npy": "23fcbefb185241410d79a4d839ae691d4564e02e68a613a07b0db3300e5edee8",
+    "runs/_decoder_tiles/3775529b65ec/phase_tile129.npy": "bb23f9ad609bdb465dc3bc0dd574e46866e5e88a2dec58cdd991065747ab5d53",
+    "runs/_plate_packing/3775529b65ec/C_side4_bound0.25_tile59.npy": "d07beabf08e6b9e3b08eca5545d21684b9895e19c5d0c4bd7a12027dadcbd001",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.25_tile515.npy": "adcb5f87696e5d35672f0cc982bdb24b8167b1f0c36e2d716cca6947a1f6d83b",
+    "runs/_plate_packing/3775529b65ec/C_side4_bound0.25_tile167.npy": "514f6dd7522ddb5fc147ba4232ee797ef8fd94682cf19d5e8497366071e5d95a",
+    "runs/_plate_packing/3775529b65ec/C_side8_bound0.25_tile59.npy": "f455303b356ce72b3813e174a88e51ccd595e44844da06f3a01d5f2be0315c31",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.005_tile515.npy": "44fae7a0bba8b8667c1f37570926097f3e4305bd4e55a8908f249bb00d4a87f8",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.0_tile111.npy": "25cc70608afcabeb8aedad30232a2b620c1221c7b680e0f1b978cc7fe970bfde",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.005_tile155.npy": "26ab94257b6633995eabba37d96623cabc7477f4781c74af981a73079144c015",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.01_tile15.npy": "85f4929ce20fb712438bcace22bf1cc3bef9c3563be899ead87cc7000f2fc71a",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.025_tile291.npy": "47990ac61767bc709af100e755a67028fade2095edd31a23425fed57d09715fb",
+    "runs/_decoder_tiles/3775529b65ec/phase_tile597.npy": "a834882e642a7dffafd9e5b0a13f0ce3ce5334533235404929cf613788d586ba",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.25_tile15.npy": "b7cd5c9508451add9cdc28914d93bd3f630aa03235e1c09f2d2e58f025a5750d",
+    "runs/_plate_packing/3775529b65ec/C_side2_bound0.25_tile197.npy": "45a39f3c1d15470927bc1daa0b165362c5584e027cc3e004d03982eda26b57e4",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.005_tile59.npy": "cc3eecd33e53e17cd6290d3632f790978d532a716b99c4d4f23f93db4ffe92b1",
+    "runs/_plate_packing/3775529b65ec/C_side8_bound0.25_tile129.npy": "3e1011acd4d82853f2b8783a5ebf393850d3c755ee139ccb38e839cd319409c0",
+    "runs/_decoder_tiles/3775529b65ec/phase_tile822.npy": "2cdfb53ab17c26ea60db4eb58adc7e2a3730b77e59016f9141aaecdfe18a792a",
+    "runs/_decoder_tiles/3775529b65ec/phase_tile197.npy": "c83d8fd69692fb4ec50528f00c7c837d2c25cff6c7c74fb360bb2f0b7e503381",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.01_tile107.npy": "142b2b6203288a4c08d372e4f05c62383906f16d8c16ce7915c6eef168be1c11",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.0_tile122.npy": "66fecf0e99605fee9b58d35130492380230dea56d58bd1c98a90038e11a8428f",
+    "runs/_plate_packing/3775529b65ec/C_side8_bound0.25_tile197.npy": "c194dc96dd7db0319ffe990a3d207f1fda67576d88d75f2d2d03a45db45e58a8",
+    "owc/noise.py": "cc138606e4e95b4579ad904f21f583e385d4bc571a44d4364746c66f8e3ad8b6",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.005_tile111.npy": "93272e6f29dfdc846f03737e00740ffdf89d77395927a1527a2318603e2e782c",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.25_tile107.npy": "459f6a52815b17228400b381f31758159c9ad051f6c993e8f47da470b1c05cee",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.01_tile524.npy": "91555cf61f8f4a5033c016c7844a04c27df0187b5754f780767965779bb9267e",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.01_tile155.npy": "eba23217df6be0f02ac462dc85b3baf1da4ecd074fd9bdc8854705a6842bdaf2",
+    "runs/_decoder_tiles/3775529b65ec/phase_tile15.npy": "90a28ed233245c4c082eb050f530ba9b6a6781b775ab2f0291a7975d32ddf774",
+    "runs/_plate_packing/3775529b65ec/C_side2_bound0.25_tile167.npy": "c40259692a2807e3af50719f1bd484d3444f305147e40cffbed0bd5417e62e7e",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.025_tile515.npy": "516199a0d3a9c7517780b1616934d7da5995dec9ddd6bf343835905bd6462ade",
+    "runs/_plate_packing/3775529b65ec/C_side4_bound0.25_tile822.npy": "83756bddb7d18740e234bca115b80515046123bea1957c91b48d05628b75f4c2",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.025_tile107.npy": "cff9df20a1ab8be4331c2846f04953578e329f8585498397a4f5e407efc270d6",
+    "owc/config.py": "111bfe8530247acf2c3fea6482c928a9ffe5605ab6fdac081f3593348c1384b5",
+    "runs/_decoder_tiles/3775529b65ec/phase_tile834.npy": "5fc297fa4f1323a9da38fef58caead5322abf205ded77ffe9c9576ec1ed209fc",
+    "data/matrices/smollm2/L15_down_proj.pt": "f4a04e09babe10e59dc9cd2d375209706a11fb81d6a09e8f389f2e3a82bcae0f",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.025_tile822.npy": "b8918f6eb7379a82ed7fc85668858fc6be78e9d09634704edf54422ffc223eb1",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.05_tile308.npy": "b37fbf6c877bdad05c9caef597850b8c14b2565ddbed5facd28fedb137a5572b",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.0_tile524.npy": "cba417b9cae9c02b9d6f0a40f1d96d4fe2891db990eebc90c625ebba5fb1a71f",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.25_tile822.npy": "ed91151cdeac2e870c5629d72043ec4345a924aa3c66e7ac615b7f20f41ae90c",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.025_tile84.npy": "0044492bd1a1530668238f21460c802ad51e99cb3a2257bd80d43e6dd1ebfbaa",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.005_tile129.npy": "c07a53d33cfab953fe9b9fd6b7192b4a9a65a803fbfa0e878f37776e7edaa8af",
+    "runs/_plate_packing/3775529b65ec/C_side4_bound0.25_tile15.npy": "3f6aba9e15e5beaaa3a60ac7cee9658ffb21e006c36970825f27f02751a4ad84",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.05_tile111.npy": "20a7c092af7138c42208f6f5b7a9a45b7e1a63459587c3c0444df8b24902d347",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.025_tile155.npy": "1e686de343919d900a810dc3395df741c4f8779137d0ad6a58f3cc12e90559c5",
+    "runs/_decoder_tiles/3775529b65ec/phase_tile122.npy": "68343fbeeb874ae74c47ad9a44ef5a1b9e65fad2330d844d7278b814b2c523f3",
+    "data/acts/smollm2/L15_attn_in_train.pt": "0b800fc8c37628ed882eb0fe132192003b07ac00aa2c8ee1d3cf02da04900a27",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.01_tile21.npy": "33957f9e9f73b6133ef30344a32a5c3355beb7ac92fd1872de7af79bb7d926e3",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.01_tile129.npy": "e3f0131f0c5872053d85754727f4162b87f45326ca2d4c3ace6d82234209c853",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.0_tile291.npy": "be4184841f8facf17bb7b470e93ce322fb0f37b1e035c4b2224cf1ffeb9ec014",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.0_tile129.npy": "5bc52dc9a881c5ac597c7bba748a3df28b25809b47712559601d12373ac72747",
+    "runs/_plate_packing/3775529b65ec/C_side4_bound0.25_tile122.npy": "6ca42fe6a09ad40505c9cf177174335356f752c5155de25c62f28003f30fdc7a",
+    "runs/_decoder_tiles/3775529b65ec/phase_tile107.npy": "e10fc9b511b4cc290f228ce2ae892ba61c4afcbfa74bda7eb62bf84cc682d9de",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.25_tile59.npy": "35bfd0c754ce6af4bc22a2ec6652ad3527296e9a66c738fba6ec6e6d4a85be92",
+    "runs/_plate_packing/3775529b65ec/C_side2_bound0.25_tile96.npy": "af9601941a18adac252e19707760aab6efabde141a6d2d79879508b937471eb5",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.005_tile96.npy": "57a280a71cd2ab75954dc0e028c22ea501a14cb562b688ea19d09e80ac385d89",
+    "runs/_plate_packing/3775529b65ec/C_side4_bound0.25_tile834.npy": "c8d73e84f6a89b700b9e82a6748e3dd310ed1be9b3958e63f46992b5c504cb01",
+    "runs/_plate_packing/3775529b65ec/C_side4_bound0.25_tile21.npy": "426fb0e2975698523cc932412fccdafa24b000414c300fa102ebf9b2d538d166",
+    "data/acts/smollm2/L15_down_in_train.pt": "bb6d3b3d612e41d3f58ec2a71b1da7ef936eeab6107fda6caa54f73217e370b8",
+    "runs/_plate_packing/3775529b65ec/C_side8_bound0.25_tile155.npy": "b693487ee17d3782ed4d6586cac902c531afee07fd3d11f935480abf7617c9f4",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.005_tile122.npy": "7207e5e7c18efaa5259009bfc19be303ad253986fd8a24813372f1110c189511",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.25_tile21.npy": "3a6a5749ab74db9d767b376a91ea6f018eb6f260d3779f8706fc8ae8fecf9b99",
+    "runs/_decoder_tiles/3775529b65ec/phase_tile21.npy": "c1598a3494b1b6cef9c4916761528b5c3817d35fbe36c65907d0d7fd22b59b7b",
+    "data/acts/smollm2/L15_mlp_in_train.pt": "7749ea85a9bbe0dad2ad33dee115c47067e739d9bd894094b1c74cfe4aa71748",
+    "runs/_plate_packing/3775529b65ec/C_side4_bound0.25_tile197.npy": "0d2ac511025efeccb2cfe53ed2c65f731ffc6af21bb268a0ddfb3a9a19f6fb58",
+    "runs/_plate_packing/3775529b65ec/C_side8_bound0.25_tile524.npy": "aa4812d38e2bafa8095182544eaa12aa8d5b3cc9cb4207144b79b71b12ac4e69",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.01_tile753.npy": "3cd80cafcfb31e8cca98207e94d034ade5b48a03a2069850a5364b2450f6f8c4",
+    "data/matrices/smollm2/L15_up_proj.pt": "4e0957c17816fcc8115c7bc38e6a533c6e81d8947f043e903316fe4ec3161292",
+    "runs/_plate_packing/3775529b65ec/C_side8_bound0.25_tile597.npy": "bf21fe5fe193694ba240494aa9b80d287fd5e99d538a70379e03da3aeb185b97",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.0_tile107.npy": "0934268a08d40dcc50b8aa041f3998c83c7510fccb5eae245035ebe447f4a528",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.005_tile84.npy": "1dd81e50251621fc30c0999672d7c86412f88cbaf86e377f75722e08005bf719",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.05_tile59.npy": "9e05fba90dca189eab502edc7f0d28b21a2c3351598e48157c1a6b937d21f7f4",
+    "runs/_decoder_tiles/3775529b65ec/phase_tile524.npy": "533beb65fe885e4f472ae701856da8d8fc193a762a08f56069a92fdf14218514",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.01_tile122.npy": "01ef7258717475af6a8a8cfd600bbf166a084fd65b51b080e4e7ceea15cdb8e6",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.25_tile155.npy": "3b0dcdbf669d512eb161897832c5df9bd330804976fcf597223adcdc5b6aeb9f",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.01_tile111.npy": "44b1e7bebbd65436ebaf4282267b3cea221f7b0c065522f9e6f46a188a237f41",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.05_tile96.npy": "e244923b8ad129445854557c3faa66f42653d9361b26bb9b58b527a4567d0d22",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.05_tile597.npy": "2f1e7ec2eec4132e87d563df5a10f805dff43f8e029720273cd189a14e46ee2e",
+    "owc/baselines.py": "fa31ce1a3c7225114ca2ae3f50199840e80d7ad9a7f4a660d11f6fe3c6f00569",
+    "runs/_decoder_tiles/3775529b65ec/phase_tile96.npy": "d45ddb0e73ab9cbe39fddb70cb2478f860135508dbbcb3d9581f7f560869f380",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.005_tile251.npy": "c8cc0137cf5e71a4951ac05cd7bd90157edf46fbcf8e34a1e6bd6f110e158903",
+    "runs/_plate_packing/3775529b65ec/C_side2_bound0.25_tile308.npy": "205544bf888fb34747a29d4aa96877edac599c6dd85109be1bb30cddf25ede15",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.25_tile111.npy": "593649a5f566147b0906d3b3e1389cdbfdb1416ea2a5bf2658c7defbfdd61720",
+    "runs/_plate_packing/3775529b65ec/C_side2_bound0.25_tile597.npy": "2a7533b4b66b042fad8ee7efe52cb79e6c418d53e4efe8f66feb1c8e27831801",
+    "runs/_plate_packing/3775529b65ec/C_side2_bound0.25_tile822.npy": "5b31bcec01731bb41ef44058b533e563cdb6ef168b2cc507b8f1b7f0475f7d06",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.0_tile308.npy": "caadb6c138874d1745b56b22a07bd6efc04f846d2a207e26f2994de2d4643590",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.025_tile122.npy": "e57f916da16f6cda6a000a2bc3e8445d7ba76cb0dc88448cebc7c05dbbfd5d53",
+    "runs/_plate_packing/3775529b65ec/C_side8_bound0.25_tile834.npy": "971c1d9493d367ad72957e009c6fa9c1b92a53b6440682983f0ebb43642b33f1",
+    "runs/_decoder_tiles/3775529b65ec/phase_tile515.npy": "08f62b65d9c744d4c78097e4b769ba29cec307a92b97d42259aafa48a931e603",
+    "runs/_decoder_tiles/3775529b65ec/phase_tile155.npy": "d567f7262feb132f3e111a12e7a90b1bd9bd962fded8316d50fa68decc20370f",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.025_tile597.npy": "b854bc27257266fe20ca33e7f76b9993f3f9cb0cb0f6ac3690f1f4c9aa6c3a32",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.005_tile597.npy": "320157120f0e13e083a863cee72f4c8dc637a46e13a1b13afccd8d21c1723e0a",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.01_tile84.npy": "ee3c07d4add0f2146c6cf102e3c41d604dccadce141abadb5216ecc9b1b0d7a1",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.01_tile96.npy": "8bfe83cf1d77b755932b86742df54e0dc2a554f3a23b10b6729286406eae9e40",
+    "runs/_plate_packing/3775529b65ec/C_side2_bound0.25_tile129.npy": "0d5c446fa2d675dfd762163d512bf6eba9df53ab3cc542abe09336d01d19a46f",
+    "scripts/study_plate_packing_pilot.py": "4b32c89f314ae58319a09bf865d00369cb769c8e34ad35ffaff501fe5accc676",
+    "runs/_plate_packing/3775529b65ec/C_side4_bound0.25_tile107.npy": "a8fd9bef0a000128d0b5f7e3f0e2d68fbb6de2304b3cda6a9b6dedbe378fad5c",
+    "runs/_plate_packing/3775529b65ec/C_side2_bound0.25_tile84.npy": "5ace2c5e04bf7913616be701f4eb6a1eccc4ca87785e66546ce452109d7a89ce",
+    "runs/_plate_packing/3775529b65ec/C_side2_bound0.25_tile753.npy": "9c4973c2e707e549508c6c121e5bda73b92ba6d5e8c04f93ee784d6e55d9935b",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.0_tile251.npy": "ce2c31a46aac5178f9726348925651709691dc93c3655427af148b6b83604848",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.05_tile107.npy": "36cf76e2d7f9eb38478bd23979e5877d2602aaa194e5dc18cf4a14d33e4e53f1",
+    "runs/_plate_packing/3775529b65ec/C_side2_bound0.25_tile155.npy": "062892f4e764eeb7d462d67c4ed1517e9e21a781956b16ef364d41dfeec88dd1",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.025_tile753.npy": "9d29bb606cb926eb0fcb17f86559a8cacf32ad112b841f0bfdc1e363c664015b",
+    "runs/_plate_packing/3775529b65ec/C_side2_bound0.25_tile515.npy": "9024f54b9e06aaec1fc4cb6c13de323490b0b21c089ed2336e4eb70f43533dc5",
+    "runs/_plate_packing/3775529b65ec/C_side8_bound0.25_tile122.npy": "da4245ebd1b3eec6e6faf9e40338647ae2856b0becd953337305f9746dcac645",
+    "runs/_plate_packing/3775529b65ec/C_side2_bound0.25_tile107.npy": "045b35cd4eaa58f80a975881baeb0d10a68537eb117b2f4874e5a6f7ef231d94",
+    "owc/plate_layout.py": "7cb11e8a6f7baecd7d7a0eba4c6a80b66a5e02a9ecc0372dc267e7811ff0575d",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.05_tile167.npy": "670a616f9b4bd6db4fe7048e614eb448188d8b9778462303dc0999fe785a7ee8",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.25_tile96.npy": "3394b4900deea24fef6de669e0d52af6796472b46fcd10fd1b8721b7b6ee30c0",
+    "runs/_plate_packing/3775529b65ec/C_side4_bound0.25_tile753.npy": "ba6f16abfe57cc74c34e980fbe860726743f8e3aa21b6de1ed2026a22d683d83",
+    "runs/_plate_packing/3775529b65ec/C_side2_bound0.25_tile111.npy": "6f1aab4a343e9f5888a956a1afac4fe1ed146ee13724efc946a147ec154c9249",
+    "runs/_plate_packing/3775529b65ec/C_side8_bound0.25_tile111.npy": "f1988d59badce8c157f77d66e53f548929a9497dfd5e6b5572a4b08604b15f76",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.0_tile96.npy": "8954ddecb6e57eef8e8ed7274ce3031ddbec4c99d5e8ba943e8c802eefa6a9d0",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.025_tile21.npy": "3778800b5acc9a9b55c4a70a6094b6b5e42660baf1886f506ab2cd98a988f4e2",
+    "runs/_plate_packing/3775529b65ec/C_side4_bound0.25_tile515.npy": "14546c3396c69f2cef51363fbfcb02482edd7f56db6699098a87fc05893c5351",
+    "runs/_plate_packing/3775529b65ec/C_side2_bound0.25_tile291.npy": "e93bf35c3ebd228bc587eda32edae55561ed0a62b947c5fde477626864dc524b",
+    "runs/_plate_packing/3775529b65ec/C_side8_bound0.25_tile291.npy": "c4ae77c0cfdd4961e67d53eb3d5ffbd71bdec1d77db15acaf2e74e39f68896d6",
+    "runs/_plate_packing/3775529b65ec/C_side8_bound0.25_tile21.npy": "b5b4655f02189e904cd6ff8162c19facc00161f29a94e67cf4e5127a23f2fe3b",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.01_tile197.npy": "84ed8b527e42de58422d1c8b5396348e748b944a377e40ee44b4591ea9c13eff",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.05_tile822.npy": "119ac8847de9969d9895e2a68d2111ad7b0fcf6e1f759ec5e763316c14408cf0",
+    "runs/_plate_packing/3775529b65ec/C_side4_bound0.25_tile111.npy": "6ceece9c1b0bb981fd043dbcb26d982d0455f00759bdbe948c2749151480c456",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.01_tile308.npy": "0e28e42da2c94b5850c70cdf15744fc0c3a47ad7a75f5f459fa0a67c3484cd5d",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.01_tile291.npy": "c4c3946fef48e63a4580608939ca53beb675c665bfae8d0c689162202d6182d3",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.05_tile122.npy": "3a935ee19db3dc6720b83479f0cd2c754347638016ca2a3a7a2eec4786571345",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.0_tile753.npy": "e820e18b9ae1b6ede7a6a48dba93e0206869165623eb479cd74dad2892c9e407",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.005_tile197.npy": "05b69b0523fd9010da3f99f8a85258a2a7939d4a7f5cbc0f0ab3aa6c9ac6ab6c",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.05_tile21.npy": "c58f5631f87a0febafd9cd5804b6079aa51d8c695e16d4b0ca008396f5768265",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.25_tile197.npy": "de65e2587dbf53f459dd3ebb6e348e8c2611893a500af5cdba5760478b624724",
+    "runs/_plate_packing/3775529b65ec/C_side4_bound0.25_tile597.npy": "ae15cc81977de1bcd01fa49f9606128459d5570185352e9efe262f42e177e42a",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.05_tile524.npy": "ea1f96bc919a8a6723280ed285b074debd890bf834f753d90e32a1627a9167ba",
+    "runs/_plate_packing/3775529b65ec/C_side4_bound0.25_tile129.npy": "5956111e7f6f1bd77efa6cd04cbae464e1ec447dd139eab93f1ce745b5cc9238",
+    "runs/_plate_packing/3775529b65ec/C_side4_bound0.25_tile524.npy": "b3e18726c1615c8a2cd62a5c9d2205c61f176c96aa5aa6dc284b1ab43d288433",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.005_tile834.npy": "5aa8be19f4dccff9b46c0628d9dd223bacb0c8bf7898770ff8f989d99accc692",
+    "runs/_plate_packing/3775529b65ec/C_side4_bound0.25_tile308.npy": "d1976a238a8c5462837af1679666408de32e759c07b8ef974fd846856c15fb98",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.05_tile84.npy": "a5dd0d7bd09ac736b80aef7f90c20c3a7e123404f5714d78344e53c5a274ee4f",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.05_tile515.npy": "1043197925dc1fc82159dc606728791f89a8c1a7146fe04d251e5a027b8c1038",
+    "runs/_plate_packing/3775529b65ec/C_side8_bound0.25_tile96.npy": "ab8d49aa10ac23ba77613e3aa990c6f0e2f18ced63bce40864b5a730ff935e10",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.025_tile308.npy": "cfd1bcceb109b9cce6c67825ace3eff2af7af1e00c57730269bb5d5d4e98a264",
+    "runs/_plate_packing/3775529b65ec/C_side4_bound0.25_tile251.npy": "85b1b5810cb0711f7a5493884f225b1c8d40f30874afbf31e2619072376e3892",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.25_tile753.npy": "f3dba2e97aef4d081eb9626c3119a665bb81264da6060c3c2190504a33083fb8",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.25_tile524.npy": "09fbbe2e2f8a1446517bb23a6f3219573b06a8c9e56a24bcd0daa39f686158e0",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.0_tile822.npy": "5288c04a3927e57f6dc56aa63b9cc77fde6c95a4195621de3d597274affed28a",
+    "runs/_decoder_tiles/3775529b65ec/phase_tile291.npy": "160313a0ad942703f2c7b7e4668d5e8144a7e400352c0e1f39ba2d25113ef7ea",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.25_tile129.npy": "48289249d887556e5d89cc10e244eb77b0b0fb5d9de7d054114d2b8ae5d53b56",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.0_tile167.npy": "85a661409b9e3668b5bc8be188833029d9e35d367c4cf240daf3ad32edbb9e9c",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.25_tile291.npy": "b867cdb707c46ca3a93f5e02b8573c211497beb25004a53870c5a7e6ce7e067f",
+    "runs/_plate_packing/3775529b65ec/C_side8_bound0.25_tile15.npy": "e96e72e16c20e9f0cbd8cbb5e17313a944c6086c6c31fdf583f910883a2f4f8c",
+    "data/matrices/smollm2/L15_o_proj.pt": "f223b7ca02c35c4801a737bb4ac2ea74b557f2244c2e65aa5b390f49845ffdb3",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.01_tile515.npy": "5b35f7d63965b0837fa75cf516954df7f3cf7de54b9d0f64138db443d778d30f",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.005_tile308.npy": "07ae5f30f95ebb42596a76044b77bba776a3516d2658696d97cd35cebd02705e",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.025_tile197.npy": "2a3d3b14fc9e07a479d7c5997fddbda2ba5a86c8d79a487caa07189107bb4492",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.0_tile155.npy": "d644314b42d741bad672366921e53708008765feaec2a96e08069269ad1586bd",
+    "runs/_plate_packing/3775529b65ec/C_side8_bound0.25_tile753.npy": "5ab8f4f98e521c31c4b0024ab4ad4e6e7761f8de8add40bcc438e40f9130c31d",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.25_tile167.npy": "479eadf8edf139318dd865322faa234f2bba2edc1366ba2ae6aa20efba400e2a",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.005_tile167.npy": "a59fb5f551b6315bc48c49158dc0307cf4ee88433981de6c143c92c2655c6e86",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.025_tile524.npy": "4db02abaa9f2dd103217aa94a67134236991cf8407bfde3ef199a50801b0e4f2",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.005_tile753.npy": "3a3f318011aa171ae504ad11bef1445a00324379c379cb7b91af72d7b2ea7235",
+    "runs/_plate_packing/3775529b65ec/C_side2_bound0.25_tile251.npy": "48fe852d8fcf61ae5388212b4757df22431b845752a4cbf9f6602c23d9ac5dd3",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.0_tile197.npy": "333d192c0f875421d0839aeba5f5c4615a46124e7179ea4823207557e94e90b4",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.005_tile524.npy": "b107fdf20c47599ba8608f472c99a11528d99bb55fc9cd1e4a7469eeb95addea",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.025_tile59.npy": "f6b0a342f2ebc7a6db4a71fad632eaad9236d24d511b93aa023851df64cf9f82",
+    "runs/_plate_packing/3775529b65ec/C_side4_bound0.25_tile155.npy": "75996194ae8eb6339f0381e11fd76ef86e57d5f865de86c745e0409b97c60dd1",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.025_tile167.npy": "2065bf90b256eb4bed701ed9ff160a13b23c5f3687f64096e940d84f8e02dc6c",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.05_tile197.npy": "6a265fc642ea00db9117f07d6f78a914514160749ab56333e4cafe0b94543e17",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.0_tile84.npy": "d039019f849c6fed33ab573d28f5f6eeb34b4dfce4f8b88e7558bcae57970a8a",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.005_tile21.npy": "5bfc691617c1c3c4bc885307ddc49a546de74e247539b6bc9ca808f94a6e35c1",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.025_tile834.npy": "1aa3edb06d89296b7269dff08255db3a4c9bcae9180d3874b8a9d7f2dc762c07",
+    "runs/_plate_packing/3775529b65ec/C_side2_bound0.25_tile122.npy": "c44e2e945967005611c907924c1b9e2f1abeb25d9c74243f3480cec89bcaf05b",
+    "runs/_plate_packing/3775529b65ec/C_side8_bound0.25_tile308.npy": "4b4c63106875428513011ec8cec1b1d61dc3833465c34f3970b2a05235ab36f3",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.01_tile834.npy": "3464244ffcde3b1712f7156cc806fd2550e38a6e22d8fe8061bd68d7ad0b0571",
+    "data/matrices/smollm2/L15_v_proj.pt": "c5f1e0cab18814c69a16453b2398ff11980653c9d98c68744a49c18a15ca77cb",
+    "owc/levers.py": "b58d05b4c8e0b2eda69cf1cb0a945935b10b9da681e5145ce4d99993d34655ae",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.005_tile107.npy": "aca8f49dcbce1eaefd268bdd08df536a1a724df5cfc986d8c470e7312c70ca61",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.05_tile753.npy": "3fd3a2d26bfe14175ff20262f714de3962c5c76200fe458e2dd119639dbef992",
+    "owc/system.py": "9b2d6a94a7f48aa6b2cfb150c418e957afb25931a417b2a053e0fb83e880a6d6",
+    "owc/candidate.py": "e70a4f4ac9afd7994f7fc82f34799b157b0a478dbd991db7cbca2cd9633094c8",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.0_tile21.npy": "2c25bf763b1f7371671474744cddc30d798711b1cb20bd029bbfc1bb2082e02e",
+    "runs/_plate_packing/3775529b65ec/C_side8_bound0.25_tile822.npy": "9a0da12fcd60156660126c10bddafe12c0ea35099c05ffb5df68731a89f4014e",
+    "scripts/compile_decoder_tiles.py": "212eae28117545e8c278027c22ccdad61abbe7934223ea08a29c902508576f7f",
+    "data/matrices/smollm2/L15_gate_proj.pt": "c889b3f79b17c7bc3683b26c9061a4344ee1b95fa6d123e908539adc542491ea",
+    "runs/_decoder_tiles/3775529b65ec/phase_tile308.npy": "735675606848835690ab214356cfa789b0effe454f64f9f4d4926b91fd47295f",
+    "runs/_plate_packing/3775529b65ec/C_side2_bound0.25_tile21.npy": "6afea446f38a73688ea18e87989e98406bc0b431b901b5393128e1734104d652",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.01_tile167.npy": "3803652a7065613987b5172f17030c53016c0dbdee4f453980fd523ec85fe12c",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.025_tile96.npy": "32093851404137fead28a0d6b3991ef454e89f7cd369fa5d80dd292a09338ccd",
+    "runs/_plate_packing/3775529b65ec/C_side8_bound0.25_tile515.npy": "590a0c11948470e86f3124fbf9aa30e99914359178ac44a3d62292957ad5b474",
+    "runs/_decoder_tiles/3775529b65ec/phase_tile111.npy": "aa3f49fe9397d200ea4f857ad3448824c07efbcc4cf1cbb4a69639d59c4bab2f",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.25_tile84.npy": "80644674745643d0d603bbace4bdc410b4b75c9b252ebe6a4ab802bf6a7c8bca",
+    "runs/_plate_packing/3775529b65ec/C_side2_bound0.25_tile15.npy": "e46770499c3f0e5707d997d21a7217e2d0d5ceebd1af1e218d097651bd9a7b0c",
+    "data/acts/smollm2/L15_o_in_train.pt": "dd8987f14ce99a7415be2125798ac3b2409a92d7136bc4ff2d88b31210d3aab5",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.0_tile59.npy": "d7ae29d4f932361aad9d6892f36826b3375a6a259c3707afffa4ca81cf4906ab",
+    "runs/_decoder_tiles/3775529b65ec/phase_tile251.npy": "255282c211a5203084d8b15c5c368913f52c02f21e769fcf873bade9f5bb54e8",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.05_tile155.npy": "a68cff977cc5aa44a3db5db69685130591637c7ea2791cb862f32cf0d065237d",
+    "runs/_decoder_tiles/3775529b65ec/phase_tile753.npy": "51b0b085c666fbd9ee07daed3af4dd35727bc1852ad5f585385d662537223fd5",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.05_tile251.npy": "0641f1329d7c2aec6037022e9d305e520fc6390bd1f488791e5081caf21a94f7",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.25_tile597.npy": "7f427f9964140ad1d1bd7bea1be035cc21d75dd6b985c3d6ab8ee96ea0bed3d6",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.0_tile597.npy": "fc58931dc9faccbf17184ce5485ea9943cca31667631ce42775f2c14dd75b5ee",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.005_tile822.npy": "e9371a76dc37e2ea4610795815433133d008aedb8b1d4116c702a1c88e8dd58f",
+    "runs/_plate_packing/3775529b65ec/C_side2_bound0.25_tile834.npy": "17b14b21f1dab91704ba37d9f469e6cf78f462e251b8539db2dc68dc785e90f0",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.01_tile59.npy": "46f435c83bf3784338189c25656c29a8b5d176050f72565fea63564f96801dee",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.005_tile15.npy": "afa8718723674d65b9f233f3a8bdc9b5493fd17ba8d4d3297d771b78f4bdec09",
+    "runs/_plate_packing/3775529b65ec/C_side4_bound0.25_tile291.npy": "dfb0a8ebf60f48edb8f42868f9b0525f77990d0637e3ca4a269389160b6f9fc9",
+    "runs/_plate_packing/3775529b65ec/C_side8_bound0.25_tile251.npy": "d1cd705ac177a6184aa4d21062c3abcff9d8d07cb15218fdbae255694d083de8",
+    "runs/_plate_packing/3775529b65ec/C_side8_bound0.25_tile167.npy": "48d5793a88612b1a5115c91d177b5b08adece770363e476d4fe0887227adc7dc",
+    "reports/system_levers/layer_compiler_pilot.json": "088a094f112bfcb5f37b5d5b18f386ae41fbd1880e62c6a4275d73531aa104d5",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.0_tile515.npy": "0b7e6fd813ab965839fb80d66548bf4199efb2b529780383ddc9e0ae5fc2a3b9",
+    "runs/_decoder_tiles/3775529b65ec/phase_tile59.npy": "dbcc7cb24228baf5c3fc22b64adac3107ca4227b46f0084de5521b2ac74db035",
+    "data/matrices/smollm2/L15_q_proj.pt": "8fd62cf985daf4837113f6f55099d60e9c9266618cedb9b931ea4cb08a06b9d5",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.0_tile834.npy": "e1c4214b02cad38ed8bd8b4b321d34a468790e76b4db355de0e354788cc71cf3",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.0_tile15.npy": "b404146d7f996d2c3a4c739d14128d829cc49309f934b4bc8b2776b0b78ce53f",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.01_tile597.npy": "aad6b51890619ff54cb29ecf4de8d72d5f134c8bf94462279bc43e3639c551d1",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.025_tile129.npy": "0f75f54fd5ab0c0635dad308f72e7a55eae78a36c62787f3b894c3a1762a9d7c",
+    "runs/_plate_packing/3775529b65ec/C_side30_bound0.25_tile834.npy": "da5b78180e45a04a40076a56516f49d24333b18229bb97ade0fb297cba2cf99b"
+  }
+}

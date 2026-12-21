@@ -1,0 +1,733 @@
+{
+  "id": "B1",
+  "hardware_measurements": 0,
+  "assumptions": {
+    "native_accuracy_point": "P2: one matched64-mode lane, feature scale1; S3 tests three layers with this same lane count",
+    "parallel_schedule": "Independent matched input/output lanes; barrier between projections. Every active lane parks zero for32tau before its projection chunk. Accuracy for parallel lanes is unqualified.",
+    "timing": "Hypothetical encoder time constants only. Sequential bare optical flight is added per read step with retimed controls assumed. Routing path, plate thickness and all digital delays are additional.",
+    "geometry": "Paraxial geometric scaling: transverse dimensions scale by s and gaps by s^2. Only scale1 has full-layer optical accuracy evidence.",
+    "prices": "No prices or component-energy estimates are supplied. Counts are coefficients for a future measured/quoted cost model."
+  },
+  "geometry": [
+    {
+      "scale": 0.5,
+      "feature_pitch_m": 7.52e-06,
+      "module_width_m": 0.00336896,
+      "plate_area_m2": 1.13498914816e-05,
+      "bare_gap_path_m": 0.0192512,
+      "bare_module_box_m3": 2.1849903089057788e-07,
+      "phase_path_equivalent_m": 3.740141162659541e-09
+    },
+    {
+      "scale": 1,
+      "feature_pitch_m": 1.504e-05,
+      "module_width_m": 0.00673792,
+      "plate_area_m2": 4.53995659264e-05,
+      "bare_gap_path_m": 0.0770048,
+      "bare_module_box_m3": 3.495984494249246e-06,
+      "phase_path_equivalent_m": 3.740141162659541e-09
+    },
+    {
+      "scale": 2,
+      "feature_pitch_m": 3.008e-05,
+      "module_width_m": 0.01347584,
+      "plate_area_m2": 0.0001815982637056,
+      "bare_gap_path_m": 0.3080192,
+      "bare_module_box_m3": 5.593575190798794e-05,
+      "phase_path_equivalent_m": 3.740141162659541e-09
+    },
+    {
+      "scale": 4,
+      "feature_pitch_m": 6.016e-05,
+      "module_width_m": 0.02695168,
+      "plate_area_m2": 0.0007263930548224,
+      "bare_gap_path_m": 1.2320768,
+      "bare_module_box_m3": 0.000894972030527807,
+      "phase_path_equivalent_m": 3.740141162659541e-09
+    }
+  ],
+  "layouts": [
+    {
+      "weights": 3538944,
+      "modules": 54,
+      "plates": 216,
+      "capacity_weights": 3538944,
+      "gross_plate_area_m2": 0.009806306240102399,
+      "sum_module_footprints_m2": 0.0024515765600255997,
+      "sum_bare_module_boxes_m3": 0.0001887831626894593,
+      "geometry": {
+        "scale": 1.0,
+        "feature_pitch_m": 1.504e-05,
+        "module_width_m": 0.00673792,
+        "plate_area_m2": 4.53995659264e-05,
+        "bare_gap_path_m": 0.0770048,
+        "bare_module_box_m3": 3.495984494249246e-06,
+        "phase_path_equivalent_m": 3.740141162659541e-09
+      }
+    },
+    {
+      "weights": 10616832,
+      "modules": 162,
+      "plates": 648,
+      "capacity_weights": 10616832,
+      "gross_plate_area_m2": 0.029418918720307198,
+      "sum_module_footprints_m2": 0.0073547296800767995,
+      "sum_bare_module_boxes_m3": 0.0005663494880683779,
+      "geometry": {
+        "scale": 1.0,
+        "feature_pitch_m": 1.504e-05,
+        "module_width_m": 0.00673792,
+        "plate_area_m2": 4.53995659264e-05,
+        "bare_gap_path_m": 0.0770048,
+        "bare_module_box_m3": 3.495984494249246e-06,
+        "phase_path_equivalent_m": 3.740141162659541e-09
+      }
+    },
+    {
+      "weights": 106168320,
+      "modules": 1620,
+      "plates": 6480,
+      "capacity_weights": 106168320,
+      "gross_plate_area_m2": 0.29418918720307197,
+      "sum_module_footprints_m2": 0.07354729680076799,
+      "sum_bare_module_boxes_m3": 0.005663494880683779,
+      "geometry": {
+        "scale": 1.0,
+        "feature_pitch_m": 1.504e-05,
+        "module_width_m": 0.00673792,
+        "plate_area_m2": 4.53995659264e-05,
+        "bare_gap_path_m": 0.0770048,
+        "bare_module_box_m3": 3.495984494249246e-06,
+        "phase_path_equivalent_m": 3.740141162659541e-09
+      }
+    },
+    {
+      "weights": 1000000000,
+      "modules": 15259,
+      "plates": 61036,
+      "capacity_weights": 1000013824,
+      "gross_plate_area_m2": 2.7710079058837502,
+      "sum_module_footprints_m2": 0.6927519764709376,
+      "sum_bare_module_boxes_m3": 0.053345227397749245,
+      "geometry": {
+        "scale": 1.0,
+        "feature_pitch_m": 1.504e-05,
+        "module_width_m": 0.00673792,
+        "plate_area_m2": 4.53995659264e-05,
+        "bare_gap_path_m": 0.0770048,
+        "bare_module_box_m3": 3.495984494249246e-06,
+        "phase_path_equivalent_m": 3.740141162659541e-09
+      }
+    }
+  ],
+  "accounts": [
+    {
+      "input_banks": 1,
+      "receiver_banks": 1,
+      "matched_lanes": 1,
+      "reads": 864,
+      "feasible_control_tau": 6272,
+      "optimistic_control_lower_bound_tau": 6176,
+      "read_steps": 864,
+      "source_active_lane_tau": 6272,
+      "source_always_on_lane_tau": 6272,
+      "input_channels": 64,
+      "receiver_modes": 64,
+      "adc_scalar_conversions": 55296,
+      "dac_scalar_loads_scheduled": 55744,
+      "final_projection_scalars": 5184,
+      "digital_gain_multiplies": 55296,
+      "digital_partial_sum_adds": 50112,
+      "adc_raw_bits": 552960,
+      "dac_raw_bits": 445952
+    },
+    {
+      "input_banks": 2,
+      "receiver_banks": 2,
+      "matched_lanes": 2,
+      "reads": 864,
+      "feasible_control_tau": 3262,
+      "optimistic_control_lower_bound_tau": 3159,
+      "read_steps": 434,
+      "source_active_lane_tau": 6496,
+      "source_always_on_lane_tau": 6524,
+      "input_channels": 128,
+      "receiver_modes": 128,
+      "adc_scalar_conversions": 55296,
+      "dac_scalar_loads_scheduled": 55744,
+      "final_projection_scalars": 5184,
+      "digital_gain_multiplies": 55296,
+      "digital_partial_sum_adds": 50112,
+      "adc_raw_bits": 552960,
+      "dac_raw_bits": 445952
+    },
+    {
+      "input_banks": 4,
+      "receiver_banks": 4,
+      "matched_lanes": 4,
+      "reads": 864,
+      "feasible_control_tau": 1750,
+      "optimistic_control_lower_bound_tau": 1647,
+      "read_steps": 218,
+      "source_active_lane_tau": 6944,
+      "source_always_on_lane_tau": 7000,
+      "input_channels": 256,
+      "receiver_modes": 256,
+      "adc_scalar_conversions": 55296,
+      "dac_scalar_loads_scheduled": 55744,
+      "final_projection_scalars": 5184,
+      "digital_gain_multiplies": 55296,
+      "digital_partial_sum_adds": 50112,
+      "adc_raw_bits": 552960,
+      "dac_raw_bits": 445952
+    },
+    {
+      "input_banks": 8,
+      "receiver_banks": 8,
+      "matched_lanes": 8,
+      "reads": 864,
+      "feasible_control_tau": 1001,
+      "optimistic_control_lower_bound_tau": 891,
+      "read_steps": 111,
+      "source_active_lane_tau": 7840,
+      "source_always_on_lane_tau": 8008,
+      "input_channels": 512,
+      "receiver_modes": 512,
+      "adc_scalar_conversions": 55296,
+      "dac_scalar_loads_scheduled": 55744,
+      "final_projection_scalars": 5184,
+      "digital_gain_multiplies": 55296,
+      "digital_partial_sum_adds": 50112,
+      "adc_raw_bits": 552960,
+      "dac_raw_bits": 445952
+    },
+    {
+      "input_banks": 16,
+      "receiver_banks": 16,
+      "matched_lanes": 16,
+      "reads": 864,
+      "feasible_control_tau": 630,
+      "optimistic_control_lower_bound_tau": 520,
+      "read_steps": 58,
+      "source_active_lane_tau": 9632,
+      "source_always_on_lane_tau": 10080,
+      "input_channels": 1024,
+      "receiver_modes": 1024,
+      "adc_scalar_conversions": 55296,
+      "dac_scalar_loads_scheduled": 55744,
+      "final_projection_scalars": 5184,
+      "digital_gain_multiplies": 55296,
+      "digital_partial_sum_adds": 50112,
+      "adc_raw_bits": 552960,
+      "dac_raw_bits": 445952
+    },
+    {
+      "input_banks": 32,
+      "receiver_banks": 32,
+      "matched_lanes": 32,
+      "reads": 864,
+      "feasible_control_tau": 427,
+      "optimistic_control_lower_bound_tau": 331,
+      "read_steps": 29,
+      "source_active_lane_tau": 12896,
+      "source_always_on_lane_tau": 13664,
+      "input_channels": 2048,
+      "receiver_modes": 2048,
+      "adc_scalar_conversions": 55296,
+      "dac_scalar_loads_scheduled": 55744,
+      "final_projection_scalars": 5184,
+      "digital_gain_multiplies": 55296,
+      "digital_partial_sum_adds": 50112,
+      "adc_raw_bits": 552960,
+      "dac_raw_bits": 445952
+    },
+    {
+      "input_banks": 64,
+      "receiver_banks": 64,
+      "matched_lanes": 64,
+      "reads": 864,
+      "feasible_control_tau": 350,
+      "optimistic_control_lower_bound_tau": 240,
+      "read_steps": 18,
+      "source_active_lane_tau": 18016,
+      "source_always_on_lane_tau": 22400,
+      "input_channels": 4096,
+      "receiver_modes": 4096,
+      "adc_scalar_conversions": 55296,
+      "dac_scalar_loads_scheduled": 55744,
+      "final_projection_scalars": 5184,
+      "digital_gain_multiplies": 55296,
+      "digital_partial_sum_adds": 50112,
+      "adc_raw_bits": 552960,
+      "dac_raw_bits": 445952
+    }
+  ],
+  "width_scenarios": [
+    {
+      "bank_width": 32,
+      "phase_pixels_per_tile_side": 32,
+      "weights": 3538944,
+      "padded_matrix_weights": 3538944,
+      "gross_module_capacity_weights": 3538944,
+      "reads": 3456,
+      "modules": 216,
+      "plates": 864,
+      "ADC_scalar_conversions": 110592,
+      "control_tau": 24416,
+      "gross_plate_area_m2": 0.02001286987776,
+      "sum_bare_boxes_m3": 0.00019263588029536663,
+      "bare_path_m": 0.0385024,
+      "qualification": "Only width64 has compiled optical accuracy evidence; larger blocks, efficiency and padded modes remain unqualified"
+    },
+    {
+      "bank_width": 64,
+      "phase_pixels_per_tile_side": 64,
+      "weights": 3538944,
+      "padded_matrix_weights": 3538944,
+      "gross_module_capacity_weights": 3538944,
+      "reads": 864,
+      "modules": 54,
+      "plates": 216,
+      "ADC_scalar_conversions": 55296,
+      "control_tau": 6272,
+      "gross_plate_area_m2": 0.009806306240102399,
+      "sum_bare_boxes_m3": 0.0001887831626894593,
+      "bare_path_m": 0.0770048,
+      "qualification": "Only width64 has compiled optical accuracy evidence; larger blocks, efficiency and padded modes remain unqualified"
+    },
+    {
+      "bank_width": 128,
+      "phase_pixels_per_tile_side": 128,
+      "weights": 3538944,
+      "padded_matrix_weights": 4096000,
+      "gross_module_capacity_weights": 4194304,
+      "reads": 250,
+      "modules": 16,
+      "plates": 64,
+      "ADC_scalar_conversions": 32000,
+      "control_tau": 1974,
+      "gross_plate_area_m2": 0.007174984459878399,
+      "sum_bare_boxes_m3": 0.00027625412166802204,
+      "bare_path_m": 0.1540096,
+      "qualification": "Only width64 has compiled optical accuracy evidence; larger blocks, efficiency and padded modes remain unqualified"
+    },
+    {
+      "bank_width": 256,
+      "phase_pixels_per_tile_side": 256,
+      "weights": 3538944,
+      "padded_matrix_weights": 5111808,
+      "gross_module_capacity_weights": 5242880,
+      "reads": 78,
+      "modules": 5,
+      "plates": 20,
+      "ADC_scalar_conversions": 19968,
+      "control_tau": 770,
+      "gross_plate_area_m2": 0.006689487060991999,
+      "sum_bare_boxes_m3": 0.0005151226132342766,
+      "bare_path_m": 0.3080192,
+      "qualification": "Only width64 has compiled optical accuracy evidence; larger blocks, efficiency and padded modes remain unqualified"
+    }
+  ],
+  "timing": [
+    {
+      "lanes": 1,
+      "encoder_tau_ns": 0.1,
+      "transverse_scale": 1.0,
+      "bare_flight_ns": 0.25686036437914656,
+      "conditional_static_layer_ns": 849.1273548235827,
+      "aggregate_ADC_samples_per_second": 65120973533.45596,
+      "raw_ADC_bits_per_second": 651209735334.5597
+    },
+    {
+      "lanes": 1,
+      "encoder_tau_ns": 1,
+      "transverse_scale": 1.0,
+      "bare_flight_ns": 0.25686036437914656,
+      "conditional_static_layer_ns": 6493.927354823582,
+      "aggregate_ADC_samples_per_second": 8515032118.264618,
+      "raw_ADC_bits_per_second": 85150321182.64618
+    },
+    {
+      "lanes": 1,
+      "encoder_tau_ns": 10,
+      "transverse_scale": 1.0,
+      "bare_flight_ns": 0.25686036437914656,
+      "conditional_static_layer_ns": 62941.92735482358,
+      "aggregate_ADC_samples_per_second": 878524098.7025856,
+      "raw_ADC_bits_per_second": 8785240987.025856
+    },
+    {
+      "lanes": 1,
+      "encoder_tau_ns": 100,
+      "transverse_scale": 1.0,
+      "bare_flight_ns": 0.25686036437914656,
+      "conditional_static_layer_ns": 627421.9273548236,
+      "aggregate_ADC_samples_per_second": 88132080.80426021,
+      "raw_ADC_bits_per_second": 881320808.0426022
+    },
+    {
+      "lanes": 1,
+      "encoder_tau_ns": 1000,
+      "transverse_scale": 1.0,
+      "bare_flight_ns": 0.25686036437914656,
+      "conditional_static_layer_ns": 6272221.927354824,
+      "aggregate_ADC_samples_per_second": 8816014.586288707,
+      "raw_ADC_bits_per_second": 88160145.86288707
+    },
+    {
+      "lanes": 2,
+      "encoder_tau_ns": 0.1,
+      "transverse_scale": 1.0,
+      "bare_flight_ns": 0.25686036437914656,
+      "conditional_static_layer_ns": 437.67739814054966,
+      "aggregate_ADC_samples_per_second": 126339628765.20987,
+      "raw_ADC_bits_per_second": 1263396287652.0986
+    },
+    {
+      "lanes": 2,
+      "encoder_tau_ns": 1,
+      "transverse_scale": 1.0,
+      "bare_flight_ns": 0.25686036437914656,
+      "conditional_static_layer_ns": 3373.4773981405497,
+      "aggregate_ADC_samples_per_second": 16391394835.038464,
+      "raw_ADC_bits_per_second": 163913948350.3846
+    },
+    {
+      "lanes": 2,
+      "encoder_tau_ns": 10,
+      "transverse_scale": 1.0,
+      "bare_flight_ns": 0.25686036437914656,
+      "conditional_static_layer_ns": 32731.47739814055,
+      "aggregate_ADC_samples_per_second": 1689382954.7437818,
+      "raw_ADC_bits_per_second": 16893829547.437819
+    },
+    {
+      "lanes": 2,
+      "encoder_tau_ns": 100,
+      "transverse_scale": 1.0,
+      "bare_flight_ns": 0.25686036437914656,
+      "conditional_static_layer_ns": 326311.47739814053,
+      "aggregate_ADC_samples_per_second": 169457723.15735006,
+      "raw_ADC_bits_per_second": 1694577231.5735006
+    },
+    {
+      "lanes": 2,
+      "encoder_tau_ns": 1000,
+      "transverse_scale": 1.0,
+      "bare_flight_ns": 0.25686036437914656,
+      "conditional_static_layer_ns": 3262111.4773981404,
+      "aggregate_ADC_samples_per_second": 16950984.165661953,
+      "raw_ADC_bits_per_second": 169509841.65661955
+    },
+    {
+      "lanes": 4,
+      "encoder_tau_ns": 0.1,
+      "transverse_scale": 1.0,
+      "bare_flight_ns": 0.25686036437914656,
+      "conditional_static_layer_ns": 230.99555943465396,
+      "aggregate_ADC_samples_per_second": 239381225056.1579,
+      "raw_ADC_bits_per_second": 2393812250561.579
+    },
+    {
+      "lanes": 4,
+      "encoder_tau_ns": 1,
+      "transverse_scale": 1.0,
+      "bare_flight_ns": 0.25686036437914656,
+      "conditional_static_layer_ns": 1805.9955594346538,
+      "aggregate_ADC_samples_per_second": 30618015482.446575,
+      "raw_ADC_bits_per_second": 306180154824.46576
+    },
+    {
+      "lanes": 4,
+      "encoder_tau_ns": 10,
+      "transverse_scale": 1.0,
+      "bare_flight_ns": 0.25686036437914656,
+      "conditional_static_layer_ns": 17555.995559434654,
+      "aggregate_ADC_samples_per_second": 3149693209.524864,
+      "raw_ADC_bits_per_second": 31496932095.24864
+    },
+    {
+      "lanes": 4,
+      "encoder_tau_ns": 100,
+      "transverse_scale": 1.0,
+      "bare_flight_ns": 0.25686036437914656,
+      "conditional_static_layer_ns": 175055.99555943467,
+      "aggregate_ADC_samples_per_second": 315876070.52982086,
+      "raw_ADC_bits_per_second": 3158760705.2982087
+    },
+    {
+      "lanes": 4,
+      "encoder_tau_ns": 1000,
+      "transverse_scale": 1.0,
+      "bare_flight_ns": 0.25686036437914656,
+      "conditional_static_layer_ns": 1750055.9955594346,
+      "aggregate_ADC_samples_per_second": 31596703.27138516,
+      "raw_ADC_bits_per_second": 315967032.7138516
+    },
+    {
+      "lanes": 8,
+      "encoder_tau_ns": 0.1,
+      "transverse_scale": 1.0,
+      "bare_flight_ns": 0.25686036437914656,
+      "conditional_static_layer_ns": 128.61150044608527,
+      "aggregate_ADC_samples_per_second": 429945998672.02716,
+      "raw_ADC_bits_per_second": 4299459986720.272
+    },
+    {
+      "lanes": 8,
+      "encoder_tau_ns": 1,
+      "transverse_scale": 1.0,
+      "bare_flight_ns": 0.25686036437914656,
+      "conditional_static_layer_ns": 1029.5115004460852,
+      "aggregate_ADC_samples_per_second": 53710910442.51604,
+      "raw_ADC_bits_per_second": 537109104425.1604
+    },
+    {
+      "lanes": 8,
+      "encoder_tau_ns": 10,
+      "transverse_scale": 1.0,
+      "bare_flight_ns": 0.25686036437914656,
+      "conditional_static_layer_ns": 10038.511500446086,
+      "aggregate_ADC_samples_per_second": 5508386377.556352,
+      "raw_ADC_bits_per_second": 55083863775.56352
+    },
+    {
+      "lanes": 8,
+      "encoder_tau_ns": 100,
+      "transverse_scale": 1.0,
+      "bare_flight_ns": 0.25686036437914656,
+      "conditional_static_layer_ns": 100128.51150044608,
+      "aggregate_ADC_samples_per_second": 552250294.8598577,
+      "raw_ADC_bits_per_second": 5522502948.598577
+    },
+    {
+      "lanes": 8,
+      "encoder_tau_ns": 1000,
+      "transverse_scale": 1.0,
+      "bare_flight_ns": 0.25686036437914656,
+      "conditional_static_layer_ns": 1001028.5115004461,
+      "aggregate_ADC_samples_per_second": 55239185.86206558,
+      "raw_ADC_bits_per_second": 552391858.6206559
+    },
+    {
+      "lanes": 16,
+      "encoder_tau_ns": 0.1,
+      "transverse_scale": 1.0,
+      "bare_flight_ns": 0.25686036437914656,
+      "conditional_static_layer_ns": 77.8979011339905,
+      "aggregate_ADC_samples_per_second": 709852244990.3564,
+      "raw_ADC_bits_per_second": 7098522449903.564
+    },
+    {
+      "lanes": 16,
+      "encoder_tau_ns": 1,
+      "transverse_scale": 1.0,
+      "bare_flight_ns": 0.25686036437914656,
+      "conditional_static_layer_ns": 644.8979011339904,
+      "aggregate_ADC_samples_per_second": 85743805186.47578,
+      "raw_ADC_bits_per_second": 857438051864.7578
+    },
+    {
+      "lanes": 16,
+      "encoder_tau_ns": 10,
+      "transverse_scale": 1.0,
+      "bare_flight_ns": 0.25686036437914656,
+      "conditional_static_layer_ns": 6314.897901133991,
+      "aggregate_ADC_samples_per_second": 8756436108.028015,
+      "raw_ADC_bits_per_second": 87564361080.28015
+    },
+    {
+      "lanes": 16,
+      "encoder_tau_ns": 100,
+      "transverse_scale": 1.0,
+      "bare_flight_ns": 0.25686036437914656,
+      "conditional_static_layer_ns": 63014.89790113399,
+      "aggregate_ADC_samples_per_second": 877506777.6314672,
+      "raw_ADC_bits_per_second": 8775067776.314672
+    },
+    {
+      "lanes": 16,
+      "encoder_tau_ns": 1000,
+      "transverse_scale": 1.0,
+      "bare_flight_ns": 0.25686036437914656,
+      "conditional_static_layer_ns": 630014.897901134,
+      "aggregate_ADC_samples_per_second": 87769353.04897727,
+      "raw_ADC_bits_per_second": 877693530.4897727
+    },
+    {
+      "lanes": 32,
+      "encoder_tau_ns": 0.1,
+      "transverse_scale": 1.0,
+      "bare_flight_ns": 0.25686036437914656,
+      "conditional_static_layer_ns": 50.14895056699525,
+      "aggregate_ADC_samples_per_second": 1102635237124.8262,
+      "raw_ADC_bits_per_second": 11026352371248.262
+    },
+    {
+      "lanes": 32,
+      "encoder_tau_ns": 1,
+      "transverse_scale": 1.0,
+      "bare_flight_ns": 0.25686036437914656,
+      "conditional_static_layer_ns": 434.4489505669952,
+      "aggregate_ADC_samples_per_second": 127278475245.09775,
+      "raw_ADC_bits_per_second": 1272784752450.9775
+    },
+    {
+      "lanes": 32,
+      "encoder_tau_ns": 10,
+      "transverse_scale": 1.0,
+      "bare_flight_ns": 0.25686036437914656,
+      "conditional_static_layer_ns": 4277.448950566995,
+      "aggregate_ADC_samples_per_second": 12927331369.47672,
+      "raw_ADC_bits_per_second": 129273313694.76721
+    },
+    {
+      "lanes": 32,
+      "encoder_tau_ns": 100,
+      "transverse_scale": 1.0,
+      "bare_flight_ns": 0.25686036437914656,
+      "conditional_static_layer_ns": 42707.44895056699,
+      "aggregate_ADC_samples_per_second": 1294762421.047532,
+      "raw_ADC_bits_per_second": 12947624210.47532
+    },
+    {
+      "lanes": 32,
+      "encoder_tau_ns": 1000,
+      "transverse_scale": 1.0,
+      "bare_flight_ns": 0.25686036437914656,
+      "conditional_static_layer_ns": 427007.448950567,
+      "aggregate_ADC_samples_per_second": 129496569.99168977,
+      "raw_ADC_bits_per_second": 1294965699.9168978
+    },
+    {
+      "lanes": 64,
+      "encoder_tau_ns": 0.1,
+      "transverse_scale": 1.0,
+      "bare_flight_ns": 0.25686036437914656,
+      "conditional_static_layer_ns": 39.62348655882464,
+      "aggregate_ADC_samples_per_second": 1395535951080.6326,
+      "raw_ADC_bits_per_second": 13955359510806.324
+    },
+    {
+      "lanes": 64,
+      "encoder_tau_ns": 1,
+      "transverse_scale": 1.0,
+      "bare_flight_ns": 0.25686036437914656,
+      "conditional_static_layer_ns": 354.62348655882465,
+      "aggregate_ADC_samples_per_second": 155928758516.75308,
+      "raw_ADC_bits_per_second": 1559287585167.5308
+    },
+    {
+      "lanes": 64,
+      "encoder_tau_ns": 10,
+      "transverse_scale": 1.0,
+      "bare_flight_ns": 0.25686036437914656,
+      "conditional_static_layer_ns": 3504.6234865588244,
+      "aggregate_ADC_samples_per_second": 15778014446.366367,
+      "raw_ADC_bits_per_second": 157780144463.66367
+    },
+    {
+      "lanes": 64,
+      "encoder_tau_ns": 100,
+      "transverse_scale": 1.0,
+      "bare_flight_ns": 0.25686036437914656,
+      "conditional_static_layer_ns": 35004.62348655883,
+      "aggregate_ADC_samples_per_second": 1579677039.5554378,
+      "raw_ADC_bits_per_second": 15796770395.554379
+    },
+    {
+      "lanes": 64,
+      "encoder_tau_ns": 1000,
+      "transverse_scale": 1.0,
+      "bare_flight_ns": 0.25686036437914656,
+      "conditional_static_layer_ns": 350004.62348655885,
+      "aggregate_ADC_samples_per_second": 157986484.43317926,
+      "raw_ADC_bits_per_second": 1579864844.3317926
+    }
+  ],
+  "attention": [
+    {
+      "context": 128,
+      "cache_precision_bits": 16,
+      "kv_cache_bytes": 2949120.0,
+      "ideal_KV_read_bytes_per_generated_token": 2949120.0,
+      "KV_write_bytes_per_generated_token": 23040.0,
+      "QK_and_AV_MACs_per_generated_token": 4423680,
+      "excludes": "norms, softmax, rotary embeddings, sampling, memory overhead and all remaining electronics",
+      "within_native_context_limit": true
+    },
+    {
+      "context": 1024,
+      "cache_precision_bits": 16,
+      "kv_cache_bytes": 23592960.0,
+      "ideal_KV_read_bytes_per_generated_token": 23592960.0,
+      "KV_write_bytes_per_generated_token": 23040.0,
+      "QK_and_AV_MACs_per_generated_token": 35389440,
+      "excludes": "norms, softmax, rotary embeddings, sampling, memory overhead and all remaining electronics",
+      "within_native_context_limit": true
+    },
+    {
+      "context": 8192,
+      "cache_precision_bits": 16,
+      "kv_cache_bytes": 188743680.0,
+      "ideal_KV_read_bytes_per_generated_token": 188743680.0,
+      "KV_write_bytes_per_generated_token": 23040.0,
+      "QK_and_AV_MACs_per_generated_token": 283115520,
+      "excludes": "norms, softmax, rotary embeddings, sampling, memory overhead and all remaining electronics",
+      "within_native_context_limit": true
+    }
+  ],
+  "source_energy": {
+    "carrier_joule_per_encoder_tau": 2.843721377326487e-10,
+    "p2_carrier_control_floor_joule": 1.7835820478591728e-06,
+    "recomputed_nominal_floor_joule": 1.7835820478591728e-06,
+    "ADC_energy_per_conversion_equal_to_carrier_floor_joule": 3.225517302986062e-11,
+    "DAC_energy_per_scheduled_load_equal_to_carrier_floor_joule": 3.199594661056208e-11,
+    "sensitivity": [
+      {
+        "hypothetical_energy_per_conversion_joule": 1e-12,
+        "ADC_joule_per_layer": 5.5296e-08,
+        "DAC_joule_per_layer": 5.5744e-08
+      },
+      {
+        "hypothetical_energy_per_conversion_joule": 1e-11,
+        "ADC_joule_per_layer": 5.5296e-07,
+        "DAC_joule_per_layer": 5.5744e-07
+      },
+      {
+        "hypothetical_energy_per_conversion_joule": 1e-10,
+        "ADC_joule_per_layer": 5.5296e-06,
+        "DAC_joule_per_layer": 5.5744e-06
+      },
+      {
+        "hypothetical_energy_per_conversion_joule": 1e-09,
+        "ADC_joule_per_layer": 5.5296e-05,
+        "DAC_joule_per_layer": 5.5744e-05
+      }
+    ],
+    "excludes": "local oscillator, laser wall efficiency, routing/encoder losses before modeled plane, electronic transport, digital work, cooling and idle time"
+  },
+  "source_sha256": {
+    "reports/system_levers/layer_inventory.json": "a61710d89ca5aad77de4eec47cc0d8def68f958cbd4c3a376dfd50c9dff902fc",
+    "scripts/budget_machine_b1.py": "5c67b4f0a837551d7ef7f9ae5ce55d8765f1c861f2f8349b7510dc0f3cebfe90",
+    "owc/machine_budget.py": "d66af01ed236f631f1ebce5c119ffb7d20ebad3c1c974b6165074c3bb4240453",
+    "reports/system_levers/packed_p2/m00_os8.json": "1f633cc05884bfd7815fe052718c16046673a16c1c280658101d41c61e1d4b54",
+    "reports/system_levers/packed_p2/summary.json": "8b74933d9a6b162b8a3e4a23a4ad0abedcfa7b585e0f43842eb93521cf07c461",
+    "reports/system_levers/stack_s3/inputs.json": "048b32b688560784ff149f24480b0177768283d9a1369f2e57422d048947fbd5"
+  },
+  "native_architecture": {
+    "layers": 30,
+    "hidden": 576,
+    "intermediate": 1536,
+    "attention_heads": 9,
+    "kv_heads": 3,
+    "max_context": 8192,
+    "vocab": 49152
+  },
+  "digital_head": {
+    "MACs_per_generated_token": 28311552,
+    "weight_count": 28311552,
+    "illustrative_FP16_storage_bytes": 56623104,
+    "note": "LM head remains digital in S3. FP16 storage is an accounting scenario; model accuracy tests use float32."
+  }
+}

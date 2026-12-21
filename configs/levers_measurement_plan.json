@@ -1,0 +1,349 @@
+{
+  "version": 1,
+  "status": "planned_hardware_tests",
+  "hardware_tests_executed": 0,
+  "purpose": "Convert architecture choices into measured accuracy, timing, power and cost constraints. No component purchase or hardware performance is implied.",
+  "quality_contract": {
+    "primary": "Relative activation error on held-out vectors divided by matched INT4-RTN g128 error, R <= 1.",
+    "screening": "Existing G2 screen: median R <= 1.5. This is a screening gate, not equivalent to matching INT4.",
+    "network": "Full WikiText-2 one-layer delta perplexity no worse than the matching INT4 layer swap; full-network evidence remains outstanding.",
+    "calibration": "Use disjoint calibration and validation vector IDs. Fit gain, route phase and LUT on steady calibration data only; freeze during delay and holdout sweeps.",
+    "tails": "Record median, p95 and maximum error, dropout count, sample size and confidence intervals where justified. Twelve software draws do not establish a hardware p99 guarantee.",
+    "timing": "Measure both command-to-full-result latency and the minimum sustained initiation interval at the accuracy target. Declare which ADC/transport boundary is included.",
+    "energy": "Measure complete system wall power and energy per accepted result; include idle/lock/driver/LO power and amortized calibration. Signal photon energy is only a lower bound."
+  },
+  "measurement_record": {
+    "required_metadata": [
+      "campaign ID",
+      "UTC timestamp",
+      "operator/instrument IDs",
+      "firmware and source versions",
+      "device and route IDs",
+      "wavelength and polarization",
+      "input/output spatial mode definitions",
+      "calibration vector IDs and model/matrix hash",
+      "laser signal and reference powers",
+      "integration time and detector bandwidth",
+      "ADC bits, gain and clipping range",
+      "ambient/device temperatures",
+      "switching waveform and repetition rate",
+      "power meter / detector calibration",
+      "raw data path and SHA256",
+      "fixed or adaptive calibration policy"
+    ],
+    "csv_fields": [
+      "split",
+      "route",
+      "condition",
+      "repeat",
+      "elapsed_ns",
+      "vector_id",
+      "output_channel",
+      "target",
+      "int4",
+      "measured"
+    ],
+    "csv_rules": [
+      "Calibration rows use split=calibration and condition=steady.",
+      "Validation IDs are disjoint from calibration IDs.",
+      "Each repeat/delay contains complete output vectors and the same vector set.",
+      "target and int4 remain fixed across a transition's delay sweep.",
+      "elapsed_ns ends when the entire result is available at the declared boundary, not when the first optical edge appears."
+    ],
+    "scorer": "scripts/wsl python scripts/score_optical_measurements.py capture.csv --output capture_score.json",
+    "qualification": "The scorer returns earliest TESTED passing times with no later sampled failures. It does not assert continuous settling or statistical confidence between samples."
+  },
+  "protocols": [
+    {
+      "id": "S1",
+      "title": "Recover the numerical error budget",
+      "priority": 1,
+      "scope": "software now",
+      "question": "Which imperfections actually consume the INT4 margin, and which can calibration correct?",
+      "control": "Frozen compiled matrix and real held-out activations; disjoint train calibration.",
+      "vary": [
+        "Encoder transfer and bit count",
+        "ADC range independently of bit count",
+        "Photon count, input phase/amplitude and reference jitter jointly",
+        "Fixed outlier channel bypass"
+      ],
+      "measure": [
+        "R on held-out activations",
+        "clipped fraction and clipping energy",
+        "median/p95 across declared draws",
+        "digital MAC and weight-memory cost"
+      ],
+      "acceptance": "Find joint conditions with p95 R <= 1, then check model perplexity. Keep historical G2 failure visible.",
+      "artifact": "frozen.json + hybrid_layer.json",
+      "status": "software_experiments_available"
+    },
+    {
+      "id": "H1",
+      "title": "Characterize one encoding channel",
+      "priority": 2,
+      "scope": "hardware; not run",
+      "question": "Can a purchased component produce the required complex input field, at useful precision and speed?",
+      "equipment": [
+        "Wavelength-matched coherent laser and encoder/driver",
+        "Reference interferometer with phase stepping or heterodyne readout",
+        "Camera for spatial mode overlap",
+        "Fast balanced receiver and oscilloscope for time response",
+        "Optical power meter"
+      ],
+      "control": "Hold route, optical power, temperature and reference phase fixed. Observe directly at the intended glass input plane.",
+      "vary": [
+        "All supported drive codes",
+        "Worst and representative code-to-code transitions including zero/sign changes",
+        "Fixed carrier plus digital rescaling versus per-vector optical amplitude / multiplying-DAC reference control; count its bandwidth and power",
+        "Bias, seed power and frequency detuning if VCSEL",
+        "Repetition rate and operating temperature"
+      ],
+      "measure": [
+        "Complex field versus command",
+        "available field levels and zero leakage",
+        "overlap with intended spatial mode versus drive",
+        "latency, settling/ringing and sustained interval",
+        "electrical current/voltage and watts"
+      ],
+      "acceptance": "Insert the measured transfer/LUT/noise into S1. Qualify only states that meet the allocated system error margin. Frequency locking alone does not establish constant mode shape or phase.",
+      "artifact": "Raw phase/intensity traces, LUT, mode-overlap maps, step-response CSV and calibration provenance",
+      "status": "not_run"
+    },
+    {
+      "id": "H2",
+      "title": "Qualify a small multi-channel source",
+      "priority": 3,
+      "scope": "hardware; not run",
+      "question": "Does independent control preserve coherence and mode shape when other channels change?",
+      "equipment": [
+        "12-channel candidate with actual packaging and driver",
+        "Same complex-field measurement chain as H1"
+      ],
+      "control": "First test each emitter alone, then all channels with known vectors.",
+      "vary": [
+        "One-hot and dense random vectors",
+        "Neighboring-channel transitions",
+        "Seed level, thermal load and DC operating point"
+      ],
+      "measure": [
+        "Relative inter-channel phase",
+        "spatial-mode overlap",
+        "amplitude/phase cross coupling",
+        "lock loss/dropouts and recovery",
+        "full-vector field error"
+      ],
+      "acceptance": "A usable spatial-mode/transfer model must predict unseen vectors. A bare multimode die or a communications data-rate rating is insufficient evidence.",
+      "artifact": "Measured complex source transfer versus command, state and temperature",
+      "status": "not_run"
+    },
+    {
+      "id": "H3",
+      "title": "Measure shared-bank routing",
+      "priority": 3,
+      "scope": "hardware; not run",
+      "question": "How much time, power and calibration does changing the destination really cost?",
+      "equipment": [
+        "One qualified source bank",
+        "Two distinct plate stacks or replayed static masks",
+        "Candidate switch/steering optics",
+        "Matched collection and homodyne reference",
+        "Command marker and acquisition-ready timestamps"
+      ],
+      "control": "Use the same held-out vector set for all four conditions. Calibrate each route once at steady state.",
+      "vary": [
+        "Hold vector / hold route",
+        "Change vector / hold route",
+        "Hold vector / change route",
+        "Change both vector and route",
+        "Destination count and representative path lengths"
+      ],
+      "measure": [
+        "Command-to-valid-vector latency and initiation interval",
+        "route phase repeatability",
+        "mode distortion, loss and unwanted-path leakage",
+        "recalibration frequency and time"
+      ],
+      "acceptance": "p95 held-out R <= 1 after each transition at the desired rate, with dropout/tail statistics. Start with >=1000 transitions per condition and extend for rare-event estimates.",
+      "artifact": "Bench CSV compatible with owc.measurement, instrument traces, route calibration record",
+      "status": "not_run"
+    },
+    {
+      "id": "H4",
+      "title": "Trade broadcast against photons and readout",
+      "priority": 4,
+      "scope": "hardware; not run",
+      "question": "When does one encoded vector feeding many matrices save real hardware?",
+      "equipment": [
+        "Qualified bank and splitters",
+        "Independent readout for every simultaneous branch",
+        "Signal and reference power monitoring"
+      ],
+      "control": "First keep total source power fixed; repeat at fixed useful power per branch. Keep exposure and calibration policies explicit.",
+      "vary": [
+        "Fan-out 1, 2, 4, 8",
+        "Balanced and unequal branch loss",
+        "Readout bank count",
+        "Exposure time"
+      ],
+      "measure": [
+        "Worst branch R",
+        "useful photons per branch",
+        "total optical/electrical watts",
+        "simultaneous accepted-result rate"
+      ],
+      "acceptance": "All branches meet accuracy together; the measured power/readout cost fits the system budget. A faster schedule with insufficient branch photons is rejected.",
+      "artifact": "Fan-out / power / exposure / error surface",
+      "status": "not_run"
+    },
+    {
+      "id": "H5",
+      "title": "Characterize detector and converter limits",
+      "priority": 2,
+      "scope": "hardware; not run",
+      "question": "Which power, exposure, gain and ADC range produce an accurate full vector?",
+      "equipment": [
+        "Stable known signal and LO",
+        "Candidate detector or camera chain",
+        "ADC capture and calibrated power meter"
+      ],
+      "control": "Laser blocked, LO only, signal only, then both. Include calibration and held-out outlier vectors.",
+      "vary": [
+        "Signal and LO power separately",
+        "Integration time and repetition rate",
+        "Analog gain, ADC full scale and bit depth"
+      ],
+      "measure": [
+        "Noise floor and shot-noise scaling",
+        "saturation, clipping, linearity and effective precision",
+        "complete-vector latency and sustained bandwidth",
+        "electrical energy per vector"
+      ],
+      "acceptance": "Measured noise/range behavior plugged into S1 preserves the accuracy budget. Four-phase camera reconstruction may establish static phase, but its frame rate does not validate a fast detector chain.",
+      "artifact": "Noise spectra/variance, transfer curve, ADC clipping/error curves and timestamped vector captures",
+      "status": "not_run"
+    },
+    {
+      "id": "H6",
+      "title": "Test larger optical geometry",
+      "priority": 4,
+      "scope": "software now; hardware later",
+      "question": "Can wider features relax lateral construction without destroying optical mixing or making paths impractical?",
+      "equipment": [
+        "Small matrix replay or fabricated sample",
+        "Adjustable transverse magnification and propagation gaps",
+        "Complex readout",
+        "Profilometer/interferometer for actual plate relief"
+      ],
+      "control": "Keep target matrix, wavelength and phase-depth levels fixed. Separate a frozen-design scaling test from a newly compiled geometry.",
+      "vary": [
+        "Transverse scale s",
+        "Fixed gaps versus s^2 gaps",
+        "Plate count and dimensionless gaps for recompiled designs",
+        "Lateral shift, rotation, gap error and edge rounding"
+      ],
+      "measure": [
+        "Held-out R and detected-mode efficiency",
+        "plate width and total propagation length",
+        "converged-grid sensitivity",
+        "actual etch depths/edges and assembly tolerances"
+      ],
+      "acceptance": "A larger design must pass on a finer grid, then a physically appropriate thick-plate model and eventually a fabricated sample. Thin-mask similarity does not make etch height tolerance scale with width.",
+      "artifact": "geometry.json, dimensional drawings and tolerance-versus-error curves",
+      "status": "software_small_device_results_available"
+    },
+    {
+      "id": "H7",
+      "title": "Measure drift and calibration lifetime",
+      "priority": 4,
+      "scope": "hardware; not run",
+      "question": "How much stabilization is needed, and how often must the machine stop to recalibrate?",
+      "equipment": [
+        "Qualified optical path",
+        "Temperature probes and controlled in-spec thermal perturbation",
+        "Reference phase monitor"
+      ],
+      "control": "Freeze the LUT/gains/route calibration. Replay a fixed validation set periodically for at least 30 minutes.",
+      "vary": [
+        "Time since calibration",
+        "In-spec temperature changes",
+        "Representative mechanical disturbance",
+        "Laser/driver thermal load"
+      ],
+      "measure": [
+        "R versus time/temperature",
+        "phase and mode-overlap drift",
+        "time-to-calibration failure",
+        "calibration duration, energy and accepted duty cycle"
+      ],
+      "acceptance": "Derive the recalibration policy from measured drift and count its duty/power cost. Do not fit each validation vector independently.",
+      "artifact": "Drift time series and calibration duty-cycle budget",
+      "status": "not_run"
+    },
+    {
+      "id": "S2",
+      "title": "Size banks against real electronic work",
+      "priority": 5,
+      "scope": "conditional accounting now; hardware profiling later",
+      "question": "How many encoder and detector banks are needed once dependencies and electronic work are included?",
+      "control": "Fix model/config hash, single-user decode workload and context length. Treat prefill separately.",
+      "vary": [
+        "Physical bank width and sign rails",
+        "Encoder and readout bank counts independently",
+        "Fan-out",
+        "Latency versus initiation interval",
+        "Factorized versus fused output map",
+        "Electronic latency budget and context"
+      ],
+      "measure": [
+        "Input launches and detector tile evaluations",
+        "physical emitters and detector channels",
+        "critical path, utilization and queueing",
+        "end-to-end token latency and resource cost"
+      ],
+      "acceptance": "Replace hypothetical timing inputs with H1-H5 data, include attention/HC/compression/accumulation/transport, and confirm optical fidelity at the chosen tile size before a parts count becomes a BOM.",
+      "artifact": "scheduling.json and a traced, resource-limited schedule",
+      "status": "conditional_model_available"
+    }
+  ],
+  "decision_sequence": [
+    "Resolve accuracy and calibration limits on cached data.",
+    "Measure one channel and the readout chain before selecting a large source array.",
+    "Measure two-route sharing before assuming global reuse.",
+    "Measure broadcast and stability before scaling branch count.",
+    "Populate the schedule and power budget with the measurements; keep unsupported routes/tiles as assumptions."
+  ],
+  "sources": [
+    {
+      "title": "Repository design and G1-G4 criteria",
+      "path": "DESIGN.md"
+    },
+    {
+      "title": "Historical simulation summary",
+      "path": "reports/2026-11-06_summary.md"
+    },
+    {
+      "title": "HOLOEYE calibration and temporal phase characterization",
+      "url": "https://holoeye.com/wp-content/uploads/Application_Note_SLM-V.60.pdf"
+    },
+    {
+      "title": "Jenoptik electro-optic modulator transfer and bias characterization",
+      "url": "https://www.jenoptik.com/products/optoelectronic-systems/light-modulation/integrated-optical-modulators-fiber-coupled.aspx"
+    },
+    {
+      "title": "VCSEL array phase-locking demonstration",
+      "url": "https://arxiv.org/abs/2208.09765"
+    },
+    {
+      "title": "Commercial 12-channel multimode VCSEL",
+      "url": "https://www.coherent.com/resources/datasheet/networking/850nm-25gbps-dual-top-contact-multimode-vcsel-array-1.pdf"
+    },
+    {
+      "title": "Official V4-Pro configuration",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/raw/main/config.json"
+    },
+    {
+      "title": "Official V4-Pro inference graph",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/raw/main/inference/model.py"
+    }
+  ]
+}

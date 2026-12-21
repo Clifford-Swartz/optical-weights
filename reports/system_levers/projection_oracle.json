@@ -1,0 +1,108 @@
+{
+  "evidence": "full_projection_feasibility_control",
+  "mode": "oracle",
+  "matrix": "SmolLM2 L15 q_proj 576x576",
+  "calibration": [
+    "train",
+    2304,
+    4352
+  ],
+  "heldout": [
+    "validation",
+    1024,
+    2048
+  ],
+  "int4_error": 0.0893065593631975,
+  "resources": {
+    "monolithic": {
+      "matrix_width": 576,
+      "tile_width": 576,
+      "input_groups": 1,
+      "output_groups": 1,
+      "tile_evaluations": 1,
+      "plate_regions": 4,
+      "total_phase_features": 1327104,
+      "plate_region_width_mm": 8.66304,
+      "summed_gaps_mm": 693.0432,
+      "scalar_detector_results": 576,
+      "digital_additions": 0,
+      "encoder_values_without_broadcast": 576,
+      "unique_encoder_values_with_full_same_input_broadcast": 576,
+      "one_readout_bank_cycles": 1,
+      "matched_group_broadcast_cycles": 1
+    },
+    "tiled64": {
+      "matrix_width": 576,
+      "tile_width": 64,
+      "input_groups": 9,
+      "output_groups": 9,
+      "tile_evaluations": 81,
+      "plate_regions": 324,
+      "total_phase_features": 1327104,
+      "plate_region_width_mm": 0.96256,
+      "summed_gaps_mm": 77.0048,
+      "scalar_detector_results": 5184,
+      "digital_additions": 4608,
+      "encoder_values_without_broadcast": 5184,
+      "unique_encoder_values_with_full_same_input_broadcast": 576,
+      "one_readout_bank_cycles": 81,
+      "matched_group_broadcast_cycles": 9
+    }
+  },
+  "rows": [
+    {
+      "tile": 576,
+      "device": 0,
+      "error": 0.04511795315955913,
+      "int4_ratio": 0.5052031282055176,
+      "passes": true
+    },
+    {
+      "tile": 576,
+      "device": 1,
+      "error": 0.045077959245055865,
+      "int4_ratio": 0.5047553009150202,
+      "passes": true
+    },
+    {
+      "tile": 576,
+      "device": 2,
+      "error": 0.04494377219613072,
+      "int4_ratio": 0.5032527567583315,
+      "passes": true
+    },
+    {
+      "tile": 64,
+      "device": 0,
+      "error": 0.02384668934899316,
+      "int4_ratio": 0.2670205807841276,
+      "passes": true
+    },
+    {
+      "tile": 64,
+      "device": 1,
+      "error": 0.024190190164313282,
+      "int4_ratio": 0.270866891937188,
+      "passes": true
+    },
+    {
+      "tile": 64,
+      "device": 2,
+      "error": 0.024073974301334927,
+      "int4_ratio": 0.26956557808289744,
+      "passes": true
+    }
+  ],
+  "caveat": "Ideal real passive transfers. No phase masks or construction errors; this is an I/O lower-error control only.",
+  "seconds": 4.348615884780884,
+  "created_utc": "2026-11-15T13:43:17.177103+00:00",
+  "source_sha256": {
+    "scripts/projection_feasibility.py": "69cc413c1cb402469c2c14b5030aa4218f7455fc2b14ac8f911616e59ff2991b",
+    "owc/projection.py": "e9f37b524534b68bcf526b93984a9cd973b4f3f41956ee91af07398244870817",
+    "owc/candidate.py": "e70a4f4ac9afd7994f7fc82f34799b157b0a478dbd991db7cbca2cd9633094c8",
+    "data/matrices/smollm2/L15_q_proj.pt": "8fd62cf985daf4837113f6f55099d60e9c9266618cedb9b931ea4cb08a06b9d5",
+    "data/acts/smollm2/L15_attn_in_train.pt": "0b800fc8c37628ed882eb0fe132192003b07ac00aa2c8ee1d3cf02da04900a27",
+    "data/acts/smollm2/L15_attn_in_eval.pt": "2bdc89a6f53abe633557f8f5fc452c20aa514974f2536213359c93cf25971701",
+    "configs/candidate_c1.json": "05b55b90ca552241336c95770e0ab0d7dbd4138afbabbcdb55226a154bcd8176"
+  }
+}

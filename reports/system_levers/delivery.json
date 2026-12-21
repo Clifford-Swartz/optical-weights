@@ -1,0 +1,13 @@
+{
+  "parent_bytes": 16880861,
+  "iframe_round_trip_exact": true,
+  "duplicate_ids": false,
+  "external_runtime_scripts": 0,
+  "physics_tests": 93,
+  "widget_combinations": 21600,
+  "parent_sha256": "4e35a207b8be6087ed88e59d46d322db792a3ec144d414d7714e07f9ed73a553",
+  "report_sha256": "d617a052f81391a92ba45764368497969337e81fa109bf54f1f6f22eb2edbba6",
+  "url": "http://192.168.1.83:8766/#evidence",
+  "validation_boundary": "HTML, embedded payload, scientific figures and widget logic checked; native browser/phone rendering not checked.",
+  "created_utc": "2026-11-17T04:01:14.632358+00:00"
+}

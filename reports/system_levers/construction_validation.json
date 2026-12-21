@@ -1,0 +1,12 @@
+{
+  "source_files_verified": 43,
+  "larger_block_designs": 6,
+  "larger_block_wave_device_evaluations": 588,
+  "frozen_transfer_round_trips": 18,
+  "input_readout_operating_points": 735,
+  "physical_error_units_matched": true,
+  "numerical_control_devices_matched": true,
+  "calibration": "train[2304:2560], frozen on validation",
+  "hardware_measurements": 0,
+  "created_utc": "2026-11-15T13:15:04.754504+00:00"
+}

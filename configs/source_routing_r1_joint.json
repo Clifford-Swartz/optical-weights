@@ -1,0 +1,14 @@
+{
+  "id": "R1J",
+  "purpose": "Joint loss/phase surface and longer slow-router waits, using the frozen R1 equations and carrier/calibration",
+  "loss_db": [0, 1, 3, 6],
+  "phase_rad": [-0.1, -0.05, 0, 0.05, 0.1],
+  "additional_jitter_rad": 0.01,
+  "leakage_power": 0.001,
+  "source": {"amplitude_sigma": 0.0025, "channel_phase_sigma": 0.005, "bias_rad": 0.002, "chirp_rad": 0.025},
+  "slow_router_tau_over_encoder": 4,
+  "long_wait_starts": [16, 24, 32],
+  "long_wait_conditions": ["route", "both"],
+  "selection_note": "Exploratory extension specified during the original campaign. Original broad sweeps and both prespecified joint profiles remain visible. No masks, carrier powers, factory calibration, or original protocol are changed.",
+  "gate": "All eight sampled assemblies meet R<=1 for both full patch and core, with four dynamic readout repeats. Grid points are tested jointly; do not multiply independent one-axis tolerances."
+}

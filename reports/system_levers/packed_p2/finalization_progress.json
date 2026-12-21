@@ -1,0 +1,59 @@
+{
+  "stage": "complete",
+  "actions": [
+    {
+      "stage": "collect",
+      "command": [
+        "/root/venvs/owc/bin/python",
+        "/mnt/c/Users/Black Mamba/Desktop/Projects/Light/optical-weights/scripts/collect_packed_layer.py"
+      ],
+      "returncode": 0,
+      "seconds": 41.63714814186096
+    },
+    {
+      "stage": "report",
+      "command": [
+        "/root/venvs/owc/bin/python",
+        "/mnt/c/Users/Black Mamba/Desktop/Projects/Light/optical-weights/scripts/report_system_levers.py"
+      ],
+      "returncode": 0,
+      "seconds": 11.297484159469604
+    },
+    {
+      "stage": "embed",
+      "command": [
+        "/mnt/c/Users/Black Mamba/nodejs/node-v22.11.0-win-x64/node.exe",
+        "C:\\Users\\Black Mamba\\Desktop\\Projects\\Light\\optical-weights\\viz\\optical-block-src\\build.mjs"
+      ],
+      "returncode": 0,
+      "seconds": 0.3464641571044922
+    },
+    {
+      "stage": "widget_validation",
+      "command": [
+        "/mnt/c/Users/Black Mamba/nodejs/node-v22.11.0-win-x64/node.exe",
+        "C:\\Users\\Black Mamba\\Desktop\\Projects\\Light\\optical-weights\\scripts\\check_levers_report.mjs"
+      ],
+      "returncode": 0,
+      "seconds": 0.3518691062927246
+    },
+    {
+      "stage": "embedding_validation",
+      "command": [
+        "/root/venvs/owc/bin/python",
+        "/mnt/c/Users/Black Mamba/Desktop/Projects/Light/optical-weights/scripts/check_levers_embedding.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.7533383369445801
+    }
+  ],
+  "source_sha256": {
+    "scripts/finalize_packed_report.py": "a292541bc2efb0ff47941ef967a8f0889bde6e52a50381df84c37dbd26687947"
+  },
+  "updated_utc": "2026-11-16T11:13:59.450230+00:00",
+  "fine_modules": 54,
+  "assessment": "complete",
+  "primary_gate": true,
+  "report_sha256": "751dc59a11d209da5cf6b0ec4623675bbe5c7834aa77a3f67182b4ad25cdb7a2",
+  "parent_sha256": "a3c92c06946cb106152b391403d99000ba7792679499c1dddce759321f3381b1"
+}

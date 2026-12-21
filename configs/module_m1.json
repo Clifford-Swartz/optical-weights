@@ -1,0 +1,44 @@
+{
+  "id": "M1",
+  "scope": "Combined rigid shared-sheet geometry, local fabrication errors and joint-wave crosstalk; serial active-input/own-receiver operation",
+  "module_sides": [2, 4],
+  "phase_source": "runs/_projection_tiles/d10bf9d53dca/all_phases.npy",
+  "tile_selection": "Top-left side-by-side patch of the existing 9x9 q_proj tile grid; 4x4 indices 0..3,9..12,18..21,27..30",
+  "gap_phase_pixels": 64,
+  "opaque_gaps": true,
+  "inter_plane_baffles": false,
+  "primary_geometry_scale": 1.0,
+  "assemblies": [0, 1, 2, 3, 4, 5, 6, 7],
+  "assembly_zero_common_seed": 116000,
+  "other_common_seed": "221000 + 1000 * assembly_id",
+  "independent_tile_fabrication_seed": "common_seed + original_q_tile_id",
+  "encoder_seed": 114000,
+  "construction_noise_source": "configs/candidate_c1.json:nominal_construction_noise",
+  "receiver": {
+    "input_bits": 8, "adc_bits": 10, "adc_clip_rms": 16,
+    "photons": 1000, "reference_jitter_rad": 0.02, "read_noise": 0.25
+  },
+  "calibration": ["train", 2304, 4352],
+  "validation": ["validation", 1024, 2048],
+  "dynamic_repeats": 4,
+  "reference_sampling": 8,
+  "coarse_sampling": 4,
+  "sampling_controls": "Matched assembly at grids 4/8; selected source ports at grid 12 if needed; doubled padding on assembly 0",
+  "primary_metrics": [
+    "Full side*64 square patch error / corresponding full-q INT4-RTN g128 patch error",
+    "Matched top-left 128x128 patch error with the same four masks in both module sizes"
+  ],
+  "sampled_screen": "All eight assembly medians across four dynamic repeats must have R <= 1 for both full-patch and matched-core metrics; report descriptive median, p95, maximum and sample count",
+  "calibration_policy": "One scalar per tile fitted only to training calibration vectors for each actual assembled module; freeze gain, ADC range and photon normalization during validation and post-calibration drift controls",
+  "internal_drift_control": "Assembly 0: independent 0.5x nominal lateral/rotation increments; plate-z increments with fixed input/detector endpoints, so total signal path is preserved",
+  "reference_drift_controls_nm": [0, 10, 100],
+  "reference_drift_policy": "Fixed reference-arm path changes multiply C by exp(-i 2*pi*delta_L/lambda); reuse nominal calibration; no propagation approximation",
+  "caveats": [
+    "A q_proj submatrix test, not a whole projection, packed decoder or full-model qualification",
+    "The main nominal test assumes the omitted optical carrier is matched by the reference at factory calibration and 0.02 rad dynamic reference jitter",
+    "Scalar thin masks, local rounded-edge cell profiles, flat parallel planes; out-of-plane tilt, bow, thick substrates and polarization are unmodeled",
+    "Eight assemblies give a descriptive screen, not a production-yield or rare-event guarantee",
+    "Coherent signed-field encoding and per-vector physical normalization remain assumptions",
+    "No switching time, bandwidth, wall-power or parts-cost measurement"
+  ]
+}

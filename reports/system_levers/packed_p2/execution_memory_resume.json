@@ -1,0 +1,33 @@
+{
+  "reason": "A separate native GPU workload filled VRAM; reduce our probe batch without changing physics",
+  "module": 13,
+  "old_chunk": 2,
+  "new_chunk": 1,
+  "old_key": "1e3e282a4887",
+  "new_key": "ed3a446e8279",
+  "copied_sources": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "skipped_incomplete_sources": [],
+  "fresh_source0_seconds": 126.65415716171265,
+  "maximum_field_difference": 0.0,
+  "source_sha256": {
+    "scripts/resume_packed_wave_memory.py": "a3a2ddb9f59e6c3820454c85cefc3330ecb783061cea6063dbdb2f10da622f9a",
+    "scripts/run_packed_wave_campaign.py": "97b2d4f488b12d6f70f48f64d1467effa5fc3cb58baa625520dfc63203fa88f5",
+    "configs/packed_layer_p2.json": "ff170e5bf003f55ca409e8620fdf11d85222f1c53e878e8168d3d4ce77e40f51"
+  }
+}
